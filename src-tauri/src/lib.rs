@@ -83,6 +83,7 @@ pub fn run() {
             db: Arc::new(tokio::sync::Mutex::new(db)),
             orchestrator,
             cancel_generation: Arc::new(std::sync::atomic::AtomicBool::new(false)),
+            canceled_plan_runs: Arc::new(tokio::sync::Mutex::new(std::collections::HashSet::new())),
         })
         .setup(move |app| {
             info!("Hagrid setup complete.");
@@ -138,6 +139,10 @@ pub fn run() {
             commands::regenerate_stale_cells,
             commands::preview_grid_prompt_plan,
             commands::confirm_plan_column,
+            commands::execute_grid_prompt_plan,
+            commands::get_plan_run,
+            commands::list_plan_runs,
+            commands::cancel_plan_run,
         ])
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { .. } = event {

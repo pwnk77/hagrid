@@ -183,3 +183,44 @@ CREATE TABLE IF NOT EXISTS pipeline_state (
     checkpoint_json TEXT NOT NULL DEFAULT '{}',
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS plan_runs (
+    id TEXT PRIMARY KEY,
+    grid_id TEXT NOT NULL REFERENCES grids(id) ON DELETE CASCADE,
+    plan_json TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'queued',
+    total_steps INTEGER NOT NULL DEFAULT 0,
+    completed_steps INTEGER NOT NULL DEFAULT 0,
+    total_cells INTEGER NOT NULL DEFAULT 0,
+    completed_cells INTEGER NOT NULL DEFAULT 0,
+    canceled_cells INTEGER NOT NULL DEFAULT 0,
+    failed_cells INTEGER NOT NULL DEFAULT 0,
+    error_message TEXT DEFAULT NULL,
+    started_at TEXT DEFAULT NULL,
+    completed_at TEXT DEFAULT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_plan_runs_grid ON plan_runs(grid_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_plan_runs_status ON plan_runs(status, updated_at DESC);
+
+CREATE TABLE IF NOT EXISTS plan_run_steps (
+    id TEXT PRIMARY KEY,
+    run_id TEXT NOT NULL REFERENCES plan_runs(id) ON DELETE CASCADE,
+    step_index INTEGER NOT NULL,
+    target_column_id TEXT DEFAULT NULL REFERENCES columns(id) ON DELETE SET NULL,
+    status TEXT NOT NULL DEFAULT 'queued',
+    total_cells INTEGER NOT NULL DEFAULT 0,
+    completed_cells INTEGER NOT NULL DEFAULT 0,
+    failed_cells INTEGER NOT NULL DEFAULT 0,
+    error_message TEXT DEFAULT NULL,
+    started_at TEXT DEFAULT NULL,
+    completed_at TEXT DEFAULT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(run_id, step_index)
+);
+
+CREATE INDEX IF NOT EXISTS idx_plan_run_steps_run ON plan_run_steps(run_id, step_index);
+CREATE INDEX IF NOT EXISTS idx_plan_run_steps_status ON plan_run_steps(status, updated_at DESC);

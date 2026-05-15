@@ -5,11 +5,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useGenUiStore } from "../stores/gen-ui-store";
 import {
   cancelGeneration,
-  pauseEnrichmentPipeline,
-  resumeEnrichmentPipeline,
-  startEnrichmentPipeline,
-  stopEnrichmentPipeline,
+  cancelPlanRun,
   type GridCycleCheck,
+  type PlanRunRow,
 } from "../lib/tauri";
 
 interface Props {
@@ -18,6 +16,7 @@ interface Props {
   pipelinePhase: string | null;
   pipelineDetail: string | null;
   cycle: GridCycleCheck | null;
+  latestPlanRun: PlanRunRow | null;
 }
 
 export function RunStatusStrip({
@@ -26,23 +25,42 @@ export function RunStatusStrip({
   pipelinePhase,
   pipelineDetail,
   cycle,
+  latestPlanRun,
 }: Props) {
   const qc = useQueryClient();
   const batchBusy = useGenUiStore((s) => s.batchBusy);
   const lastRunError = useGenUiStore((s) => s.lastRunError);
   const setLastRunError = useGenUiStore((s) => s.setLastRunError);
+  const activePlanRun = useGenUiStore((s) => s.activePlanRun);
 
   const progressText =
     batchProgress && batchProgress.total > 0
       ? `${batchProgress.completed} / ${batchProgress.total} cells`
       : null;
+  const runInFocus =
+    activePlanRun ??
+    (latestPlanRun
+      ? {
+          runId: latestPlanRun.id,
+          status: latestPlanRun.status,
+          currentStepIndex: null,
+          completedCells: latestPlanRun.completedCells,
+          failedCells: latestPlanRun.failedCells,
+          canceledCells: latestPlanRun.canceledCells,
+          totalCells: latestPlanRun.totalCells,
+        }
+      : null);
+  const runProgressText = runInFocus
+    ? `${runInFocus.completedCells} / ${runInFocus.totalCells} cells`
+    : null;
+  const runStatusText = runInFocus
+    ? `Run ${runInFocus.runId.slice(0, 8)} (${runInFocus.status})`
+    : null;
 
   const showBatchLine = Boolean(progressText);
-
-  async function refreshPipeline() {
-    if (!gridId) return;
-    await qc.invalidateQueries({ queryKey: ["enrichmentPipeline", gridId] });
-  }
+  const canCancelPlanRun =
+    runInFocus != null &&
+    (runInFocus.status === "running" || runInFocus.status === "queued");
 
   return (
     <div className="run-status-strip" role="status">
@@ -62,35 +80,27 @@ export function RunStatusStrip({
           <button
             type="button"
             className="btn-ghost btn-tiny"
-            onClick={() => void startEnrichmentPipeline(gridId).then(refreshPipeline)}
+            onClick={() => void qc.invalidateQueries({ queryKey: ["enrichmentPipeline", gridId] })}
           >
-            Start
-          </button>
-          <button
-            type="button"
-            className="btn-ghost btn-tiny"
-            onClick={() => void pauseEnrichmentPipeline(gridId).then(refreshPipeline)}
-          >
-            Pause
-          </button>
-          <button
-            type="button"
-            className="btn-ghost btn-tiny"
-            onClick={() => void resumeEnrichmentPipeline(gridId).then(refreshPipeline)}
-          >
-            Resume
-          </button>
-          <button
-            type="button"
-            className="btn-ghost btn-tiny"
-            onClick={() => void stopEnrichmentPipeline(gridId).then(refreshPipeline)}
-          >
-            Stop
+            Refresh
           </button>
         </span>
       ) : null}
       {showBatchLine ? (
         <span className="run-status-batch">Batch: {progressText}</span>
+      ) : null}
+      {runInFocus ? (
+        <span className="run-status-batch">
+          {runStatusText}
+          {runInFocus.currentStepIndex != null
+            ? ` · step ${runInFocus.currentStepIndex + 1}`
+            : ""}
+          {runProgressText ? ` · ${runProgressText}` : ""}
+          {runInFocus.failedCells > 0 ? ` · failed ${runInFocus.failedCells}` : ""}
+          {runInFocus.canceledCells > 0
+            ? ` · canceled ${runInFocus.canceledCells}`
+            : ""}
+        </span>
       ) : null}
       {(batchBusy || showBatchLine) && gridId ? (
         <button
@@ -99,6 +109,15 @@ export function RunStatusStrip({
           onClick={() => void cancelGeneration()}
         >
           Cancel batch
+        </button>
+      ) : null}
+      {canCancelPlanRun ? (
+        <button
+          type="button"
+          className="btn-ghost btn-tiny"
+          onClick={() => void cancelPlanRun(runInFocus.runId)}
+        >
+          Cancel run
         </button>
       ) : null}
       {lastRunError ? (

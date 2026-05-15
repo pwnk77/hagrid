@@ -4,8 +4,9 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   cancelGeneration,
+  cancelPlanRun,
   confirmPlanColumn,
-  generateCells,
+  executeGridPromptPlan,
   listPromptHistory,
   previewGridPromptPlan,
   recordPrompt,
@@ -55,6 +56,7 @@ export function useGridPromptExecution({
   const [resolvedPlan, setResolvedPlan] = useState<ExecutablePlan | null>(null);
   const [needsTargetPick, setNeedsTargetPick] = useState(false);
   const [needsColumnCreation, setNeedsColumnCreation] = useState(false);
+  const [activeRunId, setActiveRunId] = useState<string | null>(null);
   const [history, setHistory] = useState<PromptHistoryRow[]>([]);
   const [histIdx, setHistIdx] = useState(-1);
 
@@ -84,12 +86,16 @@ export function useGridPromptExecution({
 
   const cancel = useCallback(async () => {
     try {
-      await cancelGeneration();
+      if (activeRunId) {
+        await cancelPlanRun(activeRunId);
+      } else {
+        await cancelGeneration();
+      }
       setStatus("canceled");
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
-  }, []);
+  }, [activeRunId]);
 
   const execute = useCallback(async (confirmedTarget = false) => {
     const fail = (msg: string) => {
@@ -164,16 +170,8 @@ export function useGridPromptExecution({
       }
 
       setStatus("generating");
-      await generateCells({
-        gridId,
-        columnId: effectiveColumnId,
-        rowStart: plan.rowStart,
-        rowEnd: plan.rowEnd,
-        prompt: text,
-        model,
-        temperature,
-        useContext,
-      });
+      const run = await executeGridPromptPlan(plan);
+      setActiveRunId(run.run.id);
       await recordPrompt(gridId, null, text);
       invalidateCells();
       void listPromptHistory(gridId, 50).then(setHistory).catch(() => {});
@@ -186,6 +184,7 @@ export function useGridPromptExecution({
       useGenUiStore.getState().setLastRunError(msg);
     } finally {
       useGenUiStore.getState().setBatchBusy(false);
+      setActiveRunId(null);
     }
   }, [
     gridId,
@@ -253,6 +252,7 @@ export function useGridPromptExecution({
     execute,
     cancel,
     createProposedColumn,
+    activeRunId,
     history,
     histIdx,
     setHistIdx,

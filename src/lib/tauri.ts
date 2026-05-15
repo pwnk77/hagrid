@@ -335,6 +335,45 @@ export interface ConfirmedPlanColumn {
   created: boolean;
 }
 
+export interface PlanRunRow {
+  id: string;
+  gridId: string;
+  planJson: string;
+  status: string;
+  totalSteps: number;
+  completedSteps: number;
+  totalCells: number;
+  completedCells: number;
+  canceledCells: number;
+  failedCells: number;
+  errorMessage: string | null;
+  startedAt: string | null;
+  completedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PlanRunStepRow {
+  id: string;
+  runId: string;
+  stepIndex: number;
+  targetColumnId: string | null;
+  status: string;
+  totalCells: number;
+  completedCells: number;
+  failedCells: number;
+  errorMessage: string | null;
+  startedAt: string | null;
+  completedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PlanRunDetail {
+  run: PlanRunRow;
+  steps: PlanRunStepRow[];
+}
+
 export async function previewGridPromptPlan(input: {
   gridId: string;
   prompt: string;
@@ -367,6 +406,27 @@ export async function confirmPlanColumn(input: {
     col_type: input.colType ?? null,
     depends_on: input.dependsOn ?? null,
   });
+}
+
+export async function executeGridPromptPlan(
+  plan: ExecutablePlan,
+): Promise<PlanRunDetail> {
+  return invoke("execute_grid_prompt_plan", { input: { plan } });
+}
+
+export async function getPlanRun(runId: string): Promise<PlanRunDetail> {
+  return invoke("get_plan_run", { run_id: runId });
+}
+
+export async function listPlanRuns(
+  gridId: string,
+  limit?: number,
+): Promise<PlanRunRow[]> {
+  return invoke("list_plan_runs", { grid_id: gridId, limit: limit ?? null });
+}
+
+export async function cancelPlanRun(runId: string): Promise<void> {
+  return invoke("cancel_plan_run", { input: { run_id: runId } });
 }
 
 export async function resolvePlannerJson(

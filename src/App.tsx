@@ -12,6 +12,7 @@ import { RunStatusStrip } from "./components/RunStatusStrip";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { WorkspaceToolbar } from "./components/WorkspaceToolbar";
 import { useCellUpdateEvents } from "./hooks/useCellUpdateEvents";
+import { usePlanRunEvents } from "./hooks/usePlanRunEvents";
 import { useGridCells, useGridMeta, useSaveCellMutation } from "./hooks/useGridData";
 import {
   checkGridDependencyCycle,
@@ -19,6 +20,7 @@ import {
   createProject,
   getEnrichmentPipelineState,
   getSettings,
+  listPlanRuns,
   listGraphEdges,
   listGrids,
   listProjects,
@@ -113,6 +115,13 @@ export default function App() {
     enabled: !!gridId && !!depInspector,
   });
 
+  const planRunsQ = useQuery({
+    queryKey: ["planRuns", gridId],
+    queryFn: () => listPlanRuns(gridId!, 20),
+    enabled: !!gridId,
+    refetchInterval: 10_000,
+  });
+
   useEffect(() => {
     if (!projectId || !gridsQ.data?.length) return;
     if (!gridId || !gridsQ.data.some((g) => g.id === gridId)) {
@@ -123,6 +132,7 @@ export default function App() {
   const gridQ = useGridMeta(gridId);
   const cellsQ = useGridCells(gridId);
   const { batchProgress, resetBatchProgress } = useCellUpdateEvents(gridId);
+  usePlanRunEvents(gridId);
   const saveMut = useSaveCellMutation(gridId);
 
   const defaultModel = useMemo(() => {
@@ -290,6 +300,7 @@ export default function App() {
         pipelinePhase={pipelineQ.data?.phase ?? null}
         pipelineDetail={pipelineQ.data?.detail ?? null}
         cycle={cycleQ.data ?? null}
+        latestPlanRun={planRunsQ.data?.[0] ?? null}
       />
       <div className="app-body">
         <main className="main">
