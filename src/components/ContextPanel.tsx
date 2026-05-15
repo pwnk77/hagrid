@@ -7,11 +7,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import {
   addContextSource,
+  getContextIndexStatus,
   getContextSourceDetail,
+  indexContextSource,
   listContextSources,
   removeContextSource,
-  searchContext,
+  searchContextChunks,
   type AddContextSourceInput,
+  type ContextIndexStatusRow,
   type ContextSourceDetail,
   type ContextSourceRow,
 } from "../lib/tauri";
@@ -40,6 +43,12 @@ export function ContextPanel({ projectId, open, onClose }: Props) {
   const [searchHits, setSearchHits] = useState<ContextSourceRow[] | null>(null);
   const [preview, setPreview] = useState<ContextSourceDetail | null>(null);
   const [previewErr, setPreviewErr] = useState<string | null>(null);
+  const statusQ = useQuery({
+    queryKey: ["contextIndexStatus", projectId],
+    queryFn: () => getContextIndexStatus(projectId),
+    enabled: open && !!projectId,
+    refetchInterval: 5000,
+  });
 
   const mut = useMutation({
     mutationFn: (input: AddContextSourceInput) => addContextSource(input),
@@ -64,7 +73,15 @@ export function ContextPanel({ projectId, open, onClose }: Props) {
     const t = setTimeout(() => {
       void (async () => {
         try {
-          const rows = await searchContext(projectId, searchQ.trim());
+          const chunks = await searchContextChunks(projectId, searchQ.trim(), 20);
+          const rows: ContextSourceRow[] = chunks.map((c) => ({
+            id: c.sourceId,
+            projectId,
+            name: c.sourceName,
+            sourceType: c.retrievalMode,
+            preview: c.text.slice(0, 120),
+            createdAt: "",
+          }));
           setSearchHits(rows);
         } catch {
           setSearchHits([]);
@@ -111,6 +128,9 @@ export function ContextPanel({ projectId, open, onClose }: Props) {
   }
 
   const listData = searchHits ?? q.data ?? [];
+  const statusBySource = new Map<string, ContextIndexStatusRow>(
+    (statusQ.data ?? []).map((s) => [s.sourceId, s]),
+  );
 
   return (
     <>
@@ -215,6 +235,27 @@ export function ContextPanel({ projectId, open, onClose }: Props) {
                   <div className="context-item-title">{s.name}</div>
                   <div className="muted context-preview">{s.preview}</div>
                   <div className="muted context-type">{s.sourceType}</div>
+                  {statusBySource.get(s.id) ? (
+                    <div className="muted context-type">
+                      {statusBySource.get(s.id)!.status} ·{" "}
+                      {statusBySource.get(s.id)!.chunkCount} chunks ·{" "}
+                      {statusBySource.get(s.id)!.retrievalMode}
+                    </div>
+                  ) : null}
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost btn-tiny"
+                  onClick={() =>
+                    void (async () => {
+                      await indexContextSource(s.id);
+                      void qc.invalidateQueries({
+                        queryKey: ["contextIndexStatus", projectId],
+                      });
+                    })()
+                  }
+                >
+                  Retry index
                 </button>
                 <button
                   type="button"

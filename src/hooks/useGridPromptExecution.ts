@@ -8,11 +8,13 @@ import {
   confirmPlanColumn,
   executeGridPromptPlan,
   listPromptHistory,
+  previewRetrievedContext,
   previewGridPromptPlan,
   recordPrompt,
   type ExecutablePlan,
   type GridState,
   type PromptHistoryRow,
+  type RetrievedContextPreview,
 } from "../lib/tauri";
 import { useGenUiStore } from "../stores/gen-ui-store";
 
@@ -57,6 +59,8 @@ export function useGridPromptExecution({
   const [needsTargetPick, setNeedsTargetPick] = useState(false);
   const [needsColumnCreation, setNeedsColumnCreation] = useState(false);
   const [activeRunId, setActiveRunId] = useState<string | null>(null);
+  const [contextPreview, setContextPreview] =
+    useState<RetrievedContextPreview | null>(null);
   const [history, setHistory] = useState<PromptHistoryRow[]>([]);
   const [histIdx, setHistIdx] = useState(-1);
 
@@ -83,6 +87,24 @@ export function useGridPromptExecution({
     if (!gridId) return;
     void listPromptHistory(gridId, 50).then(setHistory).catch(() => setHistory([]));
   }, [gridId]);
+
+  useEffect(() => {
+    if (!gridId || !useContext || !prompt.trim()) {
+      setContextPreview(null);
+      return;
+    }
+    const timer = setTimeout(() => {
+      void previewRetrievedContext({
+        gridId,
+        prompt: prompt.trim(),
+        rowIndex: rowStart,
+        limit: 4,
+      })
+        .then(setContextPreview)
+        .catch(() => setContextPreview(null));
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [gridId, useContext, prompt, rowStart]);
 
   const cancel = useCallback(async () => {
     try {
@@ -253,6 +275,7 @@ export function useGridPromptExecution({
     cancel,
     createProposedColumn,
     activeRunId,
+    contextPreview,
     history,
     histIdx,
     setHistIdx,

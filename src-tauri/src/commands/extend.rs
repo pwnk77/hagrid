@@ -13,6 +13,7 @@ use crate::commands::export_helpers::{
     build_csv, build_json_rows, cell_lookup, export_row_range, grid_row_count, load_cell_map,
     load_export_columns, GridExportOptions,
 };
+use crate::commands::context_index;
 use crate::context::fetch;
 use crate::error::AppError;
 use crate::graph_sync;
@@ -61,6 +62,8 @@ pub async fn add_context_source(
         ],
     )
     .await?;
+    drop(conn);
+    let _ = context_index::index_context_source_inner(state.inner(), &id).await;
     Ok(id)
 }
 

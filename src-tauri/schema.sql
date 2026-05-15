@@ -100,6 +100,42 @@ CREATE TABLE IF NOT EXISTS context_sources (
     FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS context_chunks (
+    id TEXT PRIMARY KEY,
+    source_id TEXT NOT NULL REFERENCES context_sources(id) ON DELETE CASCADE,
+    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    chunk_index INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    embedding_json TEXT DEFAULT NULL,
+    token_count INTEGER NOT NULL DEFAULT 0,
+    start_pos INTEGER NOT NULL DEFAULT 0,
+    end_pos INTEGER NOT NULL DEFAULT 0,
+    metadata TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(source_id, chunk_index)
+);
+
+CREATE INDEX IF NOT EXISTS idx_context_chunks_project ON context_chunks(project_id, source_id, chunk_index);
+CREATE INDEX IF NOT EXISTS idx_context_chunks_source ON context_chunks(source_id, chunk_index);
+
+CREATE TABLE IF NOT EXISTS embedding_jobs (
+    id TEXT PRIMARY KEY,
+    source_id TEXT NOT NULL REFERENCES context_sources(id) ON DELETE CASCADE,
+    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    status TEXT NOT NULL DEFAULT 'queued',
+    total_chunks INTEGER NOT NULL DEFAULT 0,
+    processed_chunks INTEGER NOT NULL DEFAULT 0,
+    error_message TEXT DEFAULT NULL,
+    retrieval_mode TEXT NOT NULL DEFAULT 'fallback',
+    started_at TEXT DEFAULT NULL,
+    completed_at TEXT DEFAULT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_embedding_jobs_project ON embedding_jobs(project_id, updated_at DESC);
+CREATE INDEX IF NOT EXISTS idx_embedding_jobs_source ON embedding_jobs(source_id, updated_at DESC);
+
 CREATE TABLE IF NOT EXISTS generation_log (
     id TEXT PRIMARY KEY,
     grid_id TEXT NOT NULL REFERENCES grids(id) ON DELETE CASCADE,

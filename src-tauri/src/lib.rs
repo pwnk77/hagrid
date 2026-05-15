@@ -143,6 +143,10 @@ pub fn run() {
             commands::get_plan_run,
             commands::list_plan_runs,
             commands::cancel_plan_run,
+            commands::index_context_source,
+            commands::get_context_index_status,
+            commands::search_context_chunks,
+            commands::preview_retrieved_context,
         ])
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { .. } = event {

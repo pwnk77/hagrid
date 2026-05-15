@@ -181,31 +181,7 @@ pub(crate) async fn run_single_cell_generation(
         .await?
     };
 
-    let rag_snippet = if use_context {
-        let conn = state.db.lock().await;
-        let mut pr = conn
-            .query(
-                "SELECT project_id FROM grids WHERE id = ?1",
-                params![gid.clone()],
-            )
-            .await?;
-        let pid: Option<String> = if let Some(r) = pr.next().await? {
-            Some(r.get(0)?)
-        } else {
-            None
-        };
-        let digest = if let Some(ref p) = pid {
-            Some(embeddings::project_context_digest(&conn, p).await?)
-        } else {
-            None
-        };
-        drop(conn);
-        digest.filter(|s| !s.is_empty())
-    } else {
-        None
-    };
-
-    let agent_config = AgentConfig {
+    let mut agent_config = AgentConfig {
         agent_type: if previous_value.is_some() {
             AgentType::SingleCellTransform
         } else {
@@ -217,7 +193,7 @@ pub(crate) async fn run_single_cell_generation(
         use_context,
         column_type: Some(column_type.clone()),
         llm_provider,
-        rag_snippet,
+        rag_snippet: None,
     };
 
     let db_lock = state.db.lock().await;
@@ -250,6 +226,42 @@ pub(crate) async fn run_single_cell_generation(
 
     let prompt_for_llm =
         crate::mentions::interpolate_row_mentions(&request.prompt, &pairs);
+
+    let rag_snippet = if use_context {
+        let conn = state.db.lock().await;
+        let mut pr = conn
+            .query(
+                "SELECT project_id FROM grids WHERE id = ?1",
+                params![gid.clone()],
+            )
+            .await?;
+        let pid: Option<String> = if let Some(r) = pr.next().await? {
+            Some(r.get(0)?)
+        } else {
+            None
+        };
+        let snippets = if let Some(ref p) = pid {
+            crate::context::retrieve::retrieve_chunks(&conn, p, &prompt_for_llm, 5).await?
+        } else {
+            vec![]
+        };
+        if !snippets.is_empty() {
+            Some(crate::context::retrieve::build_rag_snippet(&snippets))
+        } else if let Some(ref p) = pid {
+            let digest = embeddings::project_context_digest(&conn, p).await?;
+            if digest.trim().is_empty() {
+                None
+            } else {
+                Some(digest)
+            }
+        } else {
+            None
+        }
+    } else {
+        None
+    };
+
+    agent_config.rag_snippet = rag_snippet;
 
     let result = orch
         .generate_single(&prompt_for_llm, &agent_config, &row_context)

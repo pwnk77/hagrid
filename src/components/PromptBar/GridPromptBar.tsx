@@ -251,6 +251,20 @@ export function GridPromptBar({
           ) : null}
         </div>
       ) : null}
+      {exec.useContext && exec.contextPreview ? (
+        <div className="grid-prompt-preview muted" role="status">
+          <span>retrieval mode: {exec.contextPreview.mode}</span>
+          {exec.contextPreview.chunks.length === 0 ? (
+            <span>no chunks matched current prompt</span>
+          ) : (
+            exec.contextPreview.chunks.map((c) => (
+              <span key={c.chunkId}>
+                {c.sourceName} ({c.score.toFixed(3)}): {c.text.slice(0, 120)}
+              </span>
+            ))
+          )}
+        </div>
+      ) : null}
       {exec.needsTargetPick ? (
         <p className="grid-prompt-hint muted">
           Planner could not resolve a single target. Pick the target above, then use selected target.

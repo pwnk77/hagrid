@@ -182,6 +182,31 @@ export interface ContextSourceRow {
   createdAt: string;
 }
 
+export interface ContextIndexStatusRow {
+  sourceId: string;
+  sourceName: string;
+  status: string;
+  chunkCount: number;
+  retrievalMode: string;
+  errorMessage: string | null;
+  updatedAt: string;
+}
+
+export interface RetrievedChunk {
+  chunkId: string;
+  sourceId: string;
+  sourceName: string;
+  text: string;
+  score: number;
+  retrievalMode: string;
+}
+
+export interface RetrievedContextPreview {
+  mode: string;
+  chunks: RetrievedChunk[];
+  ragSnippet: string;
+}
+
 export async function addContextSource(
   input: AddContextSourceInput,
 ): Promise<string> {
@@ -198,11 +223,55 @@ export async function removeContextSource(source_id: string): Promise<void> {
   return invoke("remove_context_source", { source_id });
 }
 
+export async function indexContextSource(
+  sourceId: string,
+): Promise<{
+  sourceId: string;
+  status: string;
+  chunkCount: number;
+  retrievalMode: string;
+  errorMessage: string | null;
+}> {
+  return invoke("index_context_source", { source_id: sourceId });
+}
+
+export async function getContextIndexStatus(
+  projectId: string,
+): Promise<ContextIndexStatusRow[]> {
+  return invoke("get_context_index_status", { project_id: projectId });
+}
+
 export async function searchContext(
   project_id: string,
   query: string,
 ): Promise<ContextSourceRow[]> {
   return invoke("search_context", { project_id, query });
+}
+
+export async function searchContextChunks(
+  projectId: string,
+  query: string,
+  limit?: number,
+): Promise<RetrievedChunk[]> {
+  return invoke("search_context_chunks", {
+    project_id: projectId,
+    query,
+    limit: limit ?? null,
+  });
+}
+
+export async function previewRetrievedContext(input: {
+  gridId: string;
+  prompt: string;
+  rowIndex?: number | null;
+  limit?: number;
+}): Promise<RetrievedContextPreview> {
+  return invoke("preview_retrieved_context", {
+    grid_id: input.gridId,
+    prompt: input.prompt,
+    row_index: input.rowIndex ?? null,
+    limit: input.limit ?? null,
+  });
 }
 
 export interface CsvPreview {

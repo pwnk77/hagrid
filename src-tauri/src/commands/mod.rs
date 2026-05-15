@@ -1,4 +1,5 @@
 pub mod batch_cells;
+pub mod context_index;
 pub mod extend;
 pub mod export_helpers;
 pub mod grid;
@@ -13,6 +14,7 @@ pub mod single_cell;
 pub mod types;
 
 pub use batch_cells::*;
+pub use context_index::*;
 pub use extend::*;
 pub use grid::*;
 pub use import::*;
