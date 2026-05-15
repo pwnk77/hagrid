@@ -277,6 +277,98 @@ export async function runPlannerDraft(
   return invoke("run_planner_draft", { columns, goal });
 }
 
+export type PlanOperation = "generate" | "enrich" | "transform";
+
+export interface PlanColumnRef {
+  id: string | null;
+  name: string;
+  colType: string;
+  exists: boolean;
+}
+
+export interface PlanStep {
+  id: string;
+  operation: PlanOperation;
+  promptTemplate: string;
+  sourceColumnIds: string[];
+  targetColumnIds: string[];
+  dependsOnStepIds: string[];
+}
+
+export interface PlanWarning {
+  code: string;
+  message: string;
+  blocking: boolean;
+  suggestion: string | null;
+}
+
+export interface PlanPreflight {
+  rowCount: number;
+  targetCount: number;
+  totalCellCalls: number;
+  provider: string;
+  model: string;
+  costLimitUsd: number;
+  spentUsd: number;
+  estimatedCostUsd: number;
+  budgetWarning: boolean;
+}
+
+export interface ExecutablePlan {
+  version: number;
+  gridId: string;
+  prompt: string;
+  operation: PlanOperation;
+  rowStart: number;
+  rowEnd: number;
+  sourceColumns: PlanColumnRef[];
+  targetColumns: PlanColumnRef[];
+  proposedColumns: PlanColumnRef[];
+  steps: PlanStep[];
+  warnings: PlanWarning[];
+  estimatedCalls: number;
+  preflight: PlanPreflight;
+}
+
+export interface ConfirmedPlanColumn {
+  column: PlanColumnRef;
+  created: boolean;
+}
+
+export async function previewGridPromptPlan(input: {
+  gridId: string;
+  prompt: string;
+  rowStart?: number | null;
+  rowEnd?: number | null;
+  targetColumnId?: string | null;
+  allowNewColumns?: boolean;
+  useContext?: boolean;
+}): Promise<ExecutablePlan> {
+  return invoke("preview_grid_prompt_plan", {
+    grid_id: input.gridId,
+    prompt: input.prompt,
+    row_start: input.rowStart ?? null,
+    row_end: input.rowEnd ?? null,
+    target_column_id: input.targetColumnId ?? null,
+    allow_new_columns: input.allowNewColumns ?? false,
+    use_context: input.useContext ?? false,
+  });
+}
+
+export async function confirmPlanColumn(input: {
+  gridId: string;
+  name: string;
+  colType?: string | null;
+  dependsOn?: string[] | null;
+}): Promise<ConfirmedPlanColumn> {
+  return invoke("confirm_plan_column", {
+    grid_id: input.gridId,
+    name: input.name,
+    col_type: input.colType ?? null,
+    depends_on: input.dependsOn ?? null,
+  });
+}
+
 export async function resolvePlannerJson(
   payload: string,
 ): Promise<unknown> {

@@ -13,6 +13,7 @@ mod mentions;
 mod models;
 mod orchestrator;
 mod pipeline;
+mod plan;
 mod planner;
 mod schema_resolver;
 mod state;
@@ -135,6 +136,8 @@ pub fn run() {
             commands::get_cost_summary,
             commands::check_grid_dependency_cycle,
             commands::regenerate_stale_cells,
+            commands::preview_grid_prompt_plan,
+            commands::confirm_plan_column,
         ])
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { .. } = event {

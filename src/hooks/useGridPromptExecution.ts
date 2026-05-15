@@ -1,14 +1,15 @@
 /**
- * Orchestrates grid-level prompt flow: planner → schema resolution → batch generate + global prompt history.
+ * Orchestrates grid-level prompt flow: preview plan -> optional column confirmation -> batch generate.
  */
 import { useCallback, useEffect, useState } from "react";
 import {
   cancelGeneration,
+  confirmPlanColumn,
   generateCells,
   listPromptHistory,
+  previewGridPromptPlan,
   recordPrompt,
-  resolveSchemaPlan,
-  runPlannerDraft,
+  type ExecutablePlan,
   type GridState,
   type PromptHistoryRow,
 } from "../lib/tauri";
@@ -31,11 +32,8 @@ export interface UseGridPromptExecutionArgs {
   resetBatchProgress: () => void;
 }
 
-function readTargetColumnNames(plan: unknown): string[] {
-  if (!plan || typeof plan !== "object") return [];
-  const tc = (plan as { target_columns?: unknown }).target_columns;
-  if (!Array.isArray(tc)) return [];
-  return tc.filter((x): x is string => typeof x === "string");
+function hasBlockingWarnings(plan: ExecutablePlan | null): boolean {
+  return Boolean(plan?.warnings.some((w) => w.blocking));
 }
 
 export function useGridPromptExecution({
@@ -54,8 +52,9 @@ export function useGridPromptExecution({
   const [useContext, setUseContext] = useState(false);
   const [status, setStatus] = useState<GridPromptExecStatus>("idle");
   const [error, setError] = useState<string | null>(null);
-  const [resolvedPlan, setResolvedPlan] = useState<unknown>(null);
+  const [resolvedPlan, setResolvedPlan] = useState<ExecutablePlan | null>(null);
   const [needsTargetPick, setNeedsTargetPick] = useState(false);
+  const [needsColumnCreation, setNeedsColumnCreation] = useState(false);
   const [history, setHistory] = useState<PromptHistoryRow[]>([]);
   const [histIdx, setHistIdx] = useState(-1);
 
@@ -92,7 +91,7 @@ export function useGridPromptExecution({
     }
   }, []);
 
-  const execute = useCallback(async () => {
+  const execute = useCallback(async (confirmedTarget = false) => {
     const fail = (msg: string) => {
       setError(msg);
       setStatus("error");
@@ -103,59 +102,63 @@ export function useGridPromptExecution({
       fail("No grid loaded");
       return;
     }
-    const colNames = grid.columns.map((c) => c.name);
     const text = prompt.trim();
     if (!text) {
       fail("Enter a prompt");
       return;
     }
-    if (!targetColumnId) {
-      fail("Select a target column");
-      return;
-    }
-
-    const maxRow = Math.max(0, grid.rowCount - 1);
-    let rs = Math.min(Math.max(0, rowStart), maxRow);
-    let re = Math.min(Math.max(0, rowEnd), maxRow);
-    if (re < rs) {
-      const t = rs;
-      rs = re;
-      re = t;
-    }
 
     setError(null);
     useGenUiStore.getState().setLastRunError(null);
-    setNeedsTargetPick(false);
+    if (!confirmedTarget) {
+      setNeedsTargetPick(false);
+      setNeedsColumnCreation(false);
+    }
     setResolvedPlan(null);
     resetBatchProgress();
     setStatus("planning");
     useGenUiStore.getState().setBatchBusy(true);
 
     try {
-      const plannerJson = await runPlannerDraft(colNames, text);
       setStatus("resolving");
-      const plan = await resolveSchemaPlan(colNames, plannerJson);
+      const plan = await previewGridPromptPlan({
+        gridId,
+        prompt: text,
+        rowStart,
+        rowEnd,
+        targetColumnId: confirmedTarget ? targetColumnId : null,
+        allowNewColumns: false,
+        useContext,
+      });
       setResolvedPlan(plan);
-
-      const targets = readTargetColumnNames(plan);
-      let effectiveColumnId = targetColumnId;
-
-      if (targets.length === 1) {
-        const col = grid.columns.find((c) => c.name === targets[0]);
-        if (col) {
-          effectiveColumnId = col.id;
-          setTargetColumnId(col.id);
-          setNeedsTargetPick(false);
-        } else {
-          setNeedsTargetPick(true);
-        }
-      } else if (targets.length === 0) {
-        setNeedsTargetPick(true);
-      } else {
-        setNeedsTargetPick(true);
+      setNeedsTargetPick(
+        plan.warnings.some(
+          (w) =>
+            w.code === "ambiguous_targets" ||
+            w.code === "multiple_unresolved_targets" ||
+            w.code === "no_target_resolved",
+        ),
+      );
+      setNeedsColumnCreation(
+        plan.proposedColumns.length > 0 &&
+          !plan.targetColumns.length &&
+          !confirmedTarget,
+      );
+      if (hasBlockingWarnings(plan)) {
+        const msg = plan.warnings
+          .filter((w) => w.blocking)
+          .map((w) => w.message)
+          .join(" ");
+        fail(msg);
+        return;
       }
 
-      if (!grid.columns.some((c) => c.id === effectiveColumnId)) {
+      let effectiveColumnId = plan.targetColumns[0]?.id ?? targetColumnId;
+      if (!effectiveColumnId && plan.proposedColumns.length > 0) {
+        fail("Create the proposed column before running this plan.");
+        return;
+      }
+      if (!effectiveColumnId) {
         fail("Pick a valid target column for this grid.");
         return;
       }
@@ -164,8 +167,8 @@ export function useGridPromptExecution({
       await generateCells({
         gridId,
         columnId: effectiveColumnId,
-        rowStart: rs,
-        rowEnd: re,
+        rowStart: plan.rowStart,
+        rowEnd: plan.rowEnd,
         prompt: text,
         model,
         temperature,
@@ -185,7 +188,6 @@ export function useGridPromptExecution({
       useGenUiStore.getState().setBatchBusy(false);
     }
   }, [
-    grid,
     gridId,
     prompt,
     targetColumnId,
@@ -196,7 +198,32 @@ export function useGridPromptExecution({
     useContext,
     invalidateCells,
     resetBatchProgress,
+    grid,
   ]);
+
+  const createProposedColumn = useCallback(async () => {
+    if (!grid || !gridId || !resolvedPlan || resolvedPlan.proposedColumns.length === 0) {
+      return;
+    }
+    const proposed = resolvedPlan.proposedColumns[0]!;
+    try {
+      const created = await confirmPlanColumn({
+        gridId,
+        name: proposed.name,
+        colType: proposed.colType,
+        dependsOn: resolvedPlan.sourceColumns
+          .map((s) => s.id)
+          .filter((id): id is string => Boolean(id)),
+      });
+      setTargetColumnId(created.column.id);
+      setNeedsColumnCreation(false);
+      setError(null);
+      setStatus("idle");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+      setStatus("error");
+    }
+  }, [grid, gridId, resolvedPlan]);
 
   const applyHistoryEntry = useCallback((h: PromptHistoryRow) => {
     setPrompt(h.promptText);
@@ -222,8 +249,10 @@ export function useGridPromptExecution({
     error,
     resolvedPlan,
     needsTargetPick,
+    needsColumnCreation,
     execute,
     cancel,
+    createProposedColumn,
     history,
     histIdx,
     setHistIdx,

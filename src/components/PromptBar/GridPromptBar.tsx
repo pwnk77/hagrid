@@ -187,7 +187,7 @@ export function GridPromptBar({
               disabled={busy || grid.rowCount === 0}
               onClick={() => void exec.execute()}
             >
-              {busy ? `${exec.status}…` : "Run on range"}
+              {busy ? `${exec.status}…` : "Run plan"}
             </button>
             <button
               type="button"
@@ -196,12 +196,69 @@ export function GridPromptBar({
             >
               Cancel batch
             </button>
+            {exec.needsTargetPick ? (
+              <button
+                type="button"
+                disabled={busy || grid.rowCount === 0}
+                onClick={() => void exec.execute(true)}
+              >
+                Use selected target
+              </button>
+            ) : null}
+            {exec.needsColumnCreation ? (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void exec.createProposedColumn()}
+              >
+                Create proposed column
+              </button>
+            ) : null}
           </div>
         </div>
       </div>
+      {exec.resolvedPlan ? (
+        <div className="grid-prompt-preview muted" role="status">
+          <span>
+            {exec.resolvedPlan.operation} · rows {exec.resolvedPlan.rowStart}-
+            {exec.resolvedPlan.rowEnd} · calls {exec.resolvedPlan.estimatedCalls}
+          </span>
+          <span>
+            target:{" "}
+            {exec.resolvedPlan.targetColumns.map((t) => t.name).join(", ") ||
+              "(none selected)"}
+          </span>
+          {exec.resolvedPlan.proposedColumns.length > 0 ? (
+            <span>
+              proposed:{" "}
+              {exec.resolvedPlan.proposedColumns.map((p) => p.name).join(", ")}
+            </span>
+          ) : null}
+          {exec.resolvedPlan.sourceColumns.length > 0 ? (
+            <span>
+              sources: {exec.resolvedPlan.sourceColumns.map((s) => s.name).join(", ")}
+            </span>
+          ) : null}
+          <span>
+            preflight: {exec.resolvedPlan.preflight.model} via{" "}
+            {exec.resolvedPlan.preflight.provider}
+          </span>
+          {exec.resolvedPlan.warnings.length > 0 ? (
+            <span>
+              warnings:{" "}
+              {exec.resolvedPlan.warnings.map((w) => w.message).join(" | ")}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
       {exec.needsTargetPick ? (
         <p className="grid-prompt-hint muted">
-          Planner did not name a single target column — confirm target column above before running.
+          Planner could not resolve a single target. Pick the target above, then use selected target.
+        </p>
+      ) : null}
+      {exec.needsColumnCreation ? (
+        <p className="grid-prompt-hint muted">
+          This plan proposes a new column. Create it explicitly before running.
         </p>
       ) : null}
       <div className="grid-prompt-status">
