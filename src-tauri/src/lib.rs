@@ -112,6 +112,7 @@ pub fn run() {
             commands::remove_context_source,
             commands::search_context,
             commands::export_grid_csv,
+            commands::get_context_source_detail,
             commands::run_planner_draft,
             commands::resolve_planner_json,
             commands::record_prompt,
@@ -128,6 +129,8 @@ pub fn run() {
             commands::search_prompt_history,
             commands::resolve_schema_plan,
             commands::list_ollama_models,
+            commands::preview_csv,
+            commands::import_csv_grid,
         ])
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { .. } = event {

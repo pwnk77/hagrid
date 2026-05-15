@@ -544,3 +544,141 @@ button {
   flex-direction: column;
   gap: 0.5rem;
 }
+
+/* Import / export / context (ingest manual) */
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.segmented button {
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  padding: 0.35rem 0.75rem;
+  font-size: 12px;
+}
+
+.segmented button.seg-active {
+  background: color-mix(in srgb, var(--primary) 22%, var(--background));
+}
+
+.modal-wide {
+  max-width: min(52rem, 96vw);
+}
+
+.import-preview-table-wrap {
+  overflow: auto;
+  max-height: 14rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.import-preview-table {
+  border-collapse: collapse;
+  font-size: 12px;
+  width: 100%;
+}
+
+.import-preview-table th,
+.import-preview-table td {
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.4rem;
+  text-align: left;
+}
+
+.export-format-row {
+  border: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.export-format-row legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+}
+
+.export-row-range {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.export-cols-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  max-height: 8rem;
+  overflow: auto;
+}
+
+.context-tabs {
+  width: 100%;
+}
+
+.context-file-hint {
+  font-size: 12px;
+  margin: 0 0 0.5rem;
+}
+
+.context-search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.75rem 0;
+  font-size: 12px;
+}
+
+.context-search input {
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.context-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.context-item-btn {
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.context-item-btn:hover {
+  background: color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+
+.context-remove {
+  align-self: flex-start;
+}
+
+.context-type {
+  font-size: 11px;
+}
+
+.context-preview-body {
+  max-height: 50vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  padding: 0.75rem;
+  background: var(--background);
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}

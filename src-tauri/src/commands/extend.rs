@@ -9,6 +9,10 @@ use serde_json::{json, Value};
 use tauri::State;
 use uuid::Uuid;
 
+use crate::commands::export_helpers::{
+    build_csv, build_json_rows, cell_lookup, export_row_range, grid_row_count, load_cell_map,
+    load_export_columns, GridExportOptions,
+};
 use crate::context::fetch;
 use crate::error::AppError;
 use crate::graph_sync;
@@ -142,64 +146,64 @@ pub async fn search_context(
 }
 
 #[tauri::command(rename_all = "snake_case")]
-pub async fn export_grid_csv(state: State<'_, AppState>, grid_id: String) -> Result<String, AppError> {
+pub async fn export_grid_csv(
+    state: State<'_, AppState>,
+    grid_id: String,
+    options: Option<GridExportOptions>,
+) -> Result<String, AppError> {
     let conn = state.db.lock().await;
-    let mut cols = conn
+    let headers = load_export_columns(&conn, &grid_id, options.as_ref().and_then(|o| o.column_ids.as_ref())).await?;
+    let row_count = grid_row_count(&conn, &grid_id).await?;
+    let (r0, r1) = export_row_range(row_count, options.as_ref());
+    let cell_map = load_cell_map(&conn, &grid_id, r0, r1).await?;
+    Ok(build_csv(
+        &headers,
+        r0,
+        r1,
+        &cell_map,
+        options.as_ref(),
+    ))
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ContextSourceDetail {
+    pub id: String,
+    pub project_id: String,
+    pub name: String,
+    pub source_type: String,
+    pub content: String,
+    pub created_at: String,
+}
+
+#[tauri::command(rename_all = "snake_case")]
+pub async fn get_context_source_detail(
+    state: State<'_, AppState>,
+    source_id: String,
+) -> Result<ContextSourceDetail, AppError> {
+    let conn = state.db.lock().await;
+    let mut rows = conn
         .query(
-            "SELECT id, name FROM columns WHERE grid_id = ?1 ORDER BY display_order",
-            params![grid_id.clone()],
+            "SELECT id, project_id, name, source_type, content, created_at
+             FROM context_sources WHERE id = ?1",
+            params![source_id.clone()],
         )
         .await?;
-    let mut headers: Vec<(String, String)> = Vec::new();
-    while let Some(r) = cols.next().await? {
-        headers.push((r.get(0)?, r.get(1)?));
-    }
-    let row_count: i64 = conn
-        .query(
-            "SELECT row_count FROM grids WHERE id = ?1",
-            params![grid_id.clone()],
-        )
-        .await?
+    let r = rows
         .next()
         .await?
         .ok_or_else(|| AppError::NotFound {
-            entity: "grid".into(),
-            id: grid_id.clone(),
-        })?
-        .get(0)?;
-
-    let mut csv = String::new();
-    csv.push_str(&headers.iter().map(|(_, n)| escape_csv(n)).collect::<Vec<_>>().join(","));
-    csv.push('\n');
-
-    for ri in 0..row_count {
-        let mut line: Vec<String> = Vec::new();
-        for (cid, _) in &headers {
-            let mut cr = conn
-                .query(
-                    "SELECT value FROM cells WHERE grid_id = ?1 AND row_index = ?2 AND column_id = ?3",
-                    params![grid_id.clone(), ri, cid.clone()],
-                )
-                .await?;
-            let val: Option<String> = if let Some(row) = cr.next().await? {
-                row.get(0)?
-            } else {
-                None
-            };
-            line.push(escape_csv(&val.unwrap_or_default()));
-        }
-        csv.push_str(&line.join(","));
-        csv.push('\n');
-    }
-    Ok(csv)
-}
-
-fn escape_csv(s: &str) -> String {
-    if s.contains(',') || s.contains('"') || s.contains('\n') {
-        format!("\"{}\"", s.replace('"', "\"\""))
-    } else {
-        s.to_string()
-    }
+            entity: "context_source".into(),
+            id: source_id,
+        })?;
+    Ok(ContextSourceDetail {
+        id: r.get(0)?,
+        project_id: r.get(1)?,
+        name: r.get(2)?,
+        source_type: r.get(3)?,
+        content: r.get(4)?,
+        created_at: r.get(5)?,
+    })
 }
 
 #[tauri::command(rename_all = "snake_case")]
@@ -410,51 +414,14 @@ pub async fn stop_enrichment_pipeline(
 pub async fn export_grid_json(
     state: State<'_, AppState>,
     grid_id: String,
+    options: Option<GridExportOptions>,
 ) -> Result<String, AppError> {
     let conn = state.db.lock().await;
-    let mut cols = conn
-        .query(
-            "SELECT id, name FROM columns WHERE grid_id = ?1 ORDER BY display_order",
-            params![grid_id.clone()],
-        )
-        .await?;
-    let mut headers: Vec<(String, String)> = Vec::new();
-    while let Some(r) = cols.next().await? {
-        headers.push((r.get(0)?, r.get(1)?));
-    }
-    let row_count: i64 = conn
-        .query(
-            "SELECT row_count FROM grids WHERE id = ?1",
-            params![grid_id.clone()],
-        )
-        .await?
-        .next()
-        .await?
-        .ok_or_else(|| AppError::NotFound {
-            entity: "grid".into(),
-            id: grid_id.clone(),
-        })?
-        .get(0)?;
-
-    let mut rows_json: Vec<Value> = Vec::new();
-    for ri in 0..row_count {
-        let mut row = serde_json::Map::new();
-        for (cid, name) in &headers {
-            let mut cr = conn
-                .query(
-                    "SELECT value FROM cells WHERE grid_id = ?1 AND row_index = ?2 AND column_id = ?3",
-                    params![grid_id.clone(), ri, cid.clone()],
-                )
-                .await?;
-            let val: Option<String> = if let Some(row) = cr.next().await? {
-                row.get(0)?
-            } else {
-                None
-            };
-            row.insert(name.clone(), json!(val.unwrap_or_default()));
-        }
-        rows_json.push(Value::Object(row));
-    }
+    let headers = load_export_columns(&conn, &grid_id, options.as_ref().and_then(|o| o.column_ids.as_ref())).await?;
+    let row_count = grid_row_count(&conn, &grid_id).await?;
+    let (r0, r1) = export_row_range(row_count, options.as_ref());
+    let cell_map = load_cell_map(&conn, &grid_id, r0, r1).await?;
+    let rows_json = build_json_rows(&headers, r0, r1, &cell_map, options.as_ref());
     serde_json::to_string(&rows_json).map_err(|e| AppError::Internal(e.to_string()))
 }
 
@@ -463,58 +430,71 @@ pub async fn export_grid_xlsx(
     state: State<'_, AppState>,
     grid_id: String,
     path: String,
+    options: Option<GridExportOptions>,
 ) -> Result<(), AppError> {
     use rust_xlsxwriter::Workbook;
 
     let conn = state.db.lock().await;
-    let mut cols = conn
-        .query(
-            "SELECT id, name FROM columns WHERE grid_id = ?1 ORDER BY display_order",
-            params![grid_id.clone()],
-        )
-        .await?;
-    let mut headers: Vec<(String, String)> = Vec::new();
-    while let Some(r) = cols.next().await? {
-        headers.push((r.get(0)?, r.get(1)?));
-    }
-    let row_count: i64 = conn
-        .query(
-            "SELECT row_count FROM grids WHERE id = ?1",
-            params![grid_id.clone()],
-        )
-        .await?
-        .next()
-        .await?
-        .ok_or_else(|| AppError::NotFound {
-            entity: "grid".into(),
-            id: grid_id.clone(),
-        })?
-        .get(0)?;
+    let headers = load_export_columns(&conn, &grid_id, options.as_ref().and_then(|o| o.column_ids.as_ref())).await?;
+    let row_count = grid_row_count(&conn, &grid_id).await?;
+    let (r0, r1) = export_row_range(row_count, options.as_ref());
+    let cell_map = load_cell_map(&conn, &grid_id, r0, r1).await?;
+    drop(conn);
+
+    let inc_s = options.as_ref().map(|o| o.include_status).unwrap_or(false);
+    let inc_m = options.as_ref().map(|o| o.include_metadata).unwrap_or(false);
 
     let mut wb = Workbook::new();
     let sheet = wb.add_worksheet();
-    for (i, (_, name)) in headers.iter().enumerate() {
+    let mut col_i: u16 = 0;
+    for h in &headers {
         sheet
-            .write_string(0, i as u16, name)
+            .write_string(0, col_i, &h.name)
             .map_err(|e| AppError::Io(e.to_string()))?;
-    }
-    for ri in 0..row_count {
-        for (ci, (cid, _)) in headers.iter().enumerate() {
-            let mut cr = conn
-                .query(
-                    "SELECT value FROM cells WHERE grid_id = ?1 AND row_index = ?2 AND column_id = ?3",
-                    params![grid_id.clone(), ri, cid.clone()],
-                )
-                .await?;
-            let val: String = if let Some(row) = cr.next().await? {
-                row.get::<Option<String>>(0)?.unwrap_or_default()
-            } else {
-                String::new()
-            };
+        col_i += 1;
+        if inc_s {
             sheet
-                .write_string((ri + 1) as u32, ci as u16, &val)
+                .write_string(0, col_i, &format!("{}__status", h.name))
                 .map_err(|e| AppError::Io(e.to_string()))?;
+            col_i += 1;
         }
+        if inc_m {
+            sheet
+                .write_string(0, col_i, &format!("{}__meta", h.name))
+                .map_err(|e| AppError::Io(e.to_string()))?;
+            col_i += 1;
+        }
+    }
+
+    let mut excel_row: u32 = 1;
+    for ri in r0..=r1 {
+        let mut c: u16 = 0;
+        for h in &headers {
+            let cell = cell_lookup(&cell_map, ri, &h.id);
+            sheet
+                .write_string(excel_row, c, &cell.value)
+                .map_err(|e| AppError::Io(e.to_string()))?;
+            c += 1;
+            if inc_s {
+                sheet
+                    .write_string(excel_row, c, &cell.status)
+                    .map_err(|e| AppError::Io(e.to_string()))?;
+                c += 1;
+            }
+            if inc_m {
+                let meta = json!({
+                    "source": cell.source,
+                    "modelUsed": cell.model_used,
+                    "updatedAt": cell.updated_at,
+                })
+                .to_string();
+                sheet
+                    .write_string(excel_row, c, &meta)
+                    .map_err(|e| AppError::Io(e.to_string()))?;
+                c += 1;
+            }
+        }
+        excel_row += 1;
     }
     wb.save(std::path::Path::new(&path))
         .map_err(|e| AppError::Io(format!("xlsx save: {}", e)))?;

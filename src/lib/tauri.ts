@@ -205,8 +205,69 @@ export async function searchContext(
   return invoke("search_context", { project_id, query });
 }
 
-export async function exportGridCsv(grid_id: string): Promise<string> {
-  return invoke("export_grid_csv", { grid_id });
+export interface CsvPreview {
+  headers: string[];
+  rows: string[][];
+  totalDataRows: number;
+}
+
+export async function previewCsv(
+  csvText: string,
+  hasHeaders: boolean,
+  maxRows?: number | null,
+): Promise<CsvPreview> {
+  return invoke("preview_csv", {
+    csv_text: csvText,
+    has_headers: hasHeaders,
+    max_rows: maxRows ?? null,
+  });
+}
+
+export async function importCsvGrid(
+  projectId: string,
+  name: string,
+  csvText: string,
+  hasHeaders: boolean,
+): Promise<Grid> {
+  return invoke("import_csv_grid", {
+    project_id: projectId,
+    name,
+    csv_text: csvText,
+    has_headers: hasHeaders,
+  });
+}
+
+export interface ContextSourceDetail {
+  id: string;
+  projectId: string;
+  name: string;
+  sourceType: string;
+  content: string;
+  createdAt: string;
+}
+
+export async function getContextSourceDetail(
+  sourceId: string,
+): Promise<ContextSourceDetail> {
+  return invoke("get_context_source_detail", { source_id: sourceId });
+}
+
+export interface GridExportOptions {
+  includeStatus?: boolean;
+  includeMetadata?: boolean;
+  rowStart?: number | null;
+  rowEnd?: number | null;
+  columnIds?: string[] | null;
+}
+
+export async function exportGridCsv(
+  grid_id: string,
+  options?: GridExportOptions | null,
+): Promise<string> {
+  return invoke("export_grid_csv", {
+    grid_id,
+    options: options ?? null,
+  });
 }
 
 export async function runPlannerDraft(
@@ -285,15 +346,26 @@ export async function stopEnrichmentPipeline(grid_id: string): Promise<void> {
   return invoke("stop_enrichment_pipeline", { grid_id });
 }
 
-export async function exportGridJson(grid_id: string): Promise<string> {
-  return invoke("export_grid_json", { grid_id });
+export async function exportGridJson(
+  grid_id: string,
+  options?: GridExportOptions | null,
+): Promise<string> {
+  return invoke("export_grid_json", {
+    grid_id,
+    options: options ?? null,
+  });
 }
 
 export async function exportGridXlsx(
   grid_id: string,
   path: string,
+  options?: GridExportOptions | null,
 ): Promise<void> {
-  return invoke("export_grid_xlsx", { grid_id, path });
+  return invoke("export_grid_xlsx", {
+    grid_id,
+    path,
+    options: options ?? null,
+  });
 }
 
 export async function searchPromptHistory(

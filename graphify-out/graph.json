@@ -9,7 +9,7 @@
       "source_file": "vite.config.ts",
       "source_location": "L1",
       "id": "vite_config_ts",
-      "community": 31,
+      "community": 33,
       "norm_label": "vite.config.ts"
     },
     {
@@ -18,7 +18,7 @@
       "source_file": "research/code/tanstack-components.tsx",
       "source_location": "L1",
       "id": "research_code_tanstack_components_tsx",
-      "community": 15,
+      "community": 16,
       "norm_label": "tanstack-components.tsx"
     },
     {
@@ -27,7 +27,7 @@
       "source_file": "research/code/tanstack-components.tsx",
       "source_location": "L142",
       "id": "code_tanstack_components_sortstatusfn",
-      "community": 15,
+      "community": 16,
       "norm_label": "sortstatusfn()"
     },
     {
@@ -36,7 +36,7 @@
       "source_file": "research/code/tanstack-components.tsx",
       "source_location": "L154",
       "id": "code_tanstack_components_fuzzyfilter",
-      "community": 15,
+      "community": 16,
       "norm_label": "fuzzyfilter()"
     },
     {
@@ -45,7 +45,7 @@
       "source_file": "research/code/tanstack-components.tsx",
       "source_location": "L177",
       "id": "code_tanstack_components_indeterminatecheckbox",
-      "community": 15,
+      "community": 16,
       "norm_label": "indeterminatecheckbox()"
     },
     {
@@ -54,7 +54,7 @@
       "source_file": "research/code/tanstack-components.tsx",
       "source_location": "L214",
       "id": "code_tanstack_components_debouncedinput",
-      "community": 15,
+      "community": 16,
       "norm_label": "debouncedinput()"
     },
     {
@@ -63,7 +63,7 @@
       "source_file": "research/code/tanstack-components.tsx",
       "source_location": "L445",
       "id": "code_tanstack_components_animate",
-      "community": 15,
+      "community": 16,
       "norm_label": "animate()"
     },
     {
@@ -234,7 +234,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L1",
       "id": "research_code_worker_pool_rs",
-      "community": 9,
+      "community": 10,
       "norm_label": "worker-pool.rs"
     },
     {
@@ -243,7 +243,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L55",
       "id": "code_worker_pool_workerpoolerror",
-      "community": 9,
+      "community": 10,
       "norm_label": "workerpoolerror"
     },
     {
@@ -252,7 +252,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L97",
       "id": "code_worker_pool_batchworkerconfig",
-      "community": 9,
+      "community": 10,
       "norm_label": "batchworkerconfig"
     },
     {
@@ -261,7 +261,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L121",
       "id": "code_worker_pool_batchworkerconfig_default",
-      "community": 9,
+      "community": 10,
       "norm_label": ".default()"
     },
     {
@@ -270,7 +270,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L137",
       "id": "code_worker_pool_batchprogress",
-      "community": 9,
+      "community": 10,
       "norm_label": "batchprogress"
     },
     {
@@ -279,7 +279,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L195",
       "id": "code_worker_pool_batchsummary",
-      "community": 9,
+      "community": 10,
       "norm_label": "batchsummary"
     },
     {
@@ -288,7 +288,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L210",
       "id": "code_worker_pool_celljob",
-      "community": 9,
+      "community": 10,
       "norm_label": "celljob"
     },
     {
@@ -297,7 +297,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L219",
       "id": "code_worker_pool_batchplan",
-      "community": 9,
+      "community": 10,
       "norm_label": "batchplan"
     },
     {
@@ -306,7 +306,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L225",
       "id": "code_worker_pool_planrow",
-      "community": 9,
+      "community": 10,
       "norm_label": "planrow"
     },
     {
@@ -315,7 +315,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L234",
       "id": "code_worker_pool_ratelimiter",
-      "community": 9,
+      "community": 10,
       "norm_label": "ratelimiter"
     },
     {
@@ -324,7 +324,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L245",
       "id": "code_worker_pool_ratelimiter_new",
-      "community": 9,
+      "community": 10,
       "norm_label": ".new()"
     },
     {
@@ -333,7 +333,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L261",
       "id": "code_worker_pool_ratelimiter_acquire",
-      "community": 9,
+      "community": 10,
       "norm_label": ".acquire()"
     },
     {
@@ -342,7 +342,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L284",
       "id": "code_worker_pool_retry_backoff",
-      "community": 9,
+      "community": 10,
       "norm_label": "retry_backoff()"
     },
     {
@@ -351,7 +351,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L303",
       "id": "code_worker_pool_is_retryable",
-      "community": 9,
+      "community": 10,
       "norm_label": "is_retryable()"
     },
     {
@@ -360,7 +360,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L325",
       "id": "code_worker_pool_cellresult",
-      "community": 9,
+      "community": 10,
       "norm_label": "cellresult"
     },
     {
@@ -369,7 +369,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L363",
       "id": "code_worker_pool_batchworkerpool",
-      "community": 9,
+      "community": 10,
       "norm_label": "batchworkerpool"
     },
     {
@@ -378,7 +378,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L373",
       "id": "code_worker_pool_batchworkerpool_new",
-      "community": 9,
+      "community": 10,
       "norm_label": ".new()"
     },
     {
@@ -387,7 +387,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L383",
       "id": "code_worker_pool_batchworkerpool_new_with_cancel",
-      "community": 9,
+      "community": 10,
       "norm_label": ".new_with_cancel()"
     },
     {
@@ -396,7 +396,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L388",
       "id": "code_worker_pool_batchworkerpool_cancellation_token",
-      "community": 9,
+      "community": 10,
       "norm_label": ".cancellation_token()"
     },
     {
@@ -405,7 +405,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L396",
       "id": "code_worker_pool_batchworkerpool_cancel",
-      "community": 9,
+      "community": 10,
       "norm_label": ".cancel()"
     },
     {
@@ -414,7 +414,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L404",
       "id": "code_worker_pool_batchworkerpool_reset_cancel",
-      "community": 9,
+      "community": 10,
       "norm_label": ".reset_cancel()"
     },
     {
@@ -423,7 +423,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L413",
       "id": "code_worker_pool_batchworkerpool_submit_batch",
-      "community": 9,
+      "community": 10,
       "norm_label": ".submit_batch()"
     },
     {
@@ -432,7 +432,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L456",
       "id": "code_worker_pool_batchworkerpool_run_batch",
-      "community": 9,
+      "community": 10,
       "norm_label": ".run_batch()"
     },
     {
@@ -441,7 +441,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L638",
       "id": "code_worker_pool_batchworkerpool_process_cell_with_retry",
-      "community": 9,
+      "community": 10,
       "norm_label": ".process_cell_with_retry()"
     },
     {
@@ -450,7 +450,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L741",
       "id": "code_worker_pool_batchworkerpool_make_processor",
-      "community": 9,
+      "community": 10,
       "norm_label": ".make_processor()"
     },
     {
@@ -459,7 +459,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L759",
       "id": "code_worker_pool_test_basic_batch_execution",
-      "community": 9,
+      "community": 10,
       "norm_label": "test_basic_batch_execution()"
     },
     {
@@ -468,7 +468,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L816",
       "id": "code_worker_pool_test_cancellation",
-      "community": 9,
+      "community": 10,
       "norm_label": "test_cancellation()"
     },
     {
@@ -477,7 +477,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L874",
       "id": "code_worker_pool_test_rate_limiting",
-      "community": 9,
+      "community": 10,
       "norm_label": "test_rate_limiting()"
     },
     {
@@ -486,7 +486,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L928",
       "id": "code_worker_pool_test_retry_logic",
-      "community": 9,
+      "community": 10,
       "norm_label": "test_retry_logic()"
     },
     {
@@ -495,7 +495,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L985",
       "id": "code_worker_pool_test_error_collection",
-      "community": 9,
+      "community": 10,
       "norm_label": "test_error_collection()"
     },
     {
@@ -504,7 +504,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L1020",
       "id": "code_worker_pool_make_test_plan",
-      "community": 9,
+      "community": 10,
       "norm_label": "make_test_plan()"
     },
     {
@@ -1566,7 +1566,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1062",
       "id": "code_ollama_client_super_providererror",
-      "community": 24,
+      "community": 25,
       "norm_label": "super::providererror"
     },
     {
@@ -1575,7 +1575,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1063",
       "id": "code_ollama_client_super_providererror_from",
-      "community": 24,
+      "community": 25,
       "norm_label": ".from()"
     },
     {
@@ -1701,7 +1701,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L1",
       "id": "research_code_openrouter_client_rs",
-      "community": 3,
+      "community": 4,
       "norm_label": "openrouter-client.rs"
     },
     {
@@ -1710,7 +1710,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L69",
       "id": "code_openrouter_client_llmerror",
-      "community": 3,
+      "community": 4,
       "norm_label": "llmerror"
     },
     {
@@ -1719,7 +1719,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L110",
       "id": "code_openrouter_client_agentkind",
-      "community": 3,
+      "community": 4,
       "norm_label": "agentkind"
     },
     {
@@ -1728,7 +1728,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L123",
       "id": "code_openrouter_client_agentkind_all",
-      "community": 3,
+      "community": 4,
       "norm_label": ".all()"
     },
     {
@@ -1746,7 +1746,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L145",
       "id": "code_openrouter_client_agentkind_fmt",
-      "community": 3,
+      "community": 4,
       "norm_label": ".fmt()"
     },
     {
@@ -1755,7 +1755,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L157",
       "id": "code_openrouter_client_agentmodelconfig",
-      "community": 3,
+      "community": 4,
       "norm_label": "agentmodelconfig"
     },
     {
@@ -1764,7 +1764,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L173",
       "id": "code_openrouter_client_agentmodelconfig_default",
-      "community": 3,
+      "community": 4,
       "norm_label": ".default()"
     },
     {
@@ -1773,7 +1773,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L189",
       "id": "code_openrouter_client_agentmodelconfig_for_agent",
-      "community": 3,
+      "community": 4,
       "norm_label": ".for_agent()"
     },
     {
@@ -1782,7 +1782,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L260",
       "id": "code_openrouter_client_costtracker",
-      "community": 3,
+      "community": 4,
       "norm_label": "costtracker"
     },
     {
@@ -1791,7 +1791,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L269",
       "id": "code_openrouter_client_modelcost",
-      "community": 3,
+      "community": 4,
       "norm_label": "modelcost"
     },
     {
@@ -1800,7 +1800,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L277",
       "id": "code_openrouter_client_costtracker_new",
-      "community": 3,
+      "community": 4,
       "norm_label": ".new()"
     },
     {
@@ -1809,7 +1809,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L282",
       "id": "code_openrouter_client_costtracker_record",
-      "community": 3,
+      "community": 4,
       "norm_label": ".record()"
     },
     {
@@ -1818,7 +1818,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L301",
       "id": "code_openrouter_client_costtracker_estimate_cost",
-      "community": 3,
+      "community": 4,
       "norm_label": ".estimate_cost()"
     },
     {
@@ -1827,7 +1827,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L308",
       "id": "code_openrouter_client_modelrates",
-      "community": 3,
+      "community": 4,
       "norm_label": "modelrates"
     },
     {
@@ -1836,7 +1836,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L314",
       "id": "code_openrouter_client_modelrates_for_model",
-      "community": 3,
+      "community": 4,
       "norm_label": ".for_model()"
     },
     {
@@ -1845,7 +1845,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L371",
       "id": "code_openrouter_client_llmretryconfig",
-      "community": 3,
+      "community": 4,
       "norm_label": "llmretryconfig"
     },
     {
@@ -1854,7 +1854,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L380",
       "id": "code_openrouter_client_llmretryconfig_default",
-      "community": 3,
+      "community": 4,
       "norm_label": ".default()"
     },
     {
@@ -1863,7 +1863,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L391",
       "id": "code_openrouter_client_retryconfig",
-      "community": 25,
+      "community": 26,
       "norm_label": "retryconfig"
     },
     {
@@ -1872,7 +1872,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L392",
       "id": "code_openrouter_client_retryconfig_from",
-      "community": 25,
+      "community": 26,
       "norm_label": ".from()"
     },
     {
@@ -1881,7 +1881,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L411",
       "id": "code_openrouter_client_llmrouter",
-      "community": 3,
+      "community": 4,
       "norm_label": "llmrouter"
     },
     {
@@ -1890,7 +1890,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L422",
       "id": "code_openrouter_client_llmrouter_new",
-      "community": 3,
+      "community": 4,
       "norm_label": ".new()"
     },
     {
@@ -1899,7 +1899,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L429",
       "id": "code_openrouter_client_llmrouter_from_env",
-      "community": 3,
+      "community": 4,
       "norm_label": ".from_env()"
     },
     {
@@ -1908,7 +1908,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L436",
       "id": "code_openrouter_client_llmrouter_with_client",
-      "community": 3,
+      "community": 4,
       "norm_label": ".with_client()"
     },
     {
@@ -1917,7 +1917,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L451",
       "id": "code_openrouter_client_llmrouter_production",
-      "community": 3,
+      "community": 4,
       "norm_label": ".production()"
     },
     {
@@ -1926,7 +1926,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L472",
       "id": "code_openrouter_client_llmrouter_configure_agent",
-      "community": 3,
+      "community": 4,
       "norm_label": ".configure_agent()"
     },
     {
@@ -1935,7 +1935,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L482",
       "id": "code_openrouter_client_llmrouter_with_retry_config",
-      "community": 3,
+      "community": 4,
       "norm_label": ".with_retry_config()"
     },
     {
@@ -1944,7 +1944,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L488",
       "id": "code_openrouter_client_llmrouter_agent_config",
-      "community": 3,
+      "community": 4,
       "norm_label": ".agent_config()"
     },
     {
@@ -1953,7 +1953,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L493",
       "id": "code_openrouter_client_llmrouter_client",
-      "community": 3,
+      "community": 4,
       "norm_label": ".client()"
     },
     {
@@ -1962,7 +1962,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L498",
       "id": "code_openrouter_client_llmrouter_costs",
-      "community": 3,
+      "community": 4,
       "norm_label": ".costs()"
     },
     {
@@ -1971,7 +1971,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L503",
       "id": "code_openrouter_client_llmrouter_reset_costs",
-      "community": 3,
+      "community": 4,
       "norm_label": ".reset_costs()"
     },
     {
@@ -1980,7 +1980,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L513",
       "id": "code_openrouter_client_llmrouter_generate_cell",
-      "community": 3,
+      "community": 4,
       "norm_label": ".generate_cell()"
     },
     {
@@ -1989,7 +1989,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L557",
       "id": "code_openrouter_client_llmrouter_generate_structured_inner",
-      "community": 3,
+      "community": 4,
       "norm_label": ".generate_structured_inner()"
     },
     {
@@ -1998,7 +1998,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L622",
       "id": "code_openrouter_client_batchitem",
-      "community": 3,
+      "community": 4,
       "norm_label": "batchitem"
     },
     {
@@ -2007,7 +2007,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L630",
       "id": "code_openrouter_client_batchcell",
-      "community": 3,
+      "community": 4,
       "norm_label": "batchcell"
     },
     {
@@ -2016,7 +2016,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L639",
       "id": "code_openrouter_client_llmrouter_generate_batch",
-      "community": 3,
+      "community": 4,
       "norm_label": ".generate_batch()"
     },
     {
@@ -2025,7 +2025,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L718",
       "id": "code_openrouter_client_llmrouter_stream_cells",
-      "community": 3,
+      "community": 4,
       "norm_label": ".stream_cells()"
     },
     {
@@ -2034,7 +2034,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L832",
       "id": "code_openrouter_client_llmrouter_list_models",
-      "community": 3,
+      "community": 4,
       "norm_label": ".list_models()"
     },
     {
@@ -2043,7 +2043,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L848",
       "id": "code_openrouter_client_llmrouter_check_credits",
-      "community": 3,
+      "community": 4,
       "norm_label": ".check_credits()"
     },
     {
@@ -2052,7 +2052,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L859",
       "id": "code_openrouter_client_llmrouter_complete_text",
-      "community": 3,
+      "community": 4,
       "norm_label": ".complete_text()"
     },
     {
@@ -2061,7 +2061,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L910",
       "id": "code_openrouter_client_llmrouter_backoff_duration",
-      "community": 3,
+      "community": 4,
       "norm_label": ".backoff_duration()"
     },
     {
@@ -2070,7 +2070,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L924",
       "id": "code_openrouter_client_streamevent",
-      "community": 3,
+      "community": 4,
       "norm_label": "streamevent"
     },
     {
@@ -2079,7 +2079,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L949",
       "id": "code_openrouter_client_cell_enrichment_schema",
-      "community": 3,
+      "community": 4,
       "norm_label": "cell_enrichment_schema()"
     },
     {
@@ -2088,7 +2088,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L972",
       "id": "code_openrouter_client_schema_inference_schema",
-      "community": 3,
+      "community": 4,
       "norm_label": "schema_inference_schema()"
     },
     {
@@ -2097,7 +2097,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L1009",
       "id": "code_openrouter_client_test_agent_kind_roundtrip",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_agent_kind_roundtrip()"
     },
     {
@@ -2106,7 +2106,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L1018",
       "id": "code_openrouter_client_test_agent_model_config_defaults",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_agent_model_config_defaults()"
     },
     {
@@ -2115,7 +2115,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L1025",
       "id": "code_openrouter_client_test_cost_tracker",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_cost_tracker()"
     },
     {
@@ -2124,7 +2124,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L1045",
       "id": "code_openrouter_client_test_estimate_cost",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_estimate_cost()"
     },
     {
@@ -2133,7 +2133,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L1052",
       "id": "code_openrouter_client_test_cell_enrichment_schema",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_cell_enrichment_schema()"
     },
     {
@@ -2142,7 +2142,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L1059",
       "id": "code_openrouter_client_test_schema_inference_schema",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_schema_inference_schema()"
     },
     {
@@ -2151,7 +2151,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L1066",
       "id": "code_openrouter_client_test_llm_retry_config_conversion",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_llm_retry_config_conversion()"
     },
     {
@@ -2160,7 +2160,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L1075",
       "id": "code_openrouter_client_test_batch_item_serde",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_batch_item_serde()"
     },
     {
@@ -2169,7 +2169,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L1088",
       "id": "code_openrouter_client_test_model_rates_for_all_agents",
-      "community": 3,
+      "community": 4,
       "norm_label": "test_model_rates_for_all_agents()"
     },
     {
@@ -2178,7 +2178,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L1",
       "id": "research_code_streaming_events_rs",
-      "community": 4,
+      "community": 5,
       "norm_label": "streaming-events.rs"
     },
     {
@@ -2187,7 +2187,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L34",
       "id": "code_streaming_events_cellstatus",
-      "community": 4,
+      "community": 5,
       "norm_label": "cellstatus"
     },
     {
@@ -2196,7 +2196,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L46",
       "id": "code_streaming_events_cellupdatedata",
-      "community": 4,
+      "community": 5,
       "norm_label": "cellupdatedata"
     },
     {
@@ -2205,7 +2205,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L67",
       "id": "code_streaming_events_progressdata",
-      "community": 4,
+      "community": 5,
       "norm_label": "progressdata"
     },
     {
@@ -2214,7 +2214,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L83",
       "id": "code_streaming_events_completedata",
-      "community": 4,
+      "community": 5,
       "norm_label": "completedata"
     },
     {
@@ -2223,7 +2223,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L98",
       "id": "code_streaming_events_errordata",
-      "community": 4,
+      "community": 5,
       "norm_label": "errordata"
     },
     {
@@ -2232,7 +2232,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L114",
       "id": "code_streaming_events_errorkind",
-      "community": 4,
+      "community": 5,
       "norm_label": "errorkind"
     },
     {
@@ -2241,7 +2241,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L124",
       "id": "code_streaming_events_errorkind_as_str",
-      "community": 4,
+      "community": 5,
       "norm_label": ".as_str()"
     },
     {
@@ -2250,7 +2250,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L139",
       "id": "code_streaming_events_batchcellupdatedata",
-      "community": 4,
+      "community": 5,
       "norm_label": "batchcellupdatedata"
     },
     {
@@ -2259,7 +2259,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L148",
       "id": "code_streaming_events_cellupdatednotification",
-      "community": 4,
+      "community": 5,
       "norm_label": "cellupdatednotification"
     },
     {
@@ -2268,7 +2268,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L158",
       "id": "code_streaming_events_generationcompletenotification",
-      "community": 4,
+      "community": 5,
       "norm_label": "generationcompletenotification"
     },
     {
@@ -2277,7 +2277,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L182",
       "id": "code_streaming_events_generationstreamevent",
-      "community": 4,
+      "community": 5,
       "norm_label": "generationstreamevent"
     },
     {
@@ -2286,7 +2286,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L198",
       "id": "code_streaming_events_emissionstrategy",
-      "community": 4,
+      "community": 5,
       "norm_label": "emissionstrategy"
     },
     {
@@ -2295,7 +2295,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L217",
       "id": "code_streaming_events_emissionstrategy_default",
-      "community": 4,
+      "community": 5,
       "norm_label": ".default()"
     },
     {
@@ -2304,7 +2304,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L228",
       "id": "code_streaming_events_progresstracker",
-      "community": 4,
+      "community": 5,
       "norm_label": "progresstracker"
     },
     {
@@ -2313,7 +2313,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L242",
       "id": "code_streaming_events_progresstracker_new",
-      "community": 4,
+      "community": 5,
       "norm_label": ".new()"
     },
     {
@@ -2322,7 +2322,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L259",
       "id": "code_streaming_events_progresstracker_record_success",
-      "community": 4,
+      "community": 5,
       "norm_label": ".record_success()"
     },
     {
@@ -2331,7 +2331,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L267",
       "id": "code_streaming_events_progresstracker_record_failure",
-      "community": 4,
+      "community": 5,
       "norm_label": ".record_failure()"
     },
     {
@@ -2340,7 +2340,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L273",
       "id": "code_streaming_events_progresstracker_should_notify_progress",
-      "community": 4,
+      "community": 5,
       "norm_label": ".should_notify_progress()"
     },
     {
@@ -2349,7 +2349,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L284",
       "id": "code_streaming_events_progresstracker_to_progress",
-      "community": 4,
+      "community": 5,
       "norm_label": ".to_progress()"
     },
     {
@@ -2358,7 +2358,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L297",
       "id": "code_streaming_events_progresstracker_to_complete",
-      "community": 4,
+      "community": 5,
       "norm_label": ".to_complete()"
     },
     {
@@ -2367,7 +2367,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L312",
       "id": "code_streaming_events_progresstracker_estimate_cost",
-      "community": 4,
+      "community": 5,
       "norm_label": ".estimate_cost()"
     },
     {
@@ -2376,7 +2376,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L324",
       "id": "code_streaming_events_progresstracker_elapsed_ms",
-      "community": 4,
+      "community": 5,
       "norm_label": ".elapsed_ms()"
     },
     {
@@ -2385,7 +2385,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L345",
       "id": "code_streaming_events_streamingmanager",
-      "community": 4,
+      "community": 5,
       "norm_label": "streamingmanager"
     },
     {
@@ -2394,7 +2394,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L367",
       "id": "code_streaming_events_streamingmanager_new",
-      "community": 4,
+      "community": 5,
       "norm_label": ".new()"
     },
     {
@@ -2403,7 +2403,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L391",
       "id": "code_streaming_events_streamingmanager_emit_cell_update",
-      "community": 4,
+      "community": 5,
       "norm_label": ".emit_cell_update()"
     },
     {
@@ -2412,7 +2412,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L420",
       "id": "code_streaming_events_streamingmanager_flush_batch",
-      "community": 4,
+      "community": 5,
       "norm_label": ".flush_batch()"
     },
     {
@@ -2421,7 +2421,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L439",
       "id": "code_streaming_events_streamingmanager_emit_progress",
-      "community": 4,
+      "community": 5,
       "norm_label": ".emit_progress()"
     },
     {
@@ -2430,7 +2430,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L466",
       "id": "code_streaming_events_streamingmanager_emit_complete",
-      "community": 4,
+      "community": 5,
       "norm_label": ".emit_complete()"
     },
     {
@@ -2439,7 +2439,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L504",
       "id": "code_streaming_events_streamingmanager_emit_error",
-      "community": 4,
+      "community": 5,
       "norm_label": ".emit_error()"
     },
     {
@@ -2448,7 +2448,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L543",
       "id": "code_streaming_events_streamingmanager_record_success",
-      "community": 4,
+      "community": 5,
       "norm_label": ".record_success()"
     },
     {
@@ -2457,7 +2457,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L549",
       "id": "code_streaming_events_streamingmanager_record_failure",
-      "community": 4,
+      "community": 5,
       "norm_label": ".record_failure()"
     },
     {
@@ -2466,7 +2466,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L555",
       "id": "code_streaming_events_streamingmanager_progress_data",
-      "community": 4,
+      "community": 5,
       "norm_label": ".progress_data()"
     },
     {
@@ -2475,7 +2475,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L561",
       "id": "code_streaming_events_streamingmanager_grid_id",
-      "community": 4,
+      "community": 5,
       "norm_label": ".grid_id()"
     },
     {
@@ -2484,7 +2484,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L573",
       "id": "code_streaming_events_generationconfig",
-      "community": 4,
+      "community": 5,
       "norm_label": "generationconfig"
     },
     {
@@ -2493,7 +2493,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L589",
       "id": "code_streaming_events_generationconfig_default",
-      "community": 4,
+      "community": 5,
       "norm_label": ".default()"
     },
     {
@@ -2502,7 +2502,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L606",
       "id": "code_streaming_events_estimate_tokens",
-      "community": 4,
+      "community": 5,
       "norm_label": "estimate_tokens()"
     },
     {
@@ -2511,7 +2511,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L611",
       "id": "code_streaming_events_estimate_cost",
-      "community": 4,
+      "community": 5,
       "norm_label": "estimate_cost()"
     },
     {
@@ -2520,7 +2520,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L754",
       "id": "code_streaming_events_test_progress_tracker_new",
-      "community": 4,
+      "community": 5,
       "norm_label": "test_progress_tracker_new()"
     },
     {
@@ -2529,7 +2529,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L768",
       "id": "code_streaming_events_test_progress_tracker_record_success",
-      "community": 4,
+      "community": 5,
       "norm_label": "test_progress_tracker_record_success()"
     },
     {
@@ -2538,7 +2538,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L783",
       "id": "code_streaming_events_test_progress_tracker_record_failure",
-      "community": 4,
+      "community": 5,
       "norm_label": "test_progress_tracker_record_failure()"
     },
     {
@@ -2547,7 +2547,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L796",
       "id": "code_streaming_events_test_progress_tracker_mixed",
-      "community": 4,
+      "community": 5,
       "norm_label": "test_progress_tracker_mixed()"
     },
     {
@@ -2556,7 +2556,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L815",
       "id": "code_streaming_events_test_progress_to_progress",
-      "community": 4,
+      "community": 5,
       "norm_label": "test_progress_to_progress()"
     },
     {
@@ -2565,7 +2565,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L830",
       "id": "code_streaming_events_test_progress_to_complete",
-      "community": 4,
+      "community": 5,
       "norm_label": "test_progress_to_complete()"
     },
     {
@@ -2574,7 +2574,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L851",
       "id": "code_streaming_events_test_estimate_tokens",
-      "community": 4,
+      "community": 5,
       "norm_label": "test_estimate_tokens()"
     },
     {
@@ -2583,7 +2583,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L857",
       "id": "code_streaming_events_test_estimate_cost",
-      "community": 4,
+      "community": 5,
       "norm_label": "test_estimate_cost()"
     },
     {
@@ -2592,7 +2592,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L864",
       "id": "code_streaming_events_test_emission_strategy_default",
-      "community": 4,
+      "community": 5,
       "norm_label": "test_emission_strategy_default()"
     },
     {
@@ -2601,7 +2601,7 @@
       "source_file": "research/code/streaming-events.rs",
       "source_location": "L870",
       "id": "code_streaming_events_test_emission_strategy_batch_sizes",
-      "community": 4,
+      "community": 5,
       "norm_label": "test_emission_strategy_batch_sizes()"
     },
     {
@@ -2610,7 +2610,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L1",
       "id": "research_code_opencode_client_rs",
-      "community": 5,
+      "community": 6,
       "norm_label": "opencode-client.rs"
     },
     {
@@ -2619,7 +2619,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L74",
       "id": "code_opencode_client_providererror",
-      "community": 5,
+      "community": 6,
       "norm_label": "providererror"
     },
     {
@@ -2628,7 +2628,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L111",
       "id": "code_opencode_client_providererror_is_retryable",
-      "community": 5,
+      "community": 6,
       "norm_label": ".is_retryable()"
     },
     {
@@ -2637,7 +2637,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L130",
       "id": "code_opencode_client_providerconfig",
-      "community": 5,
+      "community": 6,
       "norm_label": "providerconfig"
     },
     {
@@ -2646,7 +2646,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L151",
       "id": "code_opencode_client_default_timeout",
-      "community": 5,
+      "community": 6,
       "norm_label": "default_timeout()"
     },
     {
@@ -2655,7 +2655,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L152",
       "id": "code_opencode_client_default_retries",
-      "community": 5,
+      "community": 6,
       "norm_label": "default_retries()"
     },
     {
@@ -2664,7 +2664,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L156",
       "id": "code_opencode_client_providerconfig_opencode",
-      "community": 5,
+      "community": 6,
       "norm_label": ".opencode()"
     },
     {
@@ -2673,7 +2673,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L170",
       "id": "code_opencode_client_providerconfig_together",
-      "community": 5,
+      "community": 6,
       "norm_label": ".together()"
     },
     {
@@ -2682,7 +2682,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L184",
       "id": "code_opencode_client_providerconfig_groq",
-      "community": 5,
+      "community": 6,
       "norm_label": ".groq()"
     },
     {
@@ -2691,7 +2691,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L198",
       "id": "code_opencode_client_providerconfig_fireworks",
-      "community": 5,
+      "community": 6,
       "norm_label": ".fireworks()"
     },
     {
@@ -2700,7 +2700,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L212",
       "id": "code_opencode_client_providerconfig_ollama",
-      "community": 5,
+      "community": 6,
       "norm_label": ".ollama()"
     },
     {
@@ -2709,7 +2709,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L226",
       "id": "code_opencode_client_providerconfig_lm_studio",
-      "community": 5,
+      "community": 6,
       "norm_label": ".lm_studio()"
     },
     {
@@ -2718,7 +2718,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L244",
       "id": "code_opencode_client_chatmessage",
-      "community": 5,
+      "community": 6,
       "norm_label": "chatmessage"
     },
     {
@@ -2727,7 +2727,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L252",
       "id": "code_opencode_client_chatrole",
-      "community": 5,
+      "community": 6,
       "norm_label": "chatrole"
     },
     {
@@ -2736,7 +2736,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L260",
       "id": "code_opencode_client_chatrole_as_str",
-      "community": 5,
+      "community": 6,
       "norm_label": ".as_str()"
     },
     {
@@ -2745,7 +2745,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L273",
       "id": "code_opencode_client_responseformat",
-      "community": 5,
+      "community": 6,
       "norm_label": "responseformat"
     },
     {
@@ -2754,7 +2754,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L282",
       "id": "code_opencode_client_chatcompletionrequest",
-      "community": 5,
+      "community": 6,
       "norm_label": "chatcompletionrequest"
     },
     {
@@ -2763,7 +2763,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L305",
       "id": "code_opencode_client_chatcompletionrequest_default",
-      "community": 5,
+      "community": 6,
       "norm_label": ".default()"
     },
     {
@@ -2772,7 +2772,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L323",
       "id": "code_opencode_client_chatcompletionresponse",
-      "community": 5,
+      "community": 6,
       "norm_label": "chatcompletionresponse"
     },
     {
@@ -2781,7 +2781,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L334",
       "id": "code_opencode_client_choice",
-      "community": 5,
+      "community": 6,
       "norm_label": "choice"
     },
     {
@@ -2790,7 +2790,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L343",
       "id": "code_opencode_client_usage",
-      "community": 5,
+      "community": 6,
       "norm_label": "usage"
     },
     {
@@ -2799,7 +2799,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L351",
       "id": "code_opencode_client_chatcompletionchunk",
-      "community": 5,
+      "community": 6,
       "norm_label": "chatcompletionchunk"
     },
     {
@@ -2808,7 +2808,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L362",
       "id": "code_opencode_client_choicestream",
-      "community": 5,
+      "community": 6,
       "norm_label": "choicestream"
     },
     {
@@ -2817,7 +2817,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L371",
       "id": "code_opencode_client_streamdelta",
-      "community": 5,
+      "community": 6,
       "norm_label": "streamdelta"
     },
     {
@@ -2826,7 +2826,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L383",
       "id": "code_opencode_client_modelsresponse",
-      "community": 5,
+      "community": 6,
       "norm_label": "modelsresponse"
     },
     {
@@ -2835,7 +2835,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L389",
       "id": "code_opencode_client_modelinfo",
-      "community": 5,
+      "community": 6,
       "norm_label": "modelinfo"
     },
     {
@@ -2844,7 +2844,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L400",
       "id": "code_opencode_client_streamevent",
-      "community": 5,
+      "community": 6,
       "norm_label": "streamevent"
     },
     {
@@ -2853,7 +2853,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L433",
       "id": "code_opencode_client_llmprovider",
-      "community": 5,
+      "community": 6,
       "norm_label": "llmprovider"
     },
     {
@@ -2862,7 +2862,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L469",
       "id": "code_opencode_client_openaicompatibleprovider",
-      "community": 5,
+      "community": 6,
       "norm_label": "openaicompatibleprovider"
     },
     {
@@ -2871,7 +2871,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L478",
       "id": "code_opencode_client_openaicompatibleprovider_from_config",
-      "community": 5,
+      "community": 6,
       "norm_label": ".from_config()"
     },
     {
@@ -2880,7 +2880,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L522",
       "id": "code_opencode_client_openaicompatibleprovider_new",
-      "community": 5,
+      "community": 6,
       "norm_label": ".new()"
     },
     {
@@ -2889,7 +2889,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L542",
       "id": "code_opencode_client_openaicompatibleprovider_new_anonymous",
-      "community": 5,
+      "community": 6,
       "norm_label": ".new_anonymous()"
     },
     {
@@ -2898,7 +2898,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L550",
       "id": "code_opencode_client_openaicompatibleprovider_build_url",
-      "community": 5,
+      "community": 6,
       "norm_label": ".build_url()"
     },
     {
@@ -2907,7 +2907,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L560",
       "id": "code_opencode_client_openaicompatibleprovider_parse_api_error",
-      "community": 5,
+      "community": 6,
       "norm_label": ".parse_api_error()"
     },
     {
@@ -2916,7 +2916,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L618",
       "id": "code_opencode_client_openaicompatibleprovider_name",
-      "community": 5,
+      "community": 6,
       "norm_label": ".name()"
     },
     {
@@ -2925,7 +2925,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L622",
       "id": "code_opencode_client_openaicompatibleprovider_default_model",
-      "community": 5,
+      "community": 6,
       "norm_label": ".default_model()"
     },
     {
@@ -2934,7 +2934,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L627",
       "id": "code_opencode_client_openaicompatibleprovider_chat",
-      "community": 5,
+      "community": 6,
       "norm_label": ".chat()"
     },
     {
@@ -2943,7 +2943,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L672",
       "id": "code_opencode_client_openaicompatibleprovider_chat_stream",
-      "community": 5,
+      "community": 6,
       "norm_label": ".chat_stream()"
     },
     {
@@ -2952,7 +2952,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L801",
       "id": "code_opencode_client_openaicompatibleprovider_list_models",
-      "community": 5,
+      "community": 6,
       "norm_label": ".list_models()"
     },
     {
@@ -2961,7 +2961,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L833",
       "id": "code_opencode_client_system",
-      "community": 5,
+      "community": 6,
       "norm_label": "system()"
     },
     {
@@ -2970,7 +2970,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L841",
       "id": "code_opencode_client_user",
-      "community": 5,
+      "community": 6,
       "norm_label": "user()"
     },
     {
@@ -2979,7 +2979,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L849",
       "id": "code_opencode_client_assistant",
-      "community": 5,
+      "community": 6,
       "norm_label": "assistant()"
     },
     {
@@ -2988,7 +2988,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L864",
       "id": "code_opencode_client_test_provider_config_opencode",
-      "community": 5,
+      "community": 6,
       "norm_label": "test_provider_config_opencode()"
     },
     {
@@ -2997,7 +2997,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L873",
       "id": "code_opencode_client_test_provider_config_ollama",
-      "community": 5,
+      "community": 6,
       "norm_label": "test_provider_config_ollama()"
     },
     {
@@ -3006,7 +3006,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L882",
       "id": "code_opencode_client_test_url_construction",
-      "community": 5,
+      "community": 6,
       "norm_label": "test_url_construction()"
     },
     {
@@ -3015,7 +3015,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L893",
       "id": "code_opencode_client_test_provider_error_retryable",
-      "community": 5,
+      "community": 6,
       "norm_label": "test_provider_error_retryable()"
     },
     {
@@ -3051,7 +3051,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L999",
       "id": "code_opencode_client_test_parse_error_response",
-      "community": 5,
+      "community": 6,
       "norm_label": "test_parse_error_response()"
     },
     {
@@ -3060,7 +3060,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L1019",
       "id": "code_opencode_client_test_parse_auth_error",
-      "community": 5,
+      "community": 6,
       "norm_label": "test_parse_auth_error()"
     },
     {
@@ -3069,7 +3069,7 @@
       "source_file": "research/code/cell-components.tsx",
       "source_location": "L1",
       "id": "research_code_cell_components_tsx",
-      "community": 16,
+      "community": 17,
       "norm_label": "cell-components.tsx"
     },
     {
@@ -3078,7 +3078,7 @@
       "source_file": "research/code/cell-components.tsx",
       "source_location": "L92",
       "id": "code_cell_components_usecelleditstate",
-      "community": 16,
+      "community": 17,
       "norm_label": "usecelleditstate()"
     },
     {
@@ -3087,7 +3087,7 @@
       "source_file": "research/code/cell-components.tsx",
       "source_location": "L147",
       "id": "code_cell_components_usegridkeyboardnavigation",
-      "community": 16,
+      "community": 17,
       "norm_label": "usegridkeyboardnavigation()"
     },
     {
@@ -3096,7 +3096,7 @@
       "source_file": "research/code/cell-components.tsx",
       "source_location": "L551",
       "id": "code_cell_components_animate",
-      "community": 16,
+      "community": 17,
       "norm_label": "animate()"
     },
     {
@@ -3105,7 +3105,7 @@
       "source_file": "research/code/cell-components.tsx",
       "source_location": "L1579",
       "id": "code_cell_components_handler",
-      "community": 16,
+      "community": 17,
       "norm_label": "handler()"
     },
     {
@@ -3528,7 +3528,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L1",
       "id": "research_code_tauri_commands_rs",
-      "community": 7,
+      "community": 8,
       "norm_label": "tauri-commands.rs"
     },
     {
@@ -3537,7 +3537,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L38",
       "id": "code_tauri_commands_griderror",
-      "community": 7,
+      "community": 8,
       "norm_label": "griderror"
     },
     {
@@ -3546,7 +3546,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L70",
       "id": "code_tauri_commands_griderror_serialize",
-      "community": 7,
+      "community": 8,
       "norm_label": ".serialize()"
     },
     {
@@ -3555,7 +3555,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L101",
       "id": "code_tauri_commands_griderror_kind",
-      "community": 7,
+      "community": 8,
       "norm_label": ".kind()"
     },
     {
@@ -3564,7 +3564,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L121",
       "id": "code_tauri_commands_appstate",
-      "community": 7,
+      "community": 8,
       "norm_label": "appstate"
     },
     {
@@ -3573,7 +3573,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L134",
       "id": "code_tauri_commands_mockdb",
-      "community": 7,
+      "community": 8,
       "norm_label": "mockdb"
     },
     {
@@ -3582,7 +3582,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L140",
       "id": "code_tauri_commands_mockdb_new",
-      "community": 7,
+      "community": 8,
       "norm_label": ".new()"
     },
     {
@@ -3591,7 +3591,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L150",
       "id": "code_tauri_commands_appconfig",
-      "community": 7,
+      "community": 8,
       "norm_label": "appconfig"
     },
     {
@@ -3600,7 +3600,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L159",
       "id": "code_tauri_commands_appconfig_default",
-      "community": 7,
+      "community": 8,
       "norm_label": ".default()"
     },
     {
@@ -3609,7 +3609,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L175",
       "id": "code_tauri_commands_gridmeta",
-      "community": 7,
+      "community": 8,
       "norm_label": "gridmeta"
     },
     {
@@ -3618,7 +3618,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L183",
       "id": "code_tauri_commands_columndef",
-      "community": 7,
+      "community": 8,
       "norm_label": "columndef"
     },
     {
@@ -3627,7 +3627,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L191",
       "id": "code_tauri_commands_columnkind",
-      "community": 7,
+      "community": 8,
       "norm_label": "columnkind"
     },
     {
@@ -3636,7 +3636,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L200",
       "id": "code_tauri_commands_cellrow",
-      "community": 7,
+      "community": 8,
       "norm_label": "cellrow"
     },
     {
@@ -3645,7 +3645,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L211",
       "id": "code_tauri_commands_cellstatus",
-      "community": 7,
+      "community": 8,
       "norm_label": "cellstatus"
     },
     {
@@ -3654,7 +3654,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L220",
       "id": "code_tauri_commands_generationtask",
-      "community": 7,
+      "community": 8,
       "norm_label": "generationtask"
     },
     {
@@ -3663,7 +3663,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L235",
       "id": "code_tauri_commands_griddata",
-      "community": 7,
+      "community": 8,
       "norm_label": "griddata"
     },
     {
@@ -3672,7 +3672,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L244",
       "id": "code_tauri_commands_gridrow",
-      "community": 7,
+      "community": 8,
       "norm_label": "gridrow"
     },
     {
@@ -3681,7 +3681,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L250",
       "id": "code_tauri_commands_cellvalue",
-      "community": 7,
+      "community": 8,
       "norm_label": "cellvalue"
     },
     {
@@ -3690,7 +3690,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L257",
       "id": "code_tauri_commands_generationstatus",
-      "community": 7,
+      "community": 8,
       "norm_label": "generationstatus"
     },
     {
@@ -3699,7 +3699,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L270",
       "id": "code_tauri_commands_cellupdatedpayload",
-      "community": 7,
+      "community": 8,
       "norm_label": "cellupdatedpayload"
     },
     {
@@ -3708,7 +3708,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L279",
       "id": "code_tauri_commands_generationprogresspayload",
-      "community": 7,
+      "community": 8,
       "norm_label": "generationprogresspayload"
     },
     {
@@ -3717,7 +3717,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L294",
       "id": "code_tauri_commands_generationstreamevent",
-      "community": 7,
+      "community": 8,
       "norm_label": "generationstreamevent"
     },
     {
@@ -3726,7 +3726,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L322",
       "id": "code_tauri_commands_load_grid",
-      "community": 7,
+      "community": 8,
       "norm_label": "load_grid()"
     },
     {
@@ -3735,7 +3735,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L386",
       "id": "code_tauri_commands_save_cell",
-      "community": 7,
+      "community": 8,
       "norm_label": "save_cell()"
     },
     {
@@ -3744,7 +3744,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L448",
       "id": "code_tauri_commands_create_grid",
-      "community": 7,
+      "community": 8,
       "norm_label": "create_grid()"
     },
     {
@@ -3753,7 +3753,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L496",
       "id": "code_tauri_commands_generate_cells",
-      "community": 7,
+      "community": 8,
       "norm_label": "generate_cells()"
     },
     {
@@ -3762,7 +3762,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L677",
       "id": "code_tauri_commands_cancel_generation",
-      "community": 7,
+      "community": 8,
       "norm_label": "cancel_generation()"
     },
     {
@@ -3771,7 +3771,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L696",
       "id": "code_tauri_commands_get_generation_status",
-      "community": 7,
+      "community": 8,
       "norm_label": "get_generation_status()"
     },
     {
@@ -3780,7 +3780,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L728",
       "id": "code_tauri_commands_simulate_llm_call",
-      "community": 7,
+      "community": 8,
       "norm_label": "simulate_llm_call()"
     },
     {
@@ -3789,7 +3789,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L747",
       "id": "code_tauri_commands_make_test_state",
-      "community": 7,
+      "community": 8,
       "norm_label": "make_test_state()"
     },
     {
@@ -3798,7 +3798,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L790",
       "id": "code_tauri_commands_test_load_grid_not_found",
-      "community": 7,
+      "community": 8,
       "norm_label": "test_load_grid_not_found()"
     },
     {
@@ -3807,7 +3807,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L807",
       "id": "code_tauri_commands_test_create_grid",
-      "community": 7,
+      "community": 8,
       "norm_label": "test_create_grid()"
     },
     {
@@ -3816,7 +3816,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L827",
       "id": "code_tauri_commands_test_create_grid_empty_name",
-      "community": 7,
+      "community": 8,
       "norm_label": "test_create_grid_empty_name()"
     },
     {
@@ -3825,7 +3825,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L848",
       "id": "code_tauri_commands_test_create_grid_no_columns",
-      "community": 7,
+      "community": 8,
       "norm_label": "test_create_grid_no_columns()"
     },
     {
@@ -3834,7 +3834,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L866",
       "id": "code_tauri_commands_test_save_and_load_cell",
-      "community": 7,
+      "community": 8,
       "norm_label": "test_save_and_load_cell()"
     },
     {
@@ -3843,7 +3843,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L897",
       "id": "code_tauri_commands_test_generate_and_cancel",
-      "community": 7,
+      "community": 8,
       "norm_label": "test_generate_and_cancel()"
     },
     {
@@ -3852,7 +3852,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L936",
       "id": "code_tauri_commands_test_cancel_nonexistent_task",
-      "community": 7,
+      "community": 8,
       "norm_label": "test_cancel_nonexistent_task()"
     },
     {
@@ -3861,7 +3861,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L951",
       "id": "code_tauri_commands_test_generate_with_invalid_grid",
-      "community": 7,
+      "community": 8,
       "norm_label": "test_generate_with_invalid_grid()"
     },
     {
@@ -3870,7 +3870,7 @@
       "source_file": "src-tauri/build.rs",
       "source_location": "L1",
       "id": "src_tauri_build_rs",
-      "community": 26,
+      "community": 27,
       "norm_label": "build.rs"
     },
     {
@@ -3879,7 +3879,7 @@
       "source_file": "src-tauri/build.rs",
       "source_location": "L1",
       "id": "src_tauri_build_main",
-      "community": 26,
+      "community": 27,
       "norm_label": "main()"
     },
     {
@@ -3888,7 +3888,7 @@
       "source_file": "src-tauri/src/cell_status.rs",
       "source_location": "L1",
       "id": "src_tauri_src_cell_status_rs",
-      "community": 10,
+      "community": 7,
       "norm_label": "cell_status.rs"
     },
     {
@@ -3897,7 +3897,7 @@
       "source_file": "src-tauri/src/cell_status.rs",
       "source_location": "L7",
       "id": "src_cell_status_cellstatus",
-      "community": 10,
+      "community": 7,
       "norm_label": "cellstatus"
     },
     {
@@ -3906,7 +3906,7 @@
       "source_file": "src-tauri/src/cell_status.rs",
       "source_location": "L17",
       "id": "src_cell_status_cellstatus_as_db_str",
-      "community": 10,
+      "community": 7,
       "norm_label": ".as_db_str()"
     },
     {
@@ -3915,7 +3915,7 @@
       "source_file": "src-tauri/src/cell_status.rs",
       "source_location": "L28",
       "id": "src_cell_status_cellstatus_from_db_str",
-      "community": 10,
+      "community": 7,
       "norm_label": ".from_db_str()"
     },
     {
@@ -3924,7 +3924,7 @@
       "source_file": "src-tauri/src/cell_status.rs",
       "source_location": "L42",
       "id": "src_cell_status_cellstatus_fmt",
-      "community": 10,
+      "community": 7,
       "norm_label": ".fmt()"
     },
     {
@@ -4122,7 +4122,7 @@
       "source_file": "src-tauri/src/planner.rs",
       "source_location": "L1",
       "id": "src_tauri_src_planner_rs",
-      "community": 8,
+      "community": 7,
       "norm_label": "planner.rs"
     },
     {
@@ -4131,7 +4131,7 @@
       "source_file": "src-tauri/src/planner.rs",
       "source_location": "L6",
       "id": "src_planner_planner_user_message",
-      "community": 8,
+      "community": 7,
       "norm_label": "planner_user_message()"
     },
     {
@@ -4140,7 +4140,7 @@
       "source_file": "src-tauri/src/planner.rs",
       "source_location": "L18",
       "id": "src_planner_planner_system_prompt",
-      "community": 8,
+      "community": 7,
       "norm_label": "planner_system_prompt()"
     },
     {
@@ -4149,7 +4149,7 @@
       "source_file": "src-tauri/src/graph_sync.rs",
       "source_location": "L1",
       "id": "src_tauri_src_graph_sync_rs",
-      "community": 10,
+      "community": 7,
       "norm_label": "graph_sync.rs"
     },
     {
@@ -4167,7 +4167,7 @@
       "source_file": "src-tauri/src/graph_sync.rs",
       "source_location": "L53",
       "id": "src_graph_sync_sync_graph_edges",
-      "community": 10,
+      "community": 7,
       "norm_label": "sync_graph_edges()"
     },
     {
@@ -4176,7 +4176,7 @@
       "source_file": "src-tauri/src/graph_sync.rs",
       "source_location": "L91",
       "id": "src_graph_sync_grid_has_dependency_cycle",
-      "community": 10,
+      "community": 7,
       "norm_label": "grid_has_dependency_cycle()"
     },
     {
@@ -4185,7 +4185,7 @@
       "source_file": "src-tauri/src/graph_sync.rs",
       "source_location": "L118",
       "id": "src_graph_sync_ensure_grid_acyclic",
-      "community": 10,
+      "community": 7,
       "norm_label": "ensure_grid_acyclic()"
     },
     {
@@ -4194,7 +4194,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L1",
       "id": "src_tauri_src_status_rs",
-      "community": 10,
+      "community": 7,
       "norm_label": "status.rs"
     },
     {
@@ -4203,7 +4203,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L6",
       "id": "src_status_statustransitionerror",
-      "community": 10,
+      "community": 7,
       "norm_label": "statustransitionerror"
     },
     {
@@ -4212,7 +4212,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L11",
       "id": "src_status_statustransitionerror_fmt",
-      "community": 10,
+      "community": 7,
       "norm_label": ".fmt()"
     },
     {
@@ -4221,7 +4221,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L20",
       "id": "src_status_can_transition",
-      "community": 10,
+      "community": 7,
       "norm_label": "can_transition()"
     },
     {
@@ -4230,7 +4230,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L52",
       "id": "src_status_empty_to_generating_ok",
-      "community": 10,
+      "community": 7,
       "norm_label": "empty_to_generating_ok()"
     },
     {
@@ -4239,7 +4239,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L57",
       "id": "src_status_ai_done_to_generating_ok",
-      "community": 10,
+      "community": 7,
       "norm_label": "ai_done_to_generating_ok()"
     },
     {
@@ -4248,7 +4248,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L62",
       "id": "src_status_empty_to_ai_done_invalid",
-      "community": 10,
+      "community": 7,
       "norm_label": "empty_to_ai_done_invalid()"
     },
     {
@@ -4257,7 +4257,7 @@
       "source_file": "src-tauri/src/state.rs",
       "source_location": "L1",
       "id": "src_tauri_src_state_rs",
-      "community": 27,
+      "community": 28,
       "norm_label": "state.rs"
     },
     {
@@ -4266,7 +4266,7 @@
       "source_file": "src-tauri/src/state.rs",
       "source_location": "L10",
       "id": "src_state_appstate",
-      "community": 27,
+      "community": 28,
       "norm_label": "appstate"
     },
     {
@@ -4275,7 +4275,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L1",
       "id": "src_tauri_src_mentions_rs",
-      "community": 0,
+      "community": 7,
       "norm_label": "mentions.rs"
     },
     {
@@ -4284,7 +4284,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L6",
       "id": "src_mentions_extract_mentions",
-      "community": 0,
+      "community": 7,
       "norm_label": "extract_mentions()"
     },
     {
@@ -4293,7 +4293,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L40",
       "id": "src_mentions_interpolate_row_mentions",
-      "community": 0,
+      "community": 7,
       "norm_label": "interpolate_row_mentions()"
     },
     {
@@ -4302,7 +4302,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L81",
       "id": "src_mentions_to_double_brace_planner",
-      "community": 0,
+      "community": 7,
       "norm_label": "to_double_brace_planner()"
     },
     {
@@ -4311,7 +4311,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L123",
       "id": "src_mentions_extracts_unique_mentions",
-      "community": 0,
+      "community": 7,
       "norm_label": "extracts_unique_mentions()"
     },
     {
@@ -4320,7 +4320,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L129",
       "id": "src_mentions_skips_escaped",
-      "community": 0,
+      "community": 7,
       "norm_label": "skips_escaped()"
     },
     {
@@ -4329,7 +4329,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L135",
       "id": "src_mentions_double_brace_planner",
-      "community": 0,
+      "community": 7,
       "norm_label": "double_brace_planner()"
     },
     {
@@ -4338,7 +4338,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L144",
       "id": "src_mentions_interpolates",
-      "community": 0,
+      "community": 7,
       "norm_label": "interpolates()"
     },
     {
@@ -4365,7 +4365,7 @@
       "source_file": "src-tauri/src/pipeline.rs",
       "source_location": "L1",
       "id": "src_tauri_src_pipeline_rs",
-      "community": 8,
+      "community": 9,
       "norm_label": "pipeline.rs"
     },
     {
@@ -4374,7 +4374,7 @@
       "source_file": "src-tauri/src/pipeline.rs",
       "source_location": "L8",
       "id": "src_pipeline_upsert_pipeline",
-      "community": 8,
+      "community": 9,
       "norm_label": "upsert_pipeline()"
     },
     {
@@ -4383,7 +4383,7 @@
       "source_file": "src-tauri/src/pipeline.rs",
       "source_location": "L31",
       "id": "src_pipeline_read_pipeline",
-      "community": 8,
+      "community": 9,
       "norm_label": "read_pipeline()"
     },
     {
@@ -4392,7 +4392,7 @@
       "source_file": "src-tauri/src/orchestrator.rs",
       "source_location": "L1",
       "id": "src_tauri_src_orchestrator_rs",
-      "community": 17,
+      "community": 18,
       "norm_label": "orchestrator.rs"
     },
     {
@@ -4401,7 +4401,7 @@
       "source_file": "src-tauri/src/orchestrator.rs",
       "source_location": "L6",
       "id": "src_orchestrator_orchestrator",
-      "community": 17,
+      "community": 18,
       "norm_label": "orchestrator"
     },
     {
@@ -4419,7 +4419,7 @@
       "source_file": "src-tauri/src/orchestrator.rs",
       "source_location": "L15",
       "id": "src_orchestrator_orchestrator_generate_single",
-      "community": 17,
+      "community": 18,
       "norm_label": ".generate_single()"
     },
     {
@@ -4428,7 +4428,7 @@
       "source_file": "src-tauri/src/orchestrator.rs",
       "source_location": "L36",
       "id": "src_orchestrator_orchestrator_build_single_cell_system_prompt",
-      "community": 17,
+      "community": 18,
       "norm_label": ".build_single_cell_system_prompt()"
     },
     {
@@ -4437,7 +4437,7 @@
       "source_file": "src-tauri/src/orchestrator.rs",
       "source_location": "L53",
       "id": "src_orchestrator_orchestrator_build_single_cell_user_prompt",
-      "community": 17,
+      "community": 18,
       "norm_label": ".build_single_cell_user_prompt()"
     },
     {
@@ -4446,7 +4446,7 @@
       "source_file": "src-tauri/src/schema_resolver.rs",
       "source_location": "L1",
       "id": "src_tauri_src_schema_resolver_rs",
-      "community": 8,
+      "community": 9,
       "norm_label": "schema_resolver.rs"
     },
     {
@@ -4455,7 +4455,7 @@
       "source_file": "src-tauri/src/schema_resolver.rs",
       "source_location": "L8",
       "id": "src_schema_resolver_validate_plan_columns",
-      "community": 8,
+      "community": 9,
       "norm_label": "validate_plan_columns()"
     },
     {
@@ -4464,7 +4464,7 @@
       "source_file": "src-tauri/src/schema_resolver.rs",
       "source_location": "L27",
       "id": "src_schema_resolver_attach_resolution_meta",
-      "community": 8,
+      "community": 9,
       "norm_label": "attach_resolution_meta()"
     },
     {
@@ -4473,7 +4473,7 @@
       "source_file": "src-tauri/src/schema_resolver.rs",
       "source_location": "L40",
       "id": "src_schema_resolver_rejects_unknown_target_column",
-      "community": 8,
+      "community": 9,
       "norm_label": "rejects_unknown_target_column()"
     },
     {
@@ -4482,7 +4482,7 @@
       "source_file": "src-tauri/src/schema_resolver.rs",
       "source_location": "L48",
       "id": "src_schema_resolver_accepts_known_target_columns",
-      "community": 8,
+      "community": 9,
       "norm_label": "accepts_known_target_columns()"
     },
     {
@@ -4491,7 +4491,7 @@
       "source_file": "src-tauri/src/embeddings.rs",
       "source_location": "L1",
       "id": "src_tauri_src_embeddings_rs",
-      "community": 10,
+      "community": 7,
       "norm_label": "embeddings.rs"
     },
     {
@@ -4500,7 +4500,7 @@
       "source_file": "src-tauri/src/embeddings.rs",
       "source_location": "L11",
       "id": "src_embeddings_project_context_digest",
-      "community": 10,
+      "community": 7,
       "norm_label": "project_context_digest()"
     },
     {
@@ -4509,7 +4509,7 @@
       "source_file": "src-tauri/src/llm/ollama_chat.rs",
       "source_location": "L1",
       "id": "src_tauri_src_llm_ollama_chat_rs",
-      "community": 18,
+      "community": 19,
       "norm_label": "ollama_chat.rs"
     },
     {
@@ -4518,7 +4518,7 @@
       "source_file": "src-tauri/src/llm/ollama_chat.rs",
       "source_location": "L7",
       "id": "llm_ollama_chat_chatresponse",
-      "community": 18,
+      "community": 19,
       "norm_label": "chatresponse"
     },
     {
@@ -4527,7 +4527,7 @@
       "source_file": "src-tauri/src/llm/ollama_chat.rs",
       "source_location": "L13",
       "id": "llm_ollama_chat_choice",
-      "community": 18,
+      "community": 19,
       "norm_label": "choice"
     },
     {
@@ -4536,7 +4536,7 @@
       "source_file": "src-tauri/src/llm/ollama_chat.rs",
       "source_location": "L18",
       "id": "llm_ollama_chat_msg",
-      "community": 18,
+      "community": 19,
       "norm_label": "msg"
     },
     {
@@ -4545,7 +4545,7 @@
       "source_file": "src-tauri/src/llm/ollama_chat.rs",
       "source_location": "L22",
       "id": "llm_ollama_chat_chat",
-      "community": 18,
+      "community": 19,
       "norm_label": "chat()"
     },
     {
@@ -4608,7 +4608,7 @@
       "source_file": "src-tauri/src/llm/mod.rs",
       "source_location": "L1",
       "id": "src_tauri_src_llm_mod_rs",
-      "community": 32,
+      "community": 34,
       "norm_label": "mod.rs"
     },
     {
@@ -4653,7 +4653,7 @@
       "source_file": "src-tauri/src/context/fetch.rs",
       "source_location": "L1",
       "id": "src_tauri_src_context_fetch_rs",
-      "community": 8,
+      "community": 9,
       "norm_label": "fetch.rs"
     },
     {
@@ -4662,7 +4662,7 @@
       "source_file": "src-tauri/src/context/fetch.rs",
       "source_location": "L10",
       "id": "context_fetch_fetch_url_text",
-      "community": 8,
+      "community": 9,
       "norm_label": "fetch_url_text()"
     },
     {
@@ -4671,8 +4671,125 @@
       "source_file": "src-tauri/src/context/mod.rs",
       "source_location": "L1",
       "id": "src_tauri_src_context_mod_rs",
-      "community": 33,
+      "community": 35,
       "norm_label": "mod.rs"
+    },
+    {
+      "label": "export_helpers.rs",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L1",
+      "id": "src_tauri_src_commands_export_helpers_rs",
+      "community": 0,
+      "norm_label": "export_helpers.rs"
+    },
+    {
+      "label": "GridExportOptions",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L13",
+      "id": "commands_export_helpers_gridexportoptions",
+      "community": 0,
+      "norm_label": "gridexportoptions"
+    },
+    {
+      "label": "ExportColumn",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L23",
+      "id": "commands_export_helpers_exportcolumn",
+      "community": 0,
+      "norm_label": "exportcolumn"
+    },
+    {
+      "label": "CellExport",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L29",
+      "id": "commands_export_helpers_cellexport",
+      "community": 0,
+      "norm_label": "cellexport"
+    },
+    {
+      "label": "escape_csv()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L37",
+      "id": "commands_export_helpers_escape_csv",
+      "community": 0,
+      "norm_label": "escape_csv()"
+    },
+    {
+      "label": "load_export_columns()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L45",
+      "id": "commands_export_helpers_load_export_columns",
+      "community": 0,
+      "norm_label": "load_export_columns()"
+    },
+    {
+      "label": "grid_row_count()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L77",
+      "id": "commands_export_helpers_grid_row_count",
+      "community": 0,
+      "norm_label": "grid_row_count()"
+    },
+    {
+      "label": "export_row_range()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L94",
+      "id": "commands_export_helpers_export_row_range",
+      "community": 0,
+      "norm_label": "export_row_range()"
+    },
+    {
+      "label": "load_cell_map()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L107",
+      "id": "commands_export_helpers_load_cell_map",
+      "community": 0,
+      "norm_label": "load_cell_map()"
+    },
+    {
+      "label": "cell_lookup()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L143",
+      "id": "commands_export_helpers_cell_lookup",
+      "community": 0,
+      "norm_label": "cell_lookup()"
+    },
+    {
+      "label": "build_csv()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L153",
+      "id": "commands_export_helpers_build_csv",
+      "community": 0,
+      "norm_label": "build_csv()"
+    },
+    {
+      "label": "build_json_rows()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L200",
+      "id": "commands_export_helpers_build_json_rows",
+      "community": 0,
+      "norm_label": "build_json_rows()"
+    },
+    {
+      "label": "row_range_clamps_and_orders()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L239",
+      "id": "commands_export_helpers_row_range_clamps_and_orders",
+      "community": 8,
+      "norm_label": "row_range_clamps_and_orders()"
     },
     {
       "label": "types.rs",
@@ -4761,41 +4878,41 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_extend_rs",
-      "community": 8,
+      "community": 9,
       "norm_label": "extend.rs"
     },
     {
       "label": "AddContextSourceInput",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L23",
+      "source_location": "L27",
       "id": "commands_extend_addcontextsourceinput",
-      "community": 8,
+      "community": 9,
       "norm_label": "addcontextsourceinput"
     },
     {
       "label": "add_context_source()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L31",
+      "source_location": "L35",
       "id": "commands_extend_add_context_source",
-      "community": 8,
+      "community": 9,
       "norm_label": "add_context_source()"
     },
     {
       "label": "ContextSourceRow",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L65",
+      "source_location": "L69",
       "id": "commands_extend_contextsourcerow",
-      "community": 8,
+      "community": 9,
       "norm_label": "contextsourcerow"
     },
     {
       "label": "list_context_sources()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L75",
+      "source_location": "L79",
       "id": "commands_extend_list_context_sources",
       "community": 0,
       "norm_label": "list_context_sources()"
@@ -4804,16 +4921,16 @@
       "label": "remove_context_source()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L102",
+      "source_location": "L106",
       "id": "commands_extend_remove_context_source",
-      "community": 8,
+      "community": 9,
       "norm_label": "remove_context_source()"
     },
     {
       "label": "search_context()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L116",
+      "source_location": "L120",
       "id": "commands_extend_search_context",
       "community": 0,
       "norm_label": "search_context()"
@@ -4822,34 +4939,43 @@
       "label": "export_grid_csv()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L145",
+      "source_location": "L149",
       "id": "commands_extend_export_grid_csv",
-      "community": 8,
+      "community": 0,
       "norm_label": "export_grid_csv()"
     },
     {
-      "label": "escape_csv()",
+      "label": "ContextSourceDetail",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L197",
-      "id": "commands_extend_escape_csv",
-      "community": 8,
-      "norm_label": "escape_csv()"
+      "source_location": "L170",
+      "id": "commands_extend_contextsourcedetail",
+      "community": 9,
+      "norm_label": "contextsourcedetail"
+    },
+    {
+      "label": "get_context_source_detail()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L180",
+      "id": "commands_extend_get_context_source_detail",
+      "community": 9,
+      "norm_label": "get_context_source_detail()"
     },
     {
       "label": "run_planner_draft()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L206",
+      "source_location": "L210",
       "id": "commands_extend_run_planner_draft",
-      "community": 8,
+      "community": 7,
       "norm_label": "run_planner_draft()"
     },
     {
       "label": "resolve_planner_json()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L238",
+      "source_location": "L242",
       "id": "commands_extend_resolve_planner_json",
       "community": 1,
       "norm_label": "resolve_planner_json()"
@@ -4858,34 +4984,34 @@
       "label": "resolve_schema_plan()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L243",
+      "source_location": "L247",
       "id": "commands_extend_resolve_schema_plan",
-      "community": 8,
+      "community": 9,
       "norm_label": "resolve_schema_plan()"
     },
     {
       "label": "record_prompt()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L254",
+      "source_location": "L258",
       "id": "commands_extend_record_prompt",
-      "community": 8,
+      "community": 9,
       "norm_label": "record_prompt()"
     },
     {
       "label": "PromptHistoryRow",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L283",
+      "source_location": "L287",
       "id": "commands_extend_prompthistoryrow",
-      "community": 8,
+      "community": 9,
       "norm_label": "prompthistoryrow"
     },
     {
       "label": "list_prompt_history()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L291",
+      "source_location": "L295",
       "id": "commands_extend_list_prompt_history",
       "community": 0,
       "norm_label": "list_prompt_history()"
@@ -4894,135 +5020,135 @@
       "label": "sync_graph_edges_cmd()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L317",
+      "source_location": "L321",
       "id": "commands_extend_sync_graph_edges_cmd",
-      "community": 8,
+      "community": 9,
       "norm_label": "sync_graph_edges_cmd()"
     },
     {
       "label": "GenerationStatRow",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L327",
+      "source_location": "L331",
       "id": "commands_extend_generationstatrow",
-      "community": 8,
+      "community": 9,
       "norm_label": "generationstatrow"
     },
     {
       "label": "get_generation_stats()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L334",
+      "source_location": "L338",
       "id": "commands_extend_get_generation_stats",
-      "community": 8,
+      "community": 9,
       "norm_label": "get_generation_stats()"
     },
     {
       "label": "EnrichmentPipelineState",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L358",
+      "source_location": "L362",
       "id": "commands_extend_enrichmentpipelinestate",
-      "community": 8,
+      "community": 9,
       "norm_label": "enrichmentpipelinestate"
     },
     {
       "label": "get_enrichment_pipeline_state()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L364",
+      "source_location": "L368",
       "id": "commands_extend_get_enrichment_pipeline_state",
-      "community": 8,
+      "community": 9,
       "norm_label": "get_enrichment_pipeline_state()"
     },
     {
       "label": "start_enrichment_pipeline()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L374",
+      "source_location": "L378",
       "id": "commands_extend_start_enrichment_pipeline",
-      "community": 8,
+      "community": 9,
       "norm_label": "start_enrichment_pipeline()"
     },
     {
       "label": "pause_enrichment_pipeline()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L383",
+      "source_location": "L387",
       "id": "commands_extend_pause_enrichment_pipeline",
-      "community": 8,
+      "community": 9,
       "norm_label": "pause_enrichment_pipeline()"
     },
     {
       "label": "resume_enrichment_pipeline()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L392",
+      "source_location": "L396",
       "id": "commands_extend_resume_enrichment_pipeline",
-      "community": 8,
+      "community": 9,
       "norm_label": "resume_enrichment_pipeline()"
     },
     {
       "label": "stop_enrichment_pipeline()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L401",
+      "source_location": "L405",
       "id": "commands_extend_stop_enrichment_pipeline",
-      "community": 8,
+      "community": 9,
       "norm_label": "stop_enrichment_pipeline()"
     },
     {
       "label": "export_grid_json()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L410",
+      "source_location": "L414",
       "id": "commands_extend_export_grid_json",
-      "community": 8,
+      "community": 0,
       "norm_label": "export_grid_json()"
     },
     {
       "label": "export_grid_xlsx()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L462",
+      "source_location": "L429",
       "id": "commands_extend_export_grid_xlsx",
-      "community": 8,
+      "community": 0,
       "norm_label": "export_grid_xlsx()"
     },
     {
       "label": "search_prompt_history()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L525",
+      "source_location": "L505",
       "id": "commands_extend_search_prompt_history",
-      "community": 8,
+      "community": 9,
       "norm_label": "search_prompt_history()"
     },
     {
       "label": "OllamaTagsResponse",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L553",
+      "source_location": "L533",
       "id": "commands_extend_ollamatagsresponse",
-      "community": 8,
+      "community": 9,
       "norm_label": "ollamatagsresponse"
     },
     {
       "label": "OllamaModel",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L558",
+      "source_location": "L538",
       "id": "commands_extend_ollamamodel",
-      "community": 8,
+      "community": 9,
       "norm_label": "ollamamodel"
     },
     {
       "label": "list_ollama_models()",
       "file_type": "code",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L563",
+      "source_location": "L543",
       "id": "commands_extend_list_ollama_models",
-      "community": 8,
+      "community": 9,
       "norm_label": "list_ollama_models()"
     },
     {
@@ -5031,7 +5157,7 @@
       "source_file": "src-tauri/src/commands/mentions_cmd.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_mentions_cmd_rs",
-      "community": 0,
+      "community": 7,
       "norm_label": "mentions_cmd.rs"
     },
     {
@@ -5040,7 +5166,7 @@
       "source_file": "src-tauri/src/commands/mentions_cmd.rs",
       "source_location": "L4",
       "id": "commands_mentions_cmd_parse_prompt_mentions",
-      "community": 0,
+      "community": 7,
       "norm_label": "parse_prompt_mentions()"
     },
     {
@@ -5049,7 +5175,7 @@
       "source_file": "src-tauri/src/commands/batch_cells.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_batch_cells_rs",
-      "community": 10,
+      "community": 7,
       "norm_label": "batch_cells.rs"
     },
     {
@@ -5058,7 +5184,7 @@
       "source_file": "src-tauri/src/commands/batch_cells.rs",
       "source_location": "L19",
       "id": "commands_batch_cells_generatecellsrequest",
-      "community": 10,
+      "community": 7,
       "norm_label": "generatecellsrequest"
     },
     {
@@ -5067,7 +5193,7 @@
       "source_file": "src-tauri/src/commands/batch_cells.rs",
       "source_location": "L31",
       "id": "commands_batch_cells_generate_cells",
-      "community": 10,
+      "community": 7,
       "norm_label": "generate_cells()"
     },
     {
@@ -5076,8 +5202,71 @@
       "source_file": "src-tauri/src/commands/batch_cells.rs",
       "source_location": "L122",
       "id": "commands_batch_cells_cancel_generation",
-      "community": 10,
+      "community": 7,
       "norm_label": "cancel_generation()"
+    },
+    {
+      "label": "import.rs",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L1",
+      "id": "src_tauri_src_commands_import_rs",
+      "community": 15,
+      "norm_label": "import.rs"
+    },
+    {
+      "label": "CsvPreview",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L21",
+      "id": "commands_import_csvpreview",
+      "community": 15,
+      "norm_label": "csvpreview"
+    },
+    {
+      "label": "parse_csv_records()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L27",
+      "id": "commands_import_parse_csv_records",
+      "community": 15,
+      "norm_label": "parse_csv_records()"
+    },
+    {
+      "label": "preview_csv()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L85",
+      "id": "commands_import_preview_csv",
+      "community": 15,
+      "norm_label": "preview_csv()"
+    },
+    {
+      "label": "import_csv_grid()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L104",
+      "id": "commands_import_import_csv_grid",
+      "community": 15,
+      "norm_label": "import_csv_grid()"
+    },
+    {
+      "label": "preview_headers_and_rows()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L218",
+      "id": "commands_import_preview_headers_and_rows",
+      "community": 15,
+      "norm_label": "preview_headers_and_rows()"
+    },
+    {
+      "label": "rejects_empty_csv()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L231",
+      "id": "commands_import_rejects_empty_csv",
+      "community": 15,
+      "norm_label": "rejects_empty_csv()"
     },
     {
       "label": "grid.rs",
@@ -5112,7 +5301,7 @@
       "source_file": "src-tauri/src/commands/grid.rs",
       "source_location": "L131",
       "id": "commands_grid_create_grid",
-      "community": 7,
+      "community": 8,
       "norm_label": "create_grid()"
     },
     {
@@ -5157,7 +5346,7 @@
       "source_file": "src-tauri/src/commands/single_cell.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_single_cell_rs",
-      "community": 10,
+      "community": 7,
       "norm_label": "single_cell.rs"
     },
     {
@@ -5166,7 +5355,7 @@
       "source_file": "src-tauri/src/commands/single_cell.rs",
       "source_location": "L19",
       "id": "commands_single_cell_generate_single_cell",
-      "community": 10,
+      "community": 7,
       "norm_label": "generate_single_cell()"
     },
     {
@@ -5175,7 +5364,7 @@
       "source_file": "src-tauri/src/commands/single_cell.rs",
       "source_location": "L32",
       "id": "commands_single_cell_run_single_cell_generation",
-      "community": 10,
+      "community": 7,
       "norm_label": "run_single_cell_generation()"
     },
     {
@@ -5184,7 +5373,7 @@
       "source_file": "src-tauri/src/commands/single_cell.rs",
       "source_location": "L360",
       "id": "commands_single_cell_fetch_cell_state",
-      "community": 10,
+      "community": 7,
       "norm_label": "fetch_cell_state()"
     },
     {
@@ -5193,7 +5382,7 @@
       "source_file": "src-tauri/src/commands/mod.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_mod_rs",
-      "community": 34,
+      "community": 36,
       "norm_label": "mod.rs"
     },
     {
@@ -5247,7 +5436,7 @@
       "source_file": "src-tauri/src/commands/settings.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_settings_rs",
-      "community": 10,
+      "community": 7,
       "norm_label": "settings.rs"
     },
     {
@@ -5256,7 +5445,7 @@
       "source_file": "src-tauri/src/commands/settings.rs",
       "source_location": "L12",
       "id": "commands_settings_settingresponse",
-      "community": 10,
+      "community": 7,
       "norm_label": "settingresponse"
     },
     {
@@ -5274,7 +5463,7 @@
       "source_file": "src-tauri/src/commands/settings.rs",
       "source_location": "L51",
       "id": "commands_settings_update_setting",
-      "community": 10,
+      "community": 7,
       "norm_label": "update_setting()"
     },
     {
@@ -5283,7 +5472,7 @@
       "source_file": "src-tauri/src/commands/settings.rs",
       "source_location": "L67",
       "id": "commands_settings_read_setting_display",
-      "community": 10,
+      "community": 7,
       "norm_label": "read_setting_display()"
     },
     {
@@ -5292,7 +5481,7 @@
       "source_file": "src-tauri/src/commands/settings.rs",
       "source_location": "L94",
       "id": "commands_settings_read_json_string_setting",
-      "community": 10,
+      "community": 7,
       "norm_label": "read_json_string_setting()"
     },
     {
@@ -5301,7 +5490,7 @@
       "source_file": "src-tauri/src/events/mod.rs",
       "source_location": "L1",
       "id": "src_tauri_src_events_mod_rs",
-      "community": 35,
+      "community": 37,
       "norm_label": "mod.rs"
     },
     {
@@ -5310,7 +5499,7 @@
       "source_file": "src/App.tsx",
       "source_location": "L1",
       "id": "src_app_tsx",
-      "community": 36,
+      "community": 38,
       "norm_label": "app.tsx"
     },
     {
@@ -5319,7 +5508,7 @@
       "source_file": "src/main.tsx",
       "source_location": "L1",
       "id": "src_main_tsx",
-      "community": 37,
+      "community": 39,
       "norm_label": "main.tsx"
     },
     {
@@ -5328,7 +5517,7 @@
       "source_file": "src/vite-env.d.ts",
       "source_location": "L1",
       "id": "src_vite_env_d_ts",
-      "community": 38,
+      "community": 40,
       "norm_label": "vite-env.d.ts"
     },
     {
@@ -5337,7 +5526,7 @@
       "source_file": "src/stores/ui-store.ts",
       "source_location": "L1",
       "id": "src_stores_ui_store_ts",
-      "community": 39,
+      "community": 41,
       "norm_label": "ui-store.ts"
     },
     {
@@ -5346,7 +5535,7 @@
       "source_file": "src/stores/grid-ui-store.ts",
       "source_location": "L1",
       "id": "src_stores_grid_ui_store_ts",
-      "community": 40,
+      "community": 42,
       "norm_label": "grid-ui-store.ts"
     },
     {
@@ -5355,8 +5544,35 @@
       "source_file": "src/components/CostDialog.tsx",
       "source_location": "L1",
       "id": "src_components_costdialog_tsx",
-      "community": 41,
+      "community": 43,
       "norm_label": "costdialog.tsx"
+    },
+    {
+      "label": "ExportDialog.tsx",
+      "file_type": "code",
+      "source_file": "src/components/ExportDialog.tsx",
+      "source_location": "L1",
+      "id": "src_components_exportdialog_tsx",
+      "community": 3,
+      "norm_label": "exportdialog.tsx"
+    },
+    {
+      "label": "buildOptions()",
+      "file_type": "code",
+      "source_file": "src/components/ExportDialog.tsx",
+      "source_location": "L45",
+      "id": "components_exportdialog_buildoptions",
+      "community": 3,
+      "norm_label": "buildoptions()"
+    },
+    {
+      "label": "runExport()",
+      "file_type": "code",
+      "source_file": "src/components/ExportDialog.tsx",
+      "source_location": "L56",
+      "id": "components_exportdialog_runexport",
+      "community": 3,
+      "norm_label": "runexport()"
     },
     {
       "label": "ContextPanel.tsx",
@@ -5364,8 +5580,71 @@
       "source_file": "src/components/ContextPanel.tsx",
       "source_location": "L1",
       "id": "src_components_contextpanel_tsx",
-      "community": 42,
+      "community": 3,
       "norm_label": "contextpanel.tsx"
+    },
+    {
+      "label": "pickTextFile()",
+      "file_type": "code",
+      "source_file": "src/components/ContextPanel.tsx",
+      "source_location": "L79",
+      "id": "components_contextpanel_picktextfile",
+      "community": 3,
+      "norm_label": "picktextfile()"
+    },
+    {
+      "label": "openPreview()",
+      "file_type": "code",
+      "source_file": "src/components/ContextPanel.tsx",
+      "source_location": "L96",
+      "id": "components_contextpanel_openpreview",
+      "community": 3,
+      "norm_label": "openpreview()"
+    },
+    {
+      "label": "sourceTypeForTab()",
+      "file_type": "code",
+      "source_file": "src/components/ContextPanel.tsx",
+      "source_location": "L107",
+      "id": "components_contextpanel_sourcetypefortab",
+      "community": 3,
+      "norm_label": "sourcetypefortab()"
+    },
+    {
+      "label": "ImportDialog.tsx",
+      "file_type": "code",
+      "source_file": "src/components/ImportDialog.tsx",
+      "source_location": "L1",
+      "id": "src_components_importdialog_tsx",
+      "community": 3,
+      "norm_label": "importdialog.tsx"
+    },
+    {
+      "label": "pickFile()",
+      "file_type": "code",
+      "source_file": "src/components/ImportDialog.tsx",
+      "source_location": "L39",
+      "id": "components_importdialog_pickfile",
+      "community": 3,
+      "norm_label": "pickfile()"
+    },
+    {
+      "label": "runPreview()",
+      "file_type": "code",
+      "source_file": "src/components/ImportDialog.tsx",
+      "source_location": "L58",
+      "id": "components_importdialog_runpreview",
+      "community": 3,
+      "norm_label": "runpreview()"
+    },
+    {
+      "label": "runImport()",
+      "file_type": "code",
+      "source_file": "src/components/ImportDialog.tsx",
+      "source_location": "L73",
+      "id": "components_importdialog_runimport",
+      "community": 3,
+      "norm_label": "runimport()"
     },
     {
       "label": "WorkspaceToolbar.tsx",
@@ -5373,35 +5652,17 @@
       "source_file": "src/components/WorkspaceToolbar.tsx",
       "source_location": "L1",
       "id": "src_components_workspacetoolbar_tsx",
-      "community": 6,
+      "community": 29,
       "norm_label": "workspacetoolbar.tsx"
     },
     {
-      "label": "onDeleteGrid()",
+      "label": "WorkspaceToolbar()",
       "file_type": "code",
       "source_file": "src/components/WorkspaceToolbar.tsx",
-      "source_location": "L103",
-      "id": "components_workspacetoolbar_ondeletegrid",
-      "community": 6,
-      "norm_label": "ondeletegrid()"
-    },
-    {
-      "label": "onDeleteProject()",
-      "file_type": "code",
-      "source_file": "src/components/WorkspaceToolbar.tsx",
-      "source_location": "L112",
-      "id": "components_workspacetoolbar_ondeleteproject",
-      "community": 6,
-      "norm_label": "ondeleteproject()"
-    },
-    {
-      "label": "onNewGrid()",
-      "file_type": "code",
-      "source_file": "src/components/WorkspaceToolbar.tsx",
-      "source_location": "L121",
-      "id": "components_workspacetoolbar_onnewgrid",
-      "community": 6,
-      "norm_label": "onnewgrid()"
+      "source_location": "L31",
+      "id": "components_workspacetoolbar_workspacetoolbar",
+      "community": 29,
+      "norm_label": "workspacetoolbar()"
     },
     {
       "label": "SettingsDialog.tsx",
@@ -5409,7 +5670,7 @@
       "source_file": "src/components/SettingsDialog.tsx",
       "source_location": "L1",
       "id": "src_components_settingsdialog_tsx",
-      "community": 19,
+      "community": 20,
       "norm_label": "settingsdialog.tsx"
     },
     {
@@ -5418,7 +5679,7 @@
       "source_file": "src/components/SettingsDialog.tsx",
       "source_location": "L23",
       "id": "components_settingsdialog_displayvalue",
-      "community": 19,
+      "community": 20,
       "norm_label": "displayvalue()"
     },
     {
@@ -5427,7 +5688,7 @@
       "source_file": "src/components/SettingsDialog.tsx",
       "source_location": "L34",
       "id": "components_settingsdialog_tostoredvalue",
-      "community": 19,
+      "community": 20,
       "norm_label": "tostoredvalue()"
     },
     {
@@ -5436,7 +5697,7 @@
       "source_file": "src/components/SettingsDialog.tsx",
       "source_location": "L56",
       "id": "components_settingsdialog_settingsdialog",
-      "community": 19,
+      "community": 20,
       "norm_label": "settingsdialog()"
     },
     {
@@ -5445,7 +5706,7 @@
       "source_file": "src/components/PromptBar/GridPromptBar.tsx",
       "source_location": "L1",
       "id": "src_components_promptbar_gridpromptbar_tsx",
-      "community": 21,
+      "community": 22,
       "norm_label": "gridpromptbar.tsx"
     },
     {
@@ -5454,7 +5715,7 @@
       "source_file": "src/components/PromptBar/GridPromptBar.tsx",
       "source_location": "L44",
       "id": "promptbar_gridpromptbar_onpromptchange",
-      "community": 21,
+      "community": 22,
       "norm_label": "onpromptchange()"
     },
     {
@@ -5463,7 +5724,7 @@
       "source_file": "src/components/PromptBar/GridPromptBar.tsx",
       "source_location": "L49",
       "id": "promptbar_gridpromptbar_onpromptkeydown",
-      "community": 21,
+      "community": 22,
       "norm_label": "onpromptkeydown()"
     },
     {
@@ -5472,7 +5733,7 @@
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
       "source_location": "L1",
       "id": "src_components_celleditor_generatedialog_tsx",
-      "community": 6,
+      "community": 3,
       "norm_label": "generatedialog.tsx"
     },
     {
@@ -5481,7 +5742,7 @@
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
       "source_location": "L61",
       "id": "celleditor_generatedialog_onpromptchange",
-      "community": 6,
+      "community": 3,
       "norm_label": "onpromptchange()"
     },
     {
@@ -5490,7 +5751,7 @@
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
       "source_location": "L66",
       "id": "celleditor_generatedialog_applyhistoryentry",
-      "community": 6,
+      "community": 3,
       "norm_label": "applyhistoryentry()"
     },
     {
@@ -5499,7 +5760,7 @@
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
       "source_location": "L71",
       "id": "celleditor_generatedialog_onpromptkeydown",
-      "community": 6,
+      "community": 3,
       "norm_label": "onpromptkeydown()"
     },
     {
@@ -5508,7 +5769,7 @@
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
       "source_location": "L93",
       "id": "celleditor_generatedialog_submit",
-      "community": 6,
+      "community": 3,
       "norm_label": "submit()"
     },
     {
@@ -5517,7 +5778,7 @@
       "source_file": "src/components/Grid/DataGrid.tsx",
       "source_location": "L1",
       "id": "src_components_grid_datagrid_tsx",
-      "community": 28,
+      "community": 30,
       "norm_label": "datagrid.tsx"
     },
     {
@@ -5526,7 +5787,7 @@
       "source_file": "src/components/Grid/DataGrid.tsx",
       "source_location": "L114",
       "id": "grid_datagrid_if",
-      "community": 28,
+      "community": 30,
       "norm_label": "if()"
     },
     {
@@ -5535,7 +5796,7 @@
       "source_file": "src/hooks/useCellUpdateEvents.ts",
       "source_location": "L1",
       "id": "src_hooks_usecellupdateevents_ts",
-      "community": 29,
+      "community": 31,
       "norm_label": "usecellupdateevents.ts"
     },
     {
@@ -5544,7 +5805,7 @@
       "source_file": "src/hooks/useCellUpdateEvents.ts",
       "source_location": "L15",
       "id": "hooks_usecellupdateevents_usecellupdateevents",
-      "community": 29,
+      "community": 31,
       "norm_label": "usecellupdateevents()"
     },
     {
@@ -5553,7 +5814,7 @@
       "source_file": "src/hooks/useGridPromptExecution.ts",
       "source_location": "L1",
       "id": "src_hooks_usegridpromptexecution_ts",
-      "community": 22,
+      "community": 23,
       "norm_label": "usegridpromptexecution.ts"
     },
     {
@@ -5562,7 +5823,7 @@
       "source_file": "src/hooks/useGridPromptExecution.ts",
       "source_location": "L33",
       "id": "hooks_usegridpromptexecution_readtargetcolumnnames",
-      "community": 22,
+      "community": 23,
       "norm_label": "readtargetcolumnnames()"
     },
     {
@@ -5571,7 +5832,7 @@
       "source_file": "src/hooks/useGridPromptExecution.ts",
       "source_location": "L40",
       "id": "hooks_usegridpromptexecution_usegridpromptexecution",
-      "community": 22,
+      "community": 23,
       "norm_label": "usegridpromptexecution()"
     },
     {
@@ -5580,7 +5841,7 @@
       "source_file": "src/hooks/useGridData.ts",
       "source_location": "L1",
       "id": "src_hooks_usegriddata_ts",
-      "community": 20,
+      "community": 21,
       "norm_label": "usegriddata.ts"
     },
     {
@@ -5589,7 +5850,7 @@
       "source_file": "src/hooks/useGridData.ts",
       "source_location": "L15",
       "id": "hooks_usegriddata_usegridmeta",
-      "community": 20,
+      "community": 21,
       "norm_label": "usegridmeta()"
     },
     {
@@ -5598,7 +5859,7 @@
       "source_file": "src/hooks/useGridData.ts",
       "source_location": "L25",
       "id": "hooks_usegriddata_usegridcells",
-      "community": 20,
+      "community": 21,
       "norm_label": "usegridcells()"
     },
     {
@@ -5607,7 +5868,7 @@
       "source_file": "src/hooks/useGridData.ts",
       "source_location": "L35",
       "id": "hooks_usegriddata_usesavecellmutation",
-      "community": 20,
+      "community": 21,
       "norm_label": "usesavecellmutation()"
     },
     {
@@ -5616,7 +5877,7 @@
       "source_file": "src/hooks/useColumnMentionMenu.ts",
       "source_location": "L1",
       "id": "src_hooks_usecolumnmentionmenu_ts",
-      "community": 30,
+      "community": 32,
       "norm_label": "usecolumnmentionmenu.ts"
     },
     {
@@ -5625,7 +5886,7 @@
       "source_file": "src/hooks/useColumnMentionMenu.ts",
       "source_location": "L4",
       "id": "hooks_usecolumnmentionmenu_usecolumnmentionmenu",
-      "community": 30,
+      "community": 32,
       "norm_label": "usecolumnmentionmenu()"
     },
     {
@@ -5634,7 +5895,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L1",
       "id": "src_lib_tauri_ts",
-      "community": 6,
+      "community": 3,
       "norm_label": "tauri.ts"
     },
     {
@@ -5643,7 +5904,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L93",
       "id": "lib_tauri_listprojects",
-      "community": 6,
+      "community": 3,
       "norm_label": "listprojects()"
     },
     {
@@ -5652,7 +5913,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L97",
       "id": "lib_tauri_createproject",
-      "community": 6,
+      "community": 3,
       "norm_label": "createproject()"
     },
     {
@@ -5661,7 +5922,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L103",
       "id": "lib_tauri_listgrids",
-      "community": 6,
+      "community": 3,
       "norm_label": "listgrids()"
     },
     {
@@ -5670,7 +5931,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L107",
       "id": "lib_tauri_loadgrid",
-      "community": 6,
+      "community": 3,
       "norm_label": "loadgrid()"
     },
     {
@@ -5679,7 +5940,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L111",
       "id": "lib_tauri_creategrid",
-      "community": 6,
+      "community": 3,
       "norm_label": "creategrid()"
     },
     {
@@ -5688,7 +5949,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L119",
       "id": "lib_tauri_loadcells",
-      "community": 6,
+      "community": 3,
       "norm_label": "loadcells()"
     },
     {
@@ -5697,7 +5958,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L133",
       "id": "lib_tauri_savecell",
-      "community": 6,
+      "community": 3,
       "norm_label": "savecell()"
     },
     {
@@ -5706,7 +5967,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L147",
       "id": "lib_tauri_generatesinglecell",
-      "community": 6,
+      "community": 3,
       "norm_label": "generatesinglecell()"
     },
     {
@@ -5715,7 +5976,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L153",
       "id": "lib_tauri_getsettings",
-      "community": 6,
+      "community": 3,
       "norm_label": "getsettings()"
     },
     {
@@ -5724,7 +5985,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L157",
       "id": "lib_tauri_updatesetting",
-      "community": 6,
+      "community": 3,
       "norm_label": "updatesetting()"
     },
     {
@@ -5733,7 +5994,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L161",
       "id": "lib_tauri_deleteproject",
-      "community": 6,
+      "community": 3,
       "norm_label": "deleteproject()"
     },
     {
@@ -5742,7 +6003,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L165",
       "id": "lib_tauri_deletegrid",
-      "community": 6,
+      "community": 3,
       "norm_label": "deletegrid()"
     },
     {
@@ -5751,7 +6012,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L185",
       "id": "lib_tauri_addcontextsource",
-      "community": 6,
+      "community": 3,
       "norm_label": "addcontextsource()"
     },
     {
@@ -5760,7 +6021,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L191",
       "id": "lib_tauri_listcontextsources",
-      "community": 6,
+      "community": 3,
       "norm_label": "listcontextsources()"
     },
     {
@@ -5769,7 +6030,7 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L197",
       "id": "lib_tauri_removecontextsource",
-      "community": 6,
+      "community": 3,
       "norm_label": "removecontextsource()"
     },
     {
@@ -5778,187 +6039,214 @@
       "source_file": "src/lib/tauri.ts",
       "source_location": "L201",
       "id": "lib_tauri_searchcontext",
-      "community": 6,
+      "community": 3,
       "norm_label": "searchcontext()"
+    },
+    {
+      "label": "previewCsv()",
+      "file_type": "code",
+      "source_file": "src/lib/tauri.ts",
+      "source_location": "L214",
+      "id": "lib_tauri_previewcsv",
+      "community": 3,
+      "norm_label": "previewcsv()"
+    },
+    {
+      "label": "importCsvGrid()",
+      "file_type": "code",
+      "source_file": "src/lib/tauri.ts",
+      "source_location": "L226",
+      "id": "lib_tauri_importcsvgrid",
+      "community": 3,
+      "norm_label": "importcsvgrid()"
+    },
+    {
+      "label": "getContextSourceDetail()",
+      "file_type": "code",
+      "source_file": "src/lib/tauri.ts",
+      "source_location": "L249",
+      "id": "lib_tauri_getcontextsourcedetail",
+      "community": 3,
+      "norm_label": "getcontextsourcedetail()"
     },
     {
       "label": "exportGridCsv()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L208",
+      "source_location": "L263",
       "id": "lib_tauri_exportgridcsv",
-      "community": 6,
+      "community": 3,
       "norm_label": "exportgridcsv()"
     },
     {
       "label": "runPlannerDraft()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L212",
+      "source_location": "L273",
       "id": "lib_tauri_runplannerdraft",
-      "community": 6,
+      "community": 3,
       "norm_label": "runplannerdraft()"
     },
     {
       "label": "resolvePlannerJson()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L219",
+      "source_location": "L280",
       "id": "lib_tauri_resolveplannerjson",
-      "community": 6,
+      "community": 3,
       "norm_label": "resolveplannerjson()"
     },
     {
       "label": "recordPrompt()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L225",
+      "source_location": "L286",
       "id": "lib_tauri_recordprompt",
-      "community": 6,
+      "community": 3,
       "norm_label": "recordprompt()"
     },
     {
       "label": "listPromptHistory()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L240",
+      "source_location": "L301",
       "id": "lib_tauri_listprompthistory",
-      "community": 6,
+      "community": 3,
       "norm_label": "listprompthistory()"
     },
     {
       "label": "syncGraphEdges()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L247",
+      "source_location": "L308",
       "id": "lib_tauri_syncgraphedges",
-      "community": 6,
+      "community": 3,
       "norm_label": "syncgraphedges()"
     },
     {
       "label": "getGenerationStats()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L257",
+      "source_location": "L318",
       "id": "lib_tauri_getgenerationstats",
-      "community": 6,
+      "community": 3,
       "norm_label": "getgenerationstats()"
     },
     {
       "label": "getEnrichmentPipelineState()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L263",
+      "source_location": "L324",
       "id": "lib_tauri_getenrichmentpipelinestate",
-      "community": 6,
+      "community": 3,
       "norm_label": "getenrichmentpipelinestate()"
     },
     {
       "label": "startEnrichmentPipeline()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L272",
+      "source_location": "L333",
       "id": "lib_tauri_startenrichmentpipeline",
-      "community": 6,
+      "community": 3,
       "norm_label": "startenrichmentpipeline()"
     },
     {
       "label": "pauseEnrichmentPipeline()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L276",
+      "source_location": "L337",
       "id": "lib_tauri_pauseenrichmentpipeline",
-      "community": 6,
+      "community": 3,
       "norm_label": "pauseenrichmentpipeline()"
     },
     {
       "label": "resumeEnrichmentPipeline()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L280",
+      "source_location": "L341",
       "id": "lib_tauri_resumeenrichmentpipeline",
-      "community": 6,
+      "community": 3,
       "norm_label": "resumeenrichmentpipeline()"
     },
     {
       "label": "stopEnrichmentPipeline()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L284",
+      "source_location": "L345",
       "id": "lib_tauri_stopenrichmentpipeline",
-      "community": 6,
+      "community": 3,
       "norm_label": "stopenrichmentpipeline()"
     },
     {
       "label": "exportGridJson()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L288",
+      "source_location": "L349",
       "id": "lib_tauri_exportgridjson",
-      "community": 6,
+      "community": 3,
       "norm_label": "exportgridjson()"
     },
     {
       "label": "exportGridXlsx()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L292",
+      "source_location": "L359",
       "id": "lib_tauri_exportgridxlsx",
-      "community": 6,
+      "community": 3,
       "norm_label": "exportgridxlsx()"
     },
     {
       "label": "searchPromptHistory()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L299",
+      "source_location": "L371",
       "id": "lib_tauri_searchprompthistory",
-      "community": 6,
+      "community": 3,
       "norm_label": "searchprompthistory()"
     },
     {
       "label": "resolveSchemaPlan()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L307",
+      "source_location": "L379",
       "id": "lib_tauri_resolveschemaplan",
-      "community": 6,
+      "community": 3,
       "norm_label": "resolveschemaplan()"
     },
     {
       "label": "listOllamaModels()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L314",
+      "source_location": "L386",
       "id": "lib_tauri_listollamamodels",
-      "community": 6,
+      "community": 3,
       "norm_label": "listollamamodels()"
     },
     {
       "label": "generateCells()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L329",
+      "source_location": "L401",
       "id": "lib_tauri_generatecells",
-      "community": 6,
+      "community": 3,
       "norm_label": "generatecells()"
     },
     {
       "label": "cancelGeneration()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L335",
+      "source_location": "L407",
       "id": "lib_tauri_cancelgeneration",
-      "community": 6,
+      "community": 3,
       "norm_label": "cancelgeneration()"
     },
     {
       "label": "parsePromptMentions()",
       "file_type": "code",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L339",
+      "source_location": "L411",
       "id": "lib_tauri_parsepromptmentions",
-      "community": 6,
+      "community": 3,
       "norm_label": "parsepromptmentions()"
     },
     {
@@ -5967,7 +6255,7 @@
       "source_file": "src/lib/grid/cell-status.ts",
       "source_location": "L1",
       "id": "src_lib_grid_cell_status_ts",
-      "community": 23,
+      "community": 24,
       "norm_label": "cell-status.ts"
     },
     {
@@ -5976,7 +6264,7 @@
       "source_file": "src/lib/grid/cell-status.ts",
       "source_location": "L32",
       "id": "grid_cell_status_statuslabel",
-      "community": 23,
+      "community": 24,
       "norm_label": "statuslabel()"
     },
     {
@@ -5985,7 +6273,7 @@
       "source_file": "src/lib/grid/cell-status.ts",
       "source_location": "L49",
       "id": "grid_cell_status_statuscolor",
-      "community": 23,
+      "community": 24,
       "norm_label": "statuscolor()"
     }
   ],
@@ -14430,6 +14718,18 @@
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L242",
+      "weight": 1.0,
+      "_src": "commands_export_helpers_row_range_clamps_and_orders",
+      "_tgt": "code_tauri_commands_appconfig_default",
+      "source": "code_tauri_commands_appconfig_default",
+      "target": "commands_export_helpers_row_range_clamps_and_orders"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
       "source_file": "src-tauri/src/commands/grid.rs",
       "source_location": "L187",
       "weight": 1.0,
@@ -16314,6 +16614,54 @@
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_src": "commands_export_helpers_load_export_columns",
+      "_tgt": "llm_router_llmrouter_new",
+      "source": "llm_router_llmrouter_new",
+      "target": "commands_export_helpers_load_export_columns"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_src": "commands_export_helpers_load_cell_map",
+      "_tgt": "llm_router_llmrouter_new",
+      "source": "llm_router_llmrouter_new",
+      "target": "commands_export_helpers_load_cell_map"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L163",
+      "weight": 1.0,
+      "_src": "commands_export_helpers_build_csv",
+      "_tgt": "llm_router_llmrouter_new",
+      "source": "llm_router_llmrouter_new",
+      "target": "commands_export_helpers_build_csv"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L209",
+      "weight": 1.0,
+      "_src": "commands_export_helpers_build_json_rows",
+      "_tgt": "llm_router_llmrouter_new",
+      "source": "llm_router_llmrouter_new",
+      "target": "commands_export_helpers_build_json_rows"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L87",
       "weight": 1.0,
@@ -16339,36 +16687,12 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L153",
-      "weight": 1.0,
-      "_src": "llm_router_llmrouter_new",
-      "_tgt": "commands_extend_export_grid_csv",
-      "source": "llm_router_llmrouter_new",
-      "target": "commands_extend_export_grid_csv"
-    },
-    {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L304",
       "weight": 1.0,
       "_src": "llm_router_llmrouter_new",
       "_tgt": "commands_extend_list_prompt_history",
       "source": "llm_router_llmrouter_new",
       "target": "commands_extend_list_prompt_history"
-    },
-    {
-      "relation": "calls",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L421",
-      "weight": 1.0,
-      "_src": "llm_router_llmrouter_new",
-      "_tgt": "commands_extend_export_grid_json",
-      "source": "llm_router_llmrouter_new",
-      "target": "commands_extend_export_grid_json"
     },
     {
       "relation": "calls",
@@ -16405,6 +16729,30 @@
       "_tgt": "commands_batch_cells_generate_cells",
       "source": "llm_router_llmrouter_new",
       "target": "commands_batch_cells_generate_cells"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_src": "commands_import_parse_csv_records",
+      "_tgt": "llm_router_llmrouter_new",
+      "source": "llm_router_llmrouter_new",
+      "target": "commands_import_parse_csv_records"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L154",
+      "weight": 1.0,
+      "_src": "commands_import_import_csv_grid",
+      "_tgt": "llm_router_llmrouter_new",
+      "source": "llm_router_llmrouter_new",
+      "target": "commands_import_import_csv_grid"
     },
     {
       "relation": "calls",
@@ -16479,6 +16827,30 @@
       "target": "commands_settings_get_settings"
     },
     {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_src": "llm_router_llmrouter_new",
+      "_tgt": "commands_extend_export_grid_csv",
+      "source": "llm_router_llmrouter_new",
+      "target": "commands_extend_export_grid_csv"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L421",
+      "weight": 1.0,
+      "_src": "llm_router_llmrouter_new",
+      "_tgt": "commands_extend_export_grid_json",
+      "source": "llm_router_llmrouter_new",
+      "target": "commands_extend_export_grid_json"
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/context/fetch.rs",
@@ -16501,6 +16873,378 @@
       "_tgt": "commands_extend_add_context_source",
       "source": "context_fetch_fetch_url_text",
       "target": "commands_extend_add_context_source"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_export_helpers_rs",
+      "_tgt": "commands_export_helpers_gridexportoptions",
+      "source": "src_tauri_src_commands_export_helpers_rs",
+      "target": "commands_export_helpers_gridexportoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_export_helpers_rs",
+      "_tgt": "commands_export_helpers_exportcolumn",
+      "source": "src_tauri_src_commands_export_helpers_rs",
+      "target": "commands_export_helpers_exportcolumn",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_export_helpers_rs",
+      "_tgt": "commands_export_helpers_cellexport",
+      "source": "src_tauri_src_commands_export_helpers_rs",
+      "target": "commands_export_helpers_cellexport",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_export_helpers_rs",
+      "_tgt": "commands_export_helpers_escape_csv",
+      "source": "src_tauri_src_commands_export_helpers_rs",
+      "target": "commands_export_helpers_escape_csv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_export_helpers_rs",
+      "_tgt": "commands_export_helpers_load_export_columns",
+      "source": "src_tauri_src_commands_export_helpers_rs",
+      "target": "commands_export_helpers_load_export_columns",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_export_helpers_rs",
+      "_tgt": "commands_export_helpers_grid_row_count",
+      "source": "src_tauri_src_commands_export_helpers_rs",
+      "target": "commands_export_helpers_grid_row_count",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L94",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_export_helpers_rs",
+      "_tgt": "commands_export_helpers_export_row_range",
+      "source": "src_tauri_src_commands_export_helpers_rs",
+      "target": "commands_export_helpers_export_row_range",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_export_helpers_rs",
+      "_tgt": "commands_export_helpers_load_cell_map",
+      "source": "src_tauri_src_commands_export_helpers_rs",
+      "target": "commands_export_helpers_load_cell_map",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_export_helpers_rs",
+      "_tgt": "commands_export_helpers_cell_lookup",
+      "source": "src_tauri_src_commands_export_helpers_rs",
+      "target": "commands_export_helpers_cell_lookup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_export_helpers_rs",
+      "_tgt": "commands_export_helpers_build_csv",
+      "source": "src_tauri_src_commands_export_helpers_rs",
+      "target": "commands_export_helpers_build_csv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L200",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_export_helpers_rs",
+      "_tgt": "commands_export_helpers_build_json_rows",
+      "source": "src_tauri_src_commands_export_helpers_rs",
+      "target": "commands_export_helpers_build_json_rows",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L239",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_export_helpers_rs",
+      "_tgt": "commands_export_helpers_row_range_clamps_and_orders",
+      "source": "src_tauri_src_commands_export_helpers_rs",
+      "target": "commands_export_helpers_row_range_clamps_and_orders",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L165",
+      "weight": 1.0,
+      "_src": "commands_export_helpers_build_csv",
+      "_tgt": "commands_export_helpers_escape_csv",
+      "source": "commands_export_helpers_escape_csv",
+      "target": "commands_export_helpers_build_csv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L155",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_csv",
+      "_tgt": "commands_export_helpers_load_export_columns",
+      "source": "commands_export_helpers_load_export_columns",
+      "target": "commands_extend_export_grid_csv"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L420",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_json",
+      "_tgt": "commands_export_helpers_load_export_columns",
+      "source": "commands_export_helpers_load_export_columns",
+      "target": "commands_extend_export_grid_json"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L438",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_xlsx",
+      "_tgt": "commands_export_helpers_load_export_columns",
+      "source": "commands_export_helpers_load_export_columns",
+      "target": "commands_extend_export_grid_xlsx"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L156",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_csv",
+      "_tgt": "commands_export_helpers_grid_row_count",
+      "source": "commands_export_helpers_grid_row_count",
+      "target": "commands_extend_export_grid_csv"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L421",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_json",
+      "_tgt": "commands_export_helpers_grid_row_count",
+      "source": "commands_export_helpers_grid_row_count",
+      "target": "commands_extend_export_grid_json"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L439",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_xlsx",
+      "_tgt": "commands_export_helpers_grid_row_count",
+      "source": "commands_export_helpers_grid_row_count",
+      "target": "commands_extend_export_grid_xlsx"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L240",
+      "weight": 1.0,
+      "_src": "commands_export_helpers_row_range_clamps_and_orders",
+      "_tgt": "commands_export_helpers_export_row_range",
+      "source": "commands_export_helpers_export_row_range",
+      "target": "commands_export_helpers_row_range_clamps_and_orders",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L157",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_csv",
+      "_tgt": "commands_export_helpers_export_row_range",
+      "source": "commands_export_helpers_export_row_range",
+      "target": "commands_extend_export_grid_csv"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L422",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_json",
+      "_tgt": "commands_export_helpers_export_row_range",
+      "source": "commands_export_helpers_export_row_range",
+      "target": "commands_extend_export_grid_json"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L440",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_xlsx",
+      "_tgt": "commands_export_helpers_export_row_range",
+      "source": "commands_export_helpers_export_row_range",
+      "target": "commands_extend_export_grid_xlsx"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L158",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_csv",
+      "_tgt": "commands_export_helpers_load_cell_map",
+      "source": "commands_export_helpers_load_cell_map",
+      "target": "commands_extend_export_grid_csv"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L423",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_json",
+      "_tgt": "commands_export_helpers_load_cell_map",
+      "source": "commands_export_helpers_load_cell_map",
+      "target": "commands_extend_export_grid_json"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L441",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_xlsx",
+      "_tgt": "commands_export_helpers_load_cell_map",
+      "source": "commands_export_helpers_load_cell_map",
+      "target": "commands_extend_export_grid_xlsx"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L179",
+      "weight": 1.0,
+      "_src": "commands_export_helpers_build_csv",
+      "_tgt": "commands_export_helpers_cell_lookup",
+      "source": "commands_export_helpers_cell_lookup",
+      "target": "commands_export_helpers_build_csv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/export_helpers.rs",
+      "source_location": "L213",
+      "weight": 1.0,
+      "_src": "commands_export_helpers_build_json_rows",
+      "_tgt": "commands_export_helpers_cell_lookup",
+      "source": "commands_export_helpers_cell_lookup",
+      "target": "commands_export_helpers_build_json_rows",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L473",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_xlsx",
+      "_tgt": "commands_export_helpers_cell_lookup",
+      "source": "commands_export_helpers_cell_lookup",
+      "target": "commands_extend_export_grid_xlsx"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_csv",
+      "_tgt": "commands_export_helpers_build_csv",
+      "source": "commands_export_helpers_build_csv",
+      "target": "commands_extend_export_grid_csv"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L424",
+      "weight": 1.0,
+      "_src": "commands_extend_export_grid_json",
+      "_tgt": "commands_export_helpers_build_json_rows",
+      "source": "commands_export_helpers_build_json_rows",
+      "target": "commands_extend_export_grid_json"
     },
     {
       "relation": "contains",
@@ -16602,7 +17346,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L23",
+      "source_location": "L27",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_addcontextsourceinput",
@@ -16614,7 +17358,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L31",
+      "source_location": "L35",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_add_context_source",
@@ -16626,7 +17370,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L65",
+      "source_location": "L69",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_contextsourcerow",
@@ -16638,7 +17382,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L75",
+      "source_location": "L79",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_list_context_sources",
@@ -16650,7 +17394,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L102",
+      "source_location": "L106",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_remove_context_source",
@@ -16662,7 +17406,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L116",
+      "source_location": "L120",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_search_context",
@@ -16674,7 +17418,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L145",
+      "source_location": "L149",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_export_grid_csv",
@@ -16686,19 +17430,31 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L197",
+      "source_location": "L170",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
-      "_tgt": "commands_extend_escape_csv",
+      "_tgt": "commands_extend_contextsourcedetail",
       "source": "src_tauri_src_commands_extend_rs",
-      "target": "commands_extend_escape_csv",
+      "target": "commands_extend_contextsourcedetail",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L206",
+      "source_location": "L180",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_extend_rs",
+      "_tgt": "commands_extend_get_context_source_detail",
+      "source": "src_tauri_src_commands_extend_rs",
+      "target": "commands_extend_get_context_source_detail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/extend.rs",
+      "source_location": "L210",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_run_planner_draft",
@@ -16710,7 +17466,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L238",
+      "source_location": "L242",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_resolve_planner_json",
@@ -16722,7 +17478,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L243",
+      "source_location": "L247",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_resolve_schema_plan",
@@ -16734,7 +17490,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L254",
+      "source_location": "L258",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_record_prompt",
@@ -16746,7 +17502,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L283",
+      "source_location": "L287",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_prompthistoryrow",
@@ -16758,7 +17514,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L291",
+      "source_location": "L295",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_list_prompt_history",
@@ -16770,7 +17526,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L317",
+      "source_location": "L321",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_sync_graph_edges_cmd",
@@ -16782,7 +17538,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L327",
+      "source_location": "L331",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_generationstatrow",
@@ -16794,7 +17550,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L334",
+      "source_location": "L338",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_get_generation_stats",
@@ -16806,7 +17562,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L358",
+      "source_location": "L362",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_enrichmentpipelinestate",
@@ -16818,7 +17574,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L364",
+      "source_location": "L368",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_get_enrichment_pipeline_state",
@@ -16830,7 +17586,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L374",
+      "source_location": "L378",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_start_enrichment_pipeline",
@@ -16842,7 +17598,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L383",
+      "source_location": "L387",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_pause_enrichment_pipeline",
@@ -16854,7 +17610,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L392",
+      "source_location": "L396",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_resume_enrichment_pipeline",
@@ -16866,7 +17622,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L401",
+      "source_location": "L405",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_stop_enrichment_pipeline",
@@ -16878,7 +17634,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L410",
+      "source_location": "L414",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_export_grid_json",
@@ -16890,7 +17646,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L462",
+      "source_location": "L429",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_export_grid_xlsx",
@@ -16902,7 +17658,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L525",
+      "source_location": "L505",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_search_prompt_history",
@@ -16914,7 +17670,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L553",
+      "source_location": "L533",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_ollamatagsresponse",
@@ -16926,7 +17682,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L558",
+      "source_location": "L538",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_ollamamodel",
@@ -16938,24 +17694,12 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L563",
+      "source_location": "L543",
       "weight": 1.0,
       "_src": "src_tauri_src_commands_extend_rs",
       "_tgt": "commands_extend_list_ollama_models",
       "source": "src_tauri_src_commands_extend_rs",
       "target": "commands_extend_list_ollama_models",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "confidence": "EXTRACTED",
-      "source_file": "src-tauri/src/commands/extend.rs",
-      "source_location": "L172",
-      "weight": 1.0,
-      "_src": "commands_extend_export_grid_csv",
-      "_tgt": "commands_extend_escape_csv",
-      "source": "commands_extend_export_grid_csv",
-      "target": "commands_extend_escape_csv",
       "confidence_score": 1.0
     },
     {
@@ -17041,6 +17785,114 @@
       "_tgt": "commands_single_cell_run_single_cell_generation",
       "source": "commands_batch_cells_generate_cells",
       "target": "commands_single_cell_run_single_cell_generation"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_import_rs",
+      "_tgt": "commands_import_csvpreview",
+      "source": "src_tauri_src_commands_import_rs",
+      "target": "commands_import_csvpreview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_import_rs",
+      "_tgt": "commands_import_parse_csv_records",
+      "source": "src_tauri_src_commands_import_rs",
+      "target": "commands_import_parse_csv_records",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_import_rs",
+      "_tgt": "commands_import_preview_csv",
+      "source": "src_tauri_src_commands_import_rs",
+      "target": "commands_import_preview_csv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_import_rs",
+      "_tgt": "commands_import_import_csv_grid",
+      "source": "src_tauri_src_commands_import_rs",
+      "target": "commands_import_import_csv_grid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L218",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_import_rs",
+      "_tgt": "commands_import_preview_headers_and_rows",
+      "source": "src_tauri_src_commands_import_rs",
+      "target": "commands_import_preview_headers_and_rows",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L231",
+      "weight": 1.0,
+      "_src": "src_tauri_src_commands_import_rs",
+      "_tgt": "commands_import_rejects_empty_csv",
+      "source": "src_tauri_src_commands_import_rs",
+      "target": "commands_import_rejects_empty_csv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_src": "commands_import_preview_csv",
+      "_tgt": "commands_import_parse_csv_records",
+      "source": "commands_import_parse_csv_records",
+      "target": "commands_import_preview_csv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_src": "commands_import_import_csv_grid",
+      "_tgt": "commands_import_parse_csv_records",
+      "source": "commands_import_parse_csv_records",
+      "target": "commands_import_import_csv_grid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/commands/import.rs",
+      "source_location": "L219",
+      "weight": 1.0,
+      "_src": "commands_import_preview_headers_and_rows",
+      "_tgt": "commands_import_preview_csv",
+      "source": "commands_import_preview_csv",
+      "target": "commands_import_preview_headers_and_rows",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -17369,50 +18221,194 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/components/WorkspaceToolbar.tsx",
-      "source_location": "L103",
+      "source_file": "src/components/ExportDialog.tsx",
+      "source_location": "L45",
       "weight": 1.0,
-      "_src": "src_components_workspacetoolbar_tsx",
-      "_tgt": "components_workspacetoolbar_ondeletegrid",
-      "source": "src_components_workspacetoolbar_tsx",
-      "target": "components_workspacetoolbar_ondeletegrid",
+      "_src": "src_components_exportdialog_tsx",
+      "_tgt": "components_exportdialog_buildoptions",
+      "source": "src_components_exportdialog_tsx",
+      "target": "components_exportdialog_buildoptions",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/components/WorkspaceToolbar.tsx",
-      "source_location": "L112",
+      "source_file": "src/components/ExportDialog.tsx",
+      "source_location": "L56",
       "weight": 1.0,
-      "_src": "src_components_workspacetoolbar_tsx",
-      "_tgt": "components_workspacetoolbar_ondeleteproject",
-      "source": "src_components_workspacetoolbar_tsx",
-      "target": "components_workspacetoolbar_ondeleteproject",
+      "_src": "src_components_exportdialog_tsx",
+      "_tgt": "components_exportdialog_runexport",
+      "source": "src_components_exportdialog_tsx",
+      "target": "components_exportdialog_runexport",
       "confidence_score": 1.0
     },
     {
-      "relation": "contains",
+      "relation": "calls",
       "confidence": "EXTRACTED",
-      "source_file": "src/components/WorkspaceToolbar.tsx",
-      "source_location": "L121",
+      "source_file": "src/components/ExportDialog.tsx",
+      "source_location": "L65",
       "weight": 1.0,
-      "_src": "src_components_workspacetoolbar_tsx",
-      "_tgt": "components_workspacetoolbar_onnewgrid",
-      "source": "src_components_workspacetoolbar_tsx",
-      "target": "components_workspacetoolbar_onnewgrid",
+      "_src": "components_exportdialog_runexport",
+      "_tgt": "components_exportdialog_buildoptions",
+      "source": "components_exportdialog_buildoptions",
+      "target": "components_exportdialog_runexport",
       "confidence_score": 1.0
     },
     {
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
-      "source_file": "src/components/WorkspaceToolbar.tsx",
-      "source_location": "L124",
+      "source_file": "src/components/ExportDialog.tsx",
+      "source_location": "L72",
       "weight": 1.0,
-      "_src": "components_workspacetoolbar_onnewgrid",
-      "_tgt": "lib_tauri_creategrid",
-      "source": "components_workspacetoolbar_onnewgrid",
-      "target": "lib_tauri_creategrid"
+      "_src": "components_exportdialog_runexport",
+      "_tgt": "lib_tauri_exportgridxlsx",
+      "source": "components_exportdialog_runexport",
+      "target": "lib_tauri_exportgridxlsx"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/components/ExportDialog.tsx",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_src": "components_exportdialog_runexport",
+      "_tgt": "lib_tauri_exportgridcsv",
+      "source": "components_exportdialog_runexport",
+      "target": "lib_tauri_exportgridcsv"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/components/ExportDialog.tsx",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_src": "components_exportdialog_runexport",
+      "_tgt": "lib_tauri_exportgridjson",
+      "source": "components_exportdialog_runexport",
+      "target": "lib_tauri_exportgridjson"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ContextPanel.tsx",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_src": "src_components_contextpanel_tsx",
+      "_tgt": "components_contextpanel_picktextfile",
+      "source": "src_components_contextpanel_tsx",
+      "target": "components_contextpanel_picktextfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ContextPanel.tsx",
+      "source_location": "L96",
+      "weight": 1.0,
+      "_src": "src_components_contextpanel_tsx",
+      "_tgt": "components_contextpanel_openpreview",
+      "source": "src_components_contextpanel_tsx",
+      "target": "components_contextpanel_openpreview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ContextPanel.tsx",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_src": "src_components_contextpanel_tsx",
+      "_tgt": "components_contextpanel_sourcetypefortab",
+      "source": "src_components_contextpanel_tsx",
+      "target": "components_contextpanel_sourcetypefortab",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/components/ContextPanel.tsx",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_src": "components_contextpanel_openpreview",
+      "_tgt": "lib_tauri_getcontextsourcedetail",
+      "source": "components_contextpanel_openpreview",
+      "target": "lib_tauri_getcontextsourcedetail"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ImportDialog.tsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_src": "src_components_importdialog_tsx",
+      "_tgt": "components_importdialog_pickfile",
+      "source": "src_components_importdialog_tsx",
+      "target": "components_importdialog_pickfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ImportDialog.tsx",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_src": "src_components_importdialog_tsx",
+      "_tgt": "components_importdialog_runpreview",
+      "source": "src_components_importdialog_tsx",
+      "target": "components_importdialog_runpreview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ImportDialog.tsx",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_src": "src_components_importdialog_tsx",
+      "_tgt": "components_importdialog_runimport",
+      "source": "src_components_importdialog_tsx",
+      "target": "components_importdialog_runimport",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/components/ImportDialog.tsx",
+      "source_location": "L66",
+      "weight": 1.0,
+      "_src": "components_importdialog_runpreview",
+      "_tgt": "lib_tauri_previewcsv",
+      "source": "components_importdialog_runpreview",
+      "target": "lib_tauri_previewcsv"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/components/ImportDialog.tsx",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_src": "components_importdialog_runimport",
+      "_tgt": "lib_tauri_importcsvgrid",
+      "source": "components_importdialog_runimport",
+      "target": "lib_tauri_importcsvgrid"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/WorkspaceToolbar.tsx",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_src": "src_components_workspacetoolbar_tsx",
+      "_tgt": "components_workspacetoolbar_workspacetoolbar",
+      "source": "src_components_workspacetoolbar_tsx",
+      "target": "components_workspacetoolbar_workspacetoolbar",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -17850,7 +18846,43 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L208",
+      "source_location": "L214",
+      "weight": 1.0,
+      "_src": "src_lib_tauri_ts",
+      "_tgt": "lib_tauri_previewcsv",
+      "source": "src_lib_tauri_ts",
+      "target": "lib_tauri_previewcsv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/tauri.ts",
+      "source_location": "L226",
+      "weight": 1.0,
+      "_src": "src_lib_tauri_ts",
+      "_tgt": "lib_tauri_importcsvgrid",
+      "source": "src_lib_tauri_ts",
+      "target": "lib_tauri_importcsvgrid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/tauri.ts",
+      "source_location": "L249",
+      "weight": 1.0,
+      "_src": "src_lib_tauri_ts",
+      "_tgt": "lib_tauri_getcontextsourcedetail",
+      "source": "src_lib_tauri_ts",
+      "target": "lib_tauri_getcontextsourcedetail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/tauri.ts",
+      "source_location": "L263",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_exportgridcsv",
@@ -17862,7 +18894,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L212",
+      "source_location": "L273",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_runplannerdraft",
@@ -17874,7 +18906,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L219",
+      "source_location": "L280",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_resolveplannerjson",
@@ -17886,7 +18918,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L225",
+      "source_location": "L286",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_recordprompt",
@@ -17898,7 +18930,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L240",
+      "source_location": "L301",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_listprompthistory",
@@ -17910,7 +18942,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L247",
+      "source_location": "L308",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_syncgraphedges",
@@ -17922,7 +18954,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L257",
+      "source_location": "L318",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_getgenerationstats",
@@ -17934,7 +18966,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L263",
+      "source_location": "L324",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_getenrichmentpipelinestate",
@@ -17946,7 +18978,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L272",
+      "source_location": "L333",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_startenrichmentpipeline",
@@ -17958,7 +18990,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L276",
+      "source_location": "L337",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_pauseenrichmentpipeline",
@@ -17970,7 +19002,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L280",
+      "source_location": "L341",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_resumeenrichmentpipeline",
@@ -17982,7 +19014,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L284",
+      "source_location": "L345",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_stopenrichmentpipeline",
@@ -17994,7 +19026,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L288",
+      "source_location": "L349",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_exportgridjson",
@@ -18006,7 +19038,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L292",
+      "source_location": "L359",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_exportgridxlsx",
@@ -18018,7 +19050,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L299",
+      "source_location": "L371",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_searchprompthistory",
@@ -18030,7 +19062,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L307",
+      "source_location": "L379",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_resolveschemaplan",
@@ -18042,7 +19074,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L314",
+      "source_location": "L386",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_listollamamodels",
@@ -18054,7 +19086,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L329",
+      "source_location": "L401",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_generatecells",
@@ -18066,7 +19098,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L335",
+      "source_location": "L407",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_cancelgeneration",
@@ -18078,7 +19110,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/lib/tauri.ts",
-      "source_location": "L339",
+      "source_location": "L411",
       "weight": 1.0,
       "_src": "src_lib_tauri_ts",
       "_tgt": "lib_tauri_parsepromptmentions",

@@ -169,12 +169,62 @@ CSV import backend -> import dialog -> active grid switch -> export dialog.
 - Feeds richer context and imported data into `MANUAL-2026-05-15-observability-dependency-ux.md`.
 
 ## Validation Checklist
-- [ ] CSV import creates real grids and cells.
-- [ ] Pasted table import works without a file.
-- [ ] Context supports paste, URL, and file text.
-- [ ] CSV export is available in the frontend.
-- [ ] Export options are honored.
-- [ ] Imported data can be enriched by the prompt bar.
-- [ ] `npm run build` passes.
-- [ ] Rust tests pass for import/export helpers.
+- [x] CSV import creates real grids and cells.
+- [x] Pasted table import works without a file.
+- [x] Context supports paste, URL, and file text.
+- [x] CSV export is available in the frontend.
+- [x] Export options are honored.
+- [x] Imported data can be enriched by the prompt bar.
+- [x] `npm run build` passes.
+- [x] Rust tests pass for import/export helpers.
 
+## Execution Logs (Bob)
+
+### Task: DB-001 — `context_sources.is_active`
+**Completed**: 2026-05-15  
+**Decision**: Skipped migration; not required for MVP search/list behavior.  
+**Idempotency Verified**: yes
+
+### Task: BE-001 — `preview_csv`
+**Completed**: 2026-05-15  
+**Files**: `src-tauri/Cargo.toml` (csv), `src-tauri/src/commands/import.rs`  
+**Idempotency Verified**: yes
+
+### Task: BE-002 — `import_csv_grid`
+**Completed**: 2026-05-15  
+**Files**: `src-tauri/src/commands/import.rs`, `src-tauri/src/commands/mod.rs`, `src-tauri/src/lib.rs`  
+**Idempotency Verified**: yes
+
+### Task: BE-003 — Export options + CSV/JSON/XLSX
+**Completed**: 2026-05-15  
+**Files**: `src-tauri/src/commands/export_helpers.rs`, `src-tauri/src/commands/extend.rs`  
+**Idempotency Verified**: yes
+
+### Task: INT-001 — `tauri.ts` wrappers
+**Completed**: 2026-05-15  
+**Files**: `src/lib/tauri.ts`  
+**Idempotency Verified**: yes
+
+### Task: FE-001 — `ImportDialog`
+**Completed**: 2026-05-15  
+**Files**: `src/components/ImportDialog.tsx`, `src/App.tsx`  
+**Idempotency Verified**: yes
+
+### Task: FE-002 — `ExportDialog` + toolbar
+**Completed**: 2026-05-15  
+**Files**: `src/components/ExportDialog.tsx`, `src/components/WorkspaceToolbar.tsx`, `src/App.tsx`  
+**Idempotency Verified**: yes
+
+### Task: FE-003 — `ContextPanel`
+**Completed**: 2026-05-15  
+**Files**: `src/components/ContextPanel.tsx`, `get_context_source_detail` in `extend.rs`  
+**Idempotency Verified**: yes
+
+### Task: TEST-001
+**Completed**: 2026-05-15  
+**Verification**: `npm run build`, `cargo test` (12 passed).  
+**Idempotency Verified**: yes
+
+### Layer Verification: PASS
+**Verified**: 2026-05-15  
+**Issues Found**: None

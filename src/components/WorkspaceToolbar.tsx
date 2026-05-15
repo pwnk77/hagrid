@@ -23,8 +23,8 @@ interface Props {
   onOpenSettings: () => void;
   onToggleContext: () => void;
   onShowCosts?: () => void;
-  onExportJson?: () => void;
-  onExportXlsx?: () => void;
+  onImport?: () => void;
+  onExport?: () => void;
   pipelineHint?: string | null;
 }
 
@@ -38,8 +38,8 @@ export function WorkspaceToolbar({
   onOpenSettings,
   onToggleContext,
   onShowCosts,
-  onExportJson,
-  onExportXlsx,
+  onImport,
+  onExport,
   pipelineHint,
 }: Props) {
   const qc = useQueryClient();
@@ -158,22 +158,22 @@ export function WorkspaceToolbar({
         <button type="button" className="btn-ghost" onClick={() => void onNewGrid()}>
           New grid
         </button>
+        {onImport ? (
+          <button type="button" className="btn-ghost" onClick={onImport}>
+            Import CSV…
+          </button>
+        ) : null}
+        {onExport ? (
+          <button type="button" className="btn-ghost" onClick={onExport}>
+            Export…
+          </button>
+        ) : null}
         <button type="button" className="btn-ghost" onClick={onToggleContext}>
           Context
         </button>
         {onShowCosts ? (
           <button type="button" className="btn-ghost" onClick={onShowCosts}>
             Costs
-          </button>
-        ) : null}
-        {onExportJson ? (
-          <button type="button" className="btn-ghost" onClick={() => void onExportJson()}>
-            Export JSON
-          </button>
-        ) : null}
-        {onExportXlsx ? (
-          <button type="button" className="btn-ghost" onClick={() => void onExportXlsx()}>
-            Export Excel
           </button>
         ) : null}
         {pipelineHint ? (

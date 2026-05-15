@@ -1,12 +1,12 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { save } from "@tauri-apps/plugin-dialog";
-import { writeTextFile } from "@tauri-apps/plugin-fs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { GenerateDialog } from "./components/CellEditor/GenerateDialog";
 import { ContextPanel } from "./components/ContextPanel";
 import { CostDialog } from "./components/CostDialog";
 import { DataGrid } from "./components/Grid/DataGrid";
+import { ExportDialog } from "./components/ExportDialog";
 import { GridPromptBar } from "./components/PromptBar/GridPromptBar";
+import { ImportDialog } from "./components/ImportDialog";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { WorkspaceToolbar } from "./components/WorkspaceToolbar";
 import { useCellUpdateEvents } from "./hooks/useCellUpdateEvents";
@@ -14,8 +14,6 @@ import { useGridCells, useGridMeta, useSaveCellMutation } from "./hooks/useGridD
 import {
   createGrid,
   createProject,
-  exportGridJson,
-  exportGridXlsx,
   getEnrichmentPipelineState,
   getSettings,
   listGrids,
@@ -33,6 +31,8 @@ export default function App() {
   );
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [costOpen, setCostOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
   const qc = useQueryClient();
   const sidebarOpen = useUiStore((s) => s.sidebarOpen);
   const toggleSidebar = useUiStore((s) => s.toggleSidebar);
@@ -100,27 +100,6 @@ export default function App() {
   const cellsQ = useGridCells(gridId);
   const { batchProgress, resetBatchProgress } = useCellUpdateEvents(gridId);
   const saveMut = useSaveCellMutation(gridId);
-
-  const exportJson = useCallback(async () => {
-    if (!gridId) return;
-    const path = await save({
-      defaultPath: "grid-export.json",
-      filters: [{ name: "JSON", extensions: ["json"] }],
-    });
-    if (!path) return;
-    const json = await exportGridJson(gridId);
-    await writeTextFile(path, json);
-  }, [gridId]);
-
-  const exportXlsx = useCallback(async () => {
-    if (!gridId) return;
-    const path = await save({
-      defaultPath: "grid-export.xlsx",
-      filters: [{ name: "Excel", extensions: ["xlsx"] }],
-    });
-    if (!path) return;
-    await exportGridXlsx(gridId, path);
-  }, [gridId]);
 
   const defaultModel = useMemo(() => {
     const v = settingsQ.data?.find((s) => s.key === "default_model")?.value;
@@ -239,8 +218,8 @@ export default function App() {
           onOpenSettings={() => setSettingsOpen(true)}
           onToggleContext={toggleSidebar}
           onShowCosts={() => setCostOpen(true)}
-          onExportJson={exportJson}
-          onExportXlsx={exportXlsx}
+          onImport={() => setImportOpen(true)}
+          onExport={() => setExportOpen(true)}
           pipelineHint={pipelineHint}
         />
         <GridPromptBar
@@ -293,6 +272,23 @@ export default function App() {
         gridId={gridId}
         open={costOpen}
         onClose={() => setCostOpen(false)}
+      />
+      <ImportDialog
+        open={importOpen}
+        projectId={projectId}
+        onClose={() => setImportOpen(false)}
+        onImported={(id) => {
+          setGridId(id);
+          void qc.invalidateQueries({ queryKey: ["grids", projectId] });
+          void qc.invalidateQueries({ queryKey: ["grid", id] });
+          void qc.invalidateQueries({ queryKey: ["cells", id] });
+        }}
+      />
+      <ExportDialog
+        open={exportOpen}
+        gridId={gridId}
+        grid={grid}
+        onClose={() => setExportOpen(false)}
       />
     </div>
   );
