@@ -1,5 +1,6 @@
 //! Hagrid application entry.
 
+mod agent;
 mod cell_status;
 mod commands;
 mod context;
@@ -147,6 +148,10 @@ pub fn run() {
             commands::get_context_index_status,
             commands::search_context_chunks,
             commands::preview_retrieved_context,
+            commands::preview_hagrid_run,
+            commands::execute_hagrid_run,
+            commands::get_hagrid_run,
+            commands::cancel_hagrid_run,
         ])
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { .. } = event {

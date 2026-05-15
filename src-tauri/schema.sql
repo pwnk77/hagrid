@@ -260,3 +260,21 @@ CREATE TABLE IF NOT EXISTS plan_run_steps (
 
 CREATE INDEX IF NOT EXISTS idx_plan_run_steps_run ON plan_run_steps(run_id, step_index);
 CREATE INDEX IF NOT EXISTS idx_plan_run_steps_status ON plan_run_steps(status, updated_at DESC);
+
+CREATE TABLE IF NOT EXISTS agent_tool_calls (
+    id TEXT PRIMARY KEY,
+    run_id TEXT NOT NULL REFERENCES plan_runs(id) ON DELETE CASCADE,
+    tool_name TEXT NOT NULL,
+    tool_kind TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'queued',
+    input_json TEXT NOT NULL DEFAULT '{}',
+    output_json TEXT DEFAULT NULL,
+    error_message TEXT DEFAULT NULL,
+    started_at TEXT DEFAULT NULL,
+    completed_at TEXT DEFAULT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_agent_tool_calls_run ON agent_tool_calls(run_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_agent_tool_calls_status ON agent_tool_calls(status, updated_at DESC);

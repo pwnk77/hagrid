@@ -702,3 +702,154 @@ export async function regenerateStaleCells(
     },
   });
 }
+
+// ============================================================================
+// HagridAgent Types and Commands
+// ============================================================================
+
+/** Tool category for agent tool calls. */
+export type AgentToolKind = "planning" | "retrieval" | "cell_ops";
+
+/** Status of a tool call execution. */
+export type ToolCallStatus =
+  | "queued"
+  | "running"
+  | "completed"
+  | "failed"
+  | "canceled";
+
+/** A recorded agent tool call with input/output and timing. */
+export interface AgentToolCall {
+  id: string;
+  runId: string;
+  toolName: string;
+  toolKind: AgentToolKind;
+  status: ToolCallStatus;
+  inputJson: unknown;
+  outputJson: unknown | null;
+  errorMessage: string | null;
+  startedAt: string | null;
+  completedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Cell task specification for a single cell generation operation. */
+export interface CellTask {
+  rowIndex: number;
+  columnId: string;
+  columnName: string;
+  columnType: string;
+  promptTemplate: string;
+  sourceColumnIds: string[];
+}
+
+/** Schema for a cell's expected output based on column type. */
+export interface CellOutputSchema {
+  columnId: string;
+  columnName: string;
+  columnType: string;
+  expectedType: string;
+  validationRules: unknown | null;
+}
+
+/** Run plan produced by the HagridAgent during planning phase. */
+export interface HagridRunPlan {
+  runId: string;
+  gridId: string;
+  prompt: string;
+  rowStart: number;
+  rowEnd: number;
+  cellTasks: CellTask[];
+  outputSchemas: CellOutputSchema[];
+  useContext: boolean;
+  estimatedCalls: number;
+  estimatedCostUsd: number;
+}
+
+/** Status of a HagridAgent run. */
+export type HagridRunStatus =
+  | "planning"
+  | "retrieving"
+  | "generating"
+  | "validating"
+  | "writing"
+  | "completed"
+  | "failed"
+  | "canceled";
+
+/** Progress snapshot of a HagridAgent run. */
+export interface HagridRunProgress {
+  runId: string;
+  gridId: string;
+  status: HagridRunStatus;
+  phase: string;
+  totalCells: number;
+  completedCells: number;
+  failedCells: number;
+  canceledCells: number;
+  toolCallsCount: number;
+}
+
+/** Preview result from previewHagridRun. */
+export interface HagridRunPreview {
+  plan: HagridRunPlan;
+  warnings: string[];
+  canExecute: boolean;
+}
+
+/** Result from executeHagridRun. */
+export interface HagridRunResult {
+  runId: string;
+  gridId: string;
+  status: string;
+  totalCells: number;
+  completedCells: number;
+  failedCells: number;
+  canceledCells: number;
+}
+
+/** Input for previewHagridRun. */
+export interface PreviewHagridRunInput {
+  gridId: string;
+  prompt: string;
+  rowStart?: number | null;
+  rowEnd?: number | null;
+  targetColumnId?: string | null;
+  allowNewColumns?: boolean;
+  useContext?: boolean;
+}
+
+/** Preview a HagridAgent run without executing it. */
+export async function previewHagridRun(
+  input: PreviewHagridRunInput,
+): Promise<HagridRunPreview> {
+  return invoke("preview_hagrid_run", {
+    input: {
+      grid_id: input.gridId,
+      prompt: input.prompt,
+      row_start: input.rowStart ?? null,
+      row_end: input.rowEnd ?? null,
+      target_column_id: input.targetColumnId ?? null,
+      allow_new_columns: input.allowNewColumns ?? false,
+      use_context: input.useContext ?? false,
+    },
+  });
+}
+
+/** Execute a HagridAgent run with the given plan. */
+export async function executeHagridRun(
+  plan: ExecutablePlan,
+): Promise<HagridRunResult> {
+  return invoke("execute_hagrid_run", { input: { plan } });
+}
+
+/** Get the HagridAgent run status. */
+export async function getHagridRun(runId: string): Promise<HagridRunProgress> {
+  return invoke("get_hagrid_run", { run_id: runId });
+}
+
+/** Cancel a HagridAgent run. */
+export async function cancelHagridRun(runId: string): Promise<void> {
+  return invoke("cancel_hagrid_run", { run_id: runId });
+}
