@@ -1,53 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>hagrid — Project Home</title>
-    <style>
-        * { margin:0; padding:0; box-sizing:border-box; }
-        :root { --bg:#0a0a0a; --bg2:#111; --card:#1a1a1a; --fg:#e8e8e8; --muted:#666; --amber:#f59e0b; --blue:#60a5fa; --green:#34d399; --border:#2a2a2a; }
-        body { background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,sans-serif; line-height:1.7; min-height:100vh; }
-        .wrap { max-width:800px; margin:0 auto; padding:40px 20px; }
-        h1 { font-size:3rem; font-weight:800; margin-bottom:4px; letter-spacing:-2px; }
-        h1 span { color:var(--amber); }
-        .tag { color:var(--muted); font-size:1.1rem; margin-bottom:32px; border-left:3px solid var(--amber); padding-left:16px; }
-        .subtitle { font-size:0.95rem; color:var(--muted); margin-bottom:32px; }
-        h2 { font-size:1.3rem; font-weight:600; margin:32px 0 16px; color:var(--blue); }
-        .grid { display:grid; grid-template-columns:1fr; gap:12px; }
-        @media(min-width:600px){ .grid{grid-template-columns:1fr 1fr;} }
-        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; text-decoration:none; color:var(--fg); transition:all 0.2s; display:flex; flex-direction:column; }
-        .card:hover { border-color:var(--amber); transform:translateY(-2px); }
-        .card .num { font-size:0.75rem; color:var(--amber); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
-        .card h3 { font-size:1.1rem; font-weight:600; margin-bottom:6px; }
-        .card p { font-size:0.85rem; color:var(--muted); flex:1; }
-        .footer { margin-top:48px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:0.85rem; text-align:center; }
-    </style>
-</head>
-<body>
-<div class="wrap">
-    <h1>hagrid<span>.</span></h1>
-    <div class="tag">high-performance AI-powered grid — structured prompting through an interactive grid</div>
-<p>hagrid is a single-user hobby project — a desktop application (Tauri + Rust + React) for <strong>data enrichment through structured prompting</strong>. The core workflow: load existing data into a grid, then use LLMs to generate, modify, or enrich it — all through the grid interface instead of a chat.</p>
-    
-    <h2>Documents</h2>
-    <div class="grid">
-        <a class="card" href="product-vision.html"><div class="num">01</div><h3>Product Vision</h3><p>The core premise, layout, target users, and the structured prompting paradigm shift.</p></a>
-        <a class="card" href="critical-thinking.html"><div class="num">02</div><h3>First Order Issues &amp; Critical Thinking</h3><p>Assumptions to validate, risks, failure modes, and why this might not work.</p></a>
-        <a class="card" href="novel-approach.html"><div class="num">03</div><h3>Novel Approach</h3><p>What makes hagrid different from everything else. The greenfield within the terminal/grid space.</p></a>
-        <a class="card" href="architecture.html"><div class="num">04</div><h3>Architecture</h3><p>High-level system architecture: three layers, data flow, component interaction.</p></a>
-        <a class="card" href="techstack.html"><div class="num">05</div><h3>Tech Stack</h3><p>Every technology choice with rationale. Tauri, Rust, React, TanStack Table, libSQL, OpenRouter.</p></a>
-        <a class="card" href="database-schema.html"><div class="num">06</div><h3>Database Schema</h3><p>Complete libSQL schema: projects, grids, columns, cells, context, history, audit logs.</p></a>
-        <a class="card" href="ui-design.html"><div class="num">07</div><h3>UI Design</h3><p>Dark minimalist theme with grid interaction patterns. Visual mockup of the three-zone layout.</p></a>
-        <a class="card" href="backend-agent-architecture.html"><div class="num">08</div><h3>Backend &amp; Agent Architecture</h3><p>The Rust execution engine: orchestrator, worker pool, streaming, Tauri IPC.</p></a>
-        <a class="card" href="model-selection.html"><div class="num">09</div><h3>Model Selection</h3><p>OpenRouter, OpenCode Go, Ollama, LM Studio — configure per-agent model routing.</p></a>
-        <a class="card" href="agent-architecture-deep-dive.html"><div class="num">10</div><h3>Agent Architecture: Deep Dive</h3><p>Schema map, @mentions, plan→prompt→SQL→subagents→async→RAG. The full pipeline.</p></a>
-    </div>
-    
-    <div class="footer">
-        <p><strong>hagrid</strong> — Project research and documentation by rex for pwn</p>
-        <p>May 14, 2026 · All documents are working drafts</p>
-    </div>
-</div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hagrid</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
