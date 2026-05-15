@@ -111,6 +111,12 @@ pub struct CellWriteResult {
     pub token_count: Option<i64>,
     pub cost_usd: Option<f64>,
     pub error_message: Option<String>,
+    /// Validation status for structured output: valid, coerced, invalid, error.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub validation_status: Option<String>,
+    /// Confidence score from structured output (0.0 to 1.0).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub confidence: Option<f64>,
 }
 
 /// Evidence bundle from retrieval containing context chunks.

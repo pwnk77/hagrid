@@ -278,3 +278,23 @@ CREATE TABLE IF NOT EXISTS agent_tool_calls (
 
 CREATE INDEX IF NOT EXISTS idx_agent_tool_calls_run ON agent_tool_calls(run_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_agent_tool_calls_status ON agent_tool_calls(status, updated_at DESC);
+
+CREATE TABLE IF NOT EXISTS cell_structured_outputs (
+    id TEXT PRIMARY KEY,
+    cell_id TEXT NOT NULL REFERENCES cells(id) ON DELETE CASCADE,
+    run_id TEXT REFERENCES plan_runs(id) ON DELETE SET NULL,
+    raw_json TEXT NOT NULL,
+    schema_json TEXT NOT NULL,
+    validation_status TEXT NOT NULL,
+    validation_message TEXT DEFAULT NULL,
+    clean_value TEXT DEFAULT NULL,
+    confidence REAL DEFAULT NULL,
+    reason TEXT DEFAULT NULL,
+    sources_json TEXT DEFAULT '[]',
+    warnings_json TEXT DEFAULT '[]',
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_cell_structured_outputs_cell ON cell_structured_outputs(cell_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_cell_structured_outputs_run ON cell_structured_outputs(run_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_cell_structured_outputs_status ON cell_structured_outputs(validation_status);

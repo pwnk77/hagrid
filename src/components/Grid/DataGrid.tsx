@@ -20,8 +20,8 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
-import type { CellState, CellStatus } from "../../lib/grid/cell-status";
-import { statusColor } from "../../lib/grid/cell-status";
+import type { CellState, CellStatus, ValidationStatus } from "../../lib/grid/cell-status";
+import { statusColor, validationStatusColor, isLowConfidence } from "../../lib/grid/cell-status";
 import type { GridState } from "../../lib/tauri";
 import { useGridUiStore } from "../../stores/grid-ui-store";
 
@@ -199,16 +199,29 @@ export function DataGrid({
       },
       cell: (info) => {
         const rowIndex = parseInt(info.row.original._rowIndex ?? String(info.row.index), 10);
-        const st = (cellMap.get(`${rowIndex}:${col.id}`)?.status ?? "empty") as CellStatus;
+        const cellData = cellMap.get(`${rowIndex}:${col.id}`);
+        const st = (cellData?.status ?? "empty") as CellStatus;
+        const validationStatus = cellData?.validationStatus as ValidationStatus;
+        const confidence = cellData?.confidence;
         const border = statusColor(st);
         const active = editing?.row === rowIndex && editing.columnId === col.id;
         const isSelected = selectedRow === rowIndex && selectedColumnId === col.id;
+        const hasValidationIssue = validationStatus === "coerced" || validationStatus === "invalid";
+        const hasLowConfidence = isLowConfidence(confidence);
+        
+        const cellTitle = (() => {
+          if (st === "stale") return "Stale — upstream changed";
+          if (validationStatus === "coerced") return "Value was coerced to match column type";
+          if (validationStatus === "invalid") return "Invalid structured output";
+          if (hasLowConfidence) return `Low confidence: ${(confidence! * 100).toFixed(0)}%`;
+          return undefined;
+        })();
         
         return (
           <div
-            className={`cell ${st !== "empty" ? `cell-${st}` : ""} ${isSelected ? "cell-selected" : ""}`}
+            className={`cell ${st !== "empty" ? `cell-${st}` : ""} ${isSelected ? "cell-selected" : ""} ${hasValidationIssue ? "cell-validation-issue" : ""} ${hasLowConfidence ? "cell-low-confidence" : ""}`}
             style={{ borderLeftColor: border }}
-            title={st === "stale" ? "Stale — upstream changed" : undefined}
+            title={cellTitle}
             onContextMenu={(e) => {
               e.preventDefault();
               setSelection(rowIndex, col.id);
@@ -240,7 +253,14 @@ export function DataGrid({
                 }}
               />
             ) : (
-              <span className="cell-value">{String(info.getValue() ?? "")}</span>
+              <>
+                <span className="cell-value">{String(info.getValue() ?? "")}</span>
+                {hasValidationIssue && (
+                  <span className="cell-validation-badge" style={{ color: validationStatusColor(validationStatus) }}>
+                    <ValidationIcon />
+                  </span>
+                )}
+              </>
             )}
           </div>
         );
@@ -476,6 +496,16 @@ function WarningIcon() {
       <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
       <line x1="12" y1="9" x2="12" y2="13" />
       <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
+  );
+}
+
+function ValidationIcon() {
+  return (
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="8" x2="12" y2="12" />
+      <line x1="12" y1="16" x2="12.01" y2="16" />
     </svg>
   );
 }

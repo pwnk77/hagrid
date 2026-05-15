@@ -753,6 +753,40 @@ export interface CellOutputSchema {
   validationRules: unknown | null;
 }
 
+/** Validation status for structured cell output. */
+export type StructuredValidationStatus = "valid" | "coerced" | "invalid" | "error";
+
+/** Structured output metadata for a cell. */
+export interface CellStructuredOutput {
+  id: string;
+  cellId: string;
+  runId: string | null;
+  rawJson: string;
+  schemaJson: string;
+  validationStatus: StructuredValidationStatus;
+  validationMessage: string | null;
+  cleanValue: string | null;
+  confidence: number | null;
+  reason: string | null;
+  sourcesJson: string;
+  warningsJson: string;
+  createdAt: string;
+}
+
+/** Cell write result with validation metadata. */
+export interface CellWriteResultWithValidation {
+  cellId: string;
+  rowIndex: number;
+  columnId: string;
+  value: string | null;
+  status: string;
+  tokenCount: number | null;
+  costUsd: number | null;
+  errorMessage: string | null;
+  validationStatus: StructuredValidationStatus | null;
+  confidence: number | null;
+}
+
 /** Run plan produced by the HagridAgent during planning phase. */
 export interface HagridRunPlan {
   runId: string;

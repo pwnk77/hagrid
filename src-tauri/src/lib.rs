@@ -19,6 +19,7 @@ mod planner;
 mod schema_resolver;
 mod state;
 mod status;
+mod structured_output;
 
 use log::info;
 use std::sync::Arc;

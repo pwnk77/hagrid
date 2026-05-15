@@ -1,6 +1,7 @@
 //! Cell operation tools: column creation, cell status, generation, and writes.
 //!
 //! Wraps existing single_cell.rs and plan_runs.rs behavior as typed tool operations.
+//! Supports structured JSON output with validation and coercion.
 
 use std::sync::Arc;
 
@@ -16,6 +17,10 @@ use crate::graph_sync;
 use crate::mentions;
 use crate::orchestrator::Orchestrator;
 use crate::status::can_transition;
+use crate::structured_output::{
+    build_cell_schema, coerce_to_column_type, validate_structured_output,
+    CellOutputSchema, ValidationStatus,
+};
 
 /// Cell operations tool for column creation, cell status management, and generation.
 pub struct CellOpsTool {
@@ -118,7 +123,7 @@ impl CellOpsTool {
         Ok(cell_id)
     }
 
-    /// Generate a cell value using the LLM.
+    /// Generate a cell value using the LLM with structured output.
     pub async fn generate_cell(
         &self,
         task: &CellTask,
@@ -127,6 +132,20 @@ impl CellOpsTool {
         provider: &str,
         temperature: f32,
         rag_snippet: Option<&str>,
+    ) -> Result<CellWriteResult, AppError> {
+        self.generate_cell_structured(task, grid_id, model, provider, temperature, rag_snippet, None).await
+    }
+
+    /// Generate a cell value with structured output and optional run tracking.
+    pub async fn generate_cell_structured(
+        &self,
+        task: &CellTask,
+        grid_id: &str,
+        model: &str,
+        provider: &str,
+        temperature: f32,
+        rag_snippet: Option<&str>,
+        run_id: Option<&str>,
     ) -> Result<CellWriteResult, AppError> {
         let conn = self.db.lock().await;
 
@@ -191,7 +210,10 @@ impl CellOpsTool {
         }
         drop(conn);
 
-        let prompt_for_llm = mentions::interpolate_row_mentions(&task.prompt_template, &pairs);
+        // Build structured output schema and prompt
+        let schema = build_cell_schema(&task.column_id, &task.column_name, &task.column_type);
+        let base_prompt = mentions::interpolate_row_mentions(&task.prompt_template, &pairs);
+        let structured_prompt = self.build_structured_prompt(&base_prompt, &schema);
 
         let agent_config = AgentConfig {
             agent_type: if previous_value.is_some() {
@@ -210,14 +232,53 @@ impl CellOpsTool {
 
         let result = self
             .orchestrator
-            .generate_single(&prompt_for_llm, &agent_config, &row_context)
+            .generate_single(&structured_prompt, &agent_config, &row_context)
             .await;
 
         let now = chrono::Utc::now().to_rfc3339();
         let conn = self.db.lock().await;
 
         match result {
-            Ok((value, token_count, cost_usd, model_used)) => {
+            Ok((raw_response, token_count, cost_usd, model_used)) => {
+                // Validate and coerce the structured output
+                let validation = validate_structured_output(&raw_response, &task.column_type);
+                
+                let (clean_value, validation_status, validation_message) = match &validation.output {
+                    Some(output) => {
+                        // Coerce to final display value
+                        let coercion = coerce_to_column_type(
+                            &output.value,
+                            &output.display_value,
+                            &task.column_type,
+                        );
+                        
+                        let status = if coercion.success {
+                            if validation.status == ValidationStatus::Coerced || coercion.message.is_some() {
+                                "coerced"
+                            } else {
+                                "valid"
+                            }
+                        } else {
+                            "invalid"
+                        };
+                        
+                        (
+                            coercion.clean_value,
+                            status.to_string(),
+                            validation.message.clone().or(coercion.message),
+                        )
+                    }
+                    None => {
+                        // Fallback to raw response if structured parsing fails
+                        (
+                            raw_response.trim().to_string(),
+                            "error".to_string(),
+                            validation.message.clone(),
+                        )
+                    }
+                };
+
+                // Update cell with clean value
                 conn.execute(
                     "UPDATE cells SET
                         value = ?1, status = 'ai_done', source = 'ai',
@@ -226,30 +287,67 @@ impl CellOpsTool {
                         generated_at = ?6, updated_at = datetime('now'), error_message = NULL
                      WHERE id = ?7",
                     params![
-                        value.clone(),
+                        clean_value.clone(),
                         task.prompt_template.clone(),
                         model_used.clone(),
                         token_count,
                         cost_usd,
-                        now,
+                        now.clone(),
                         cell_id.clone()
                     ],
                 )
                 .await?;
 
+                // Persist structured output metadata
+                let so_id = Uuid::new_v4().to_string();
+                let schema_json = serde_json::to_string(&schema.json_schema)?;
+                let (confidence, reason, sources_json, warnings_json) = match &validation.output {
+                    Some(output) => (
+                        output.confidence,
+                        output.reason.clone(),
+                        serde_json::to_string(&output.sources)?,
+                        serde_json::to_string(&output.warnings)?,
+                    ),
+                    None => (None, None, "[]".to_string(), "[]".to_string()),
+                };
+                
+                conn.execute(
+                    "INSERT INTO cell_structured_outputs (
+                        id, cell_id, run_id, raw_json, schema_json, validation_status,
+                        validation_message, clean_value, confidence, reason, sources_json, warnings_json, created_at
+                     ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, datetime('now'))",
+                    params![
+                        so_id,
+                        cell_id.clone(),
+                        run_id.map(|s| s.to_string()),
+                        validation.raw_json.clone(),
+                        schema_json,
+                        validation_status.clone(),
+                        validation_message.clone(),
+                        clean_value.clone(),
+                        confidence,
+                        reason,
+                        sources_json,
+                        warnings_json
+                    ],
+                )
+                .await?;
+
+                // Record history
                 let history_id = Uuid::new_v4().to_string();
                 conn.execute(
                     "INSERT INTO cell_history (id, cell_id, previous_value, new_value, source, created_at)
                      VALUES (?1, ?2, ?3, ?4, 'ai', datetime('now'))",
-                    params![history_id, cell_id.clone(), previous_value, value.clone()],
+                    params![history_id, cell_id.clone(), previous_value, clean_value.clone()],
                 )
                 .await?;
 
+                // Log generation
                 let log_id = Uuid::new_v4().to_string();
                 conn.execute(
                     "INSERT INTO generation_log (id, grid_id, operation, prompt_used, model_used,
                          provider, rows_affected, cells_affected, tokens_total, cost_usd, status, metadata, created_at)
-                     VALUES (?1, ?2, 'single_cell', ?3, ?4, ?5, 1, 1, ?6, ?7, 'success', '{}', datetime('now'))",
+                     VALUES (?1, ?2, 'single_cell', ?3, ?4, ?5, 1, 1, ?6, ?7, 'success', ?8, datetime('now'))",
                     params![
                         log_id,
                         grid_id.to_string(),
@@ -257,22 +355,27 @@ impl CellOpsTool {
                         model_used,
                         provider.to_string(),
                         token_count,
-                        cost_usd
+                        cost_usd,
+                        serde_json::json!({ "validationStatus": validation_status }).to_string()
                     ],
                 )
                 .await?;
 
                 graph_sync::mark_dependents_stale(&conn, grid_id, task.row_index, &task.column_id).await?;
 
+                let confidence = validation.output.as_ref().and_then(|o| o.confidence);
+                
                 Ok(CellWriteResult {
                     cell_id,
                     row_index: task.row_index,
                     column_id: task.column_id.clone(),
-                    value: Some(value),
+                    value: Some(clean_value),
                     status: "ai_done".to_string(),
                     token_count,
                     cost_usd,
-                    error_message: None,
+                    error_message: validation_message,
+                    validation_status: Some(validation_status),
+                    confidence,
                 })
             }
             Err(err_msg) => {
@@ -292,9 +395,20 @@ impl CellOpsTool {
                     token_count: None,
                     cost_usd: None,
                     error_message: Some(err_msg),
+                    validation_status: Some("error".to_string()),
+                    confidence: None,
                 })
             }
         }
+    }
+
+    /// Build prompt with structured output instructions.
+    fn build_structured_prompt(&self, base_prompt: &str, schema: &CellOutputSchema) -> String {
+        format!(
+            "{}\n\n{}",
+            base_prompt,
+            crate::structured_output::schema::build_structured_output_prompt(schema)
+        )
     }
 
     /// Write a value directly to a cell.
@@ -342,6 +456,8 @@ impl CellOpsTool {
             token_count: None,
             cost_usd: None,
             error_message: None,
+            validation_status: None,
+            confidence: None,
         })
     }
 }
@@ -361,8 +477,11 @@ mod tests {
             token_count: Some(100),
             cost_usd: Some(0.001),
             error_message: None,
+            validation_status: Some("valid".into()),
+            confidence: Some(0.95),
         };
         let json = serde_json::to_string(&result).unwrap();
         assert!(json.contains("ai_done"));
+        assert!(json.contains("valid"));
     }
 }

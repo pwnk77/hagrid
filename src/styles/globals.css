@@ -2977,3 +2977,23 @@ h4 { font-size: var(--text-lg); }
 .grid-footer-hint {
   font-family: var(--font-mono);
 }
+
+/* Cell Validation States */
+.cell-validation-issue {
+  position: relative;
+}
+
+.cell-validation-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  opacity: 0.7;
+}
+
+.cell-low-confidence {
+  background: color-mix(in srgb, var(--warning) 8%, transparent);
+}
+
+.cell-validation-issue .cell-value {
+  padding-right: 14px;
+}

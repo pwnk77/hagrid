@@ -9,6 +9,9 @@ export type CellStatus =
   | "stale"
   | "error";
 
+/** Validation status for structured cell output. */
+export type ValidationStatus = "valid" | "coerced" | "invalid" | "error" | null;
+
 export interface CellState {
   id: string;
   gridId: string;
@@ -27,6 +30,10 @@ export interface CellState {
   generatedAt: string | null;
   createdAt: string;
   updatedAt: string;
+  /** Validation status for structured output. */
+  validationStatus?: ValidationStatus;
+  /** Confidence score from structured output (0.0 to 1.0). */
+  confidence?: number | null;
 }
 
 export function statusLabel(s: CellStatus): string {
@@ -61,4 +68,38 @@ export function statusColor(s: CellStatus): string {
     case "error":
       return "var(--destructive)";
   }
+}
+
+export function validationStatusLabel(s: ValidationStatus): string {
+  switch (s) {
+    case "valid":
+      return "Valid";
+    case "coerced":
+      return "Coerced";
+    case "invalid":
+      return "Invalid";
+    case "error":
+      return "Error";
+    default:
+      return "";
+  }
+}
+
+export function validationStatusColor(s: ValidationStatus): string {
+  switch (s) {
+    case "valid":
+      return "var(--primary)";
+    case "coerced":
+      return "var(--warning)";
+    case "invalid":
+      return "var(--destructive)";
+    case "error":
+      return "var(--destructive)";
+    default:
+      return "var(--muted)";
+  }
+}
+
+export function isLowConfidence(confidence: number | null | undefined, threshold = 0.5): boolean {
+  return confidence !== null && confidence !== undefined && confidence < threshold;
 }
