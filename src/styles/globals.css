@@ -682,3 +682,108 @@ button {
   border-radius: 4px;
   border: 1px solid var(--border);
 }
+
+/* Observability manual: status strip, cost meter, deps, stale */
+.run-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.35rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 88%, var(--background));
+  font-size: 12px;
+}
+
+.run-status-pipe-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.btn-tiny {
+  padding: 0.2rem 0.45rem;
+  font-size: 11px;
+}
+
+.run-status-cycle {
+  font-weight: 600;
+}
+
+.run-status-err {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cost-meter-wrap {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  margin: 0.5rem 0 0.75rem;
+  overflow: hidden;
+}
+
+.cost-meter-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.2s ease;
+}
+
+.cost-meter-ok {
+  background: var(--primary);
+}
+
+.cost-meter-warning {
+  background: var(--accent);
+}
+
+.cost-meter-critical,
+.cost-meter-over {
+  background: var(--destructive);
+}
+
+.cost-warn {
+  color: var(--accent);
+}
+
+.cost-breakdown {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 0.35rem;
+}
+
+.cost-breakdown th,
+.cost-breakdown td {
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.45rem;
+  text-align: left;
+}
+
+.dep-section {
+  margin-bottom: 0.75rem;
+}
+
+.dep-section h3 {
+  font-size: 12px;
+  margin: 0 0 0.35rem;
+}
+
+.dep-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.grid-stale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.35rem 0;
+  font-size: 12px;
+}
+
+.cell-stale .cell-text {
+  opacity: 0.92;
+}

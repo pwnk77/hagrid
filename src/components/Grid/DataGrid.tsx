@@ -26,10 +26,23 @@ interface Props {
   cells: CellState[];
   onSave: (rowIndex: number, columnId: string, value: string | null) => void;
   onRequestGenerate: (rowIndex: number, columnId: string) => void;
+  onInspectDependencies?: (columnId: string, columnName: string) => void;
+  onRegenerateStale?: (which: "cell" | "column") => void;
+  cycleHint?: string | null;
 }
 
-export function DataGrid({ grid, cells, onSave, onRequestGenerate }: Props) {
+export function DataGrid({
+  grid,
+  cells,
+  onSave,
+  onRequestGenerate,
+  onInspectDependencies,
+  onRegenerateStale,
+  cycleHint,
+}: Props) {
   const setSelection = useGridUiStore((s) => s.setCellSelection);
+  const selectedRow = useGridUiStore((s) => s.selectedRow);
+  const selectedColumnId = useGridUiStore((s) => s.selectedColumnId);
   const parentRef = useRef<HTMLDivElement>(null);
   const [editing, setEditing] = useState<{
     row: number;
@@ -65,13 +78,28 @@ export function DataGrid({ grid, cells, onSave, onRequestGenerate }: Props) {
         <span className="col-head">
           {col.name}
           {col.dependsOn?.length ? (
-            <span
-              className="col-dep"
-              title={`Depends on: ${col.dependsOn.join(", ")}`}
-            >
-              {" "}
-              {col.dependsOn.length}↧
-            </span>
+            onInspectDependencies ? (
+              <button
+                type="button"
+                className="col-dep"
+                title="Inspect column dependencies"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onInspectDependencies(col.id, col.name);
+                }}
+              >
+                {" "}
+                {col.dependsOn.length}↧
+              </button>
+            ) : (
+              <span
+                className="col-dep"
+                title={`Depends on: ${col.dependsOn.join(", ")}`}
+              >
+                {" "}
+                {col.dependsOn.length}↧
+              </span>
+            )
           ) : null}
         </span>
       ),
@@ -83,10 +111,12 @@ export function DataGrid({ grid, cells, onSave, onRequestGenerate }: Props) {
         const border = statusColor(st);
         const active =
           editing?.row === rowIndex && editing.columnId === col.id;
+        const staleTitle = st === "stale" ? "Stale — upstream changed; regenerate from actions below." : undefined;
         return (
           <div
-            className="cell-wrap"
+            className={`cell-wrap${st === "stale" ? " cell-stale" : ""}`}
             style={{ borderLeft: `3px solid ${border}` }}
+            title={staleTitle}
             onContextMenu={(e) => {
               e.preventDefault();
               setSelection(rowIndex, col.id);
@@ -132,9 +162,15 @@ export function DataGrid({ grid, cells, onSave, onRequestGenerate }: Props) {
     editing,
     editDraft,
     onSave,
+    onInspectDependencies,
     onRequestGenerate,
     setSelection,
   ]);
+
+  const selStatus =
+    selectedRow != null && selectedColumnId
+      ? (cellMap.get(`${selectedRow}:${selectedColumnId}`)?.status ?? null)
+      : null;
 
   const table = useReactTable({
     data,
@@ -219,6 +255,29 @@ export function DataGrid({ grid, cells, onSave, onRequestGenerate }: Props) {
           </tbody>
         </table>
       </div>
+      {cycleHint ? <p className="hint err">{cycleHint}</p> : null}
+      {onRegenerateStale &&
+      selectedRow != null &&
+      selectedColumnId &&
+      selStatus === "stale" ? (
+        <div className="grid-stale-actions">
+          <span className="muted">Selected cell is stale.</span>
+          <button
+            type="button"
+            className="btn-ghost btn-tiny"
+            onClick={() => onRegenerateStale("cell")}
+          >
+            Regenerate this cell
+          </button>
+          <button
+            type="button"
+            className="btn-ghost btn-tiny"
+            onClick={() => onRegenerateStale("column")}
+          >
+            Regenerate all stale in column
+          </button>
+        </div>
+      ) : null}
       <p className="hint muted">
         Right-click a cell to generate with AI. ⌘G when a cell is selected.
       </p>

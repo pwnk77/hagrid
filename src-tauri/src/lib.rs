@@ -131,6 +131,10 @@ pub fn run() {
             commands::list_ollama_models,
             commands::preview_csv,
             commands::import_csv_grid,
+            commands::list_graph_edges,
+            commands::get_cost_summary,
+            commands::check_grid_dependency_cycle,
+            commands::regenerate_stale_cells,
         ])
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { .. } = event {

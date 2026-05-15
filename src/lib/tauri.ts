@@ -411,3 +411,73 @@ export async function cancelGeneration(): Promise<void> {
 export async function parsePromptMentions(prompt: string): Promise<string[]> {
   return invoke("parse_prompt_mentions", { prompt });
 }
+
+export interface GraphEdgeRow {
+  id: string;
+  fromColumnId: string;
+  toColumnId: string;
+  fromColumnName: string;
+  toColumnName: string;
+}
+
+export async function listGraphEdges(grid_id: string): Promise<GraphEdgeRow[]> {
+  return invoke("list_graph_edges", { grid_id });
+}
+
+export interface ModelCostRow {
+  model: string;
+  provider: string;
+  operations: number;
+  totalCost: number;
+}
+
+export interface CostSummary {
+  gridId: string;
+  operations: number;
+  totalCost: number;
+  budgetLimitUsd: number;
+  percentUsed: number;
+  budgetState: string;
+  modelBreakdown: ModelCostRow[];
+}
+
+export async function getCostSummary(grid_id: string): Promise<CostSummary> {
+  return invoke("get_cost_summary", { grid_id });
+}
+
+export interface GridCycleCheck {
+  cyclic: boolean;
+  message: string;
+}
+
+export async function checkGridDependencyCycle(
+  grid_id: string,
+): Promise<GridCycleCheck> {
+  return invoke("check_grid_dependency_cycle", { grid_id });
+}
+
+export interface RegenerateStaleCellsInput {
+  gridId: string;
+  columnId: string;
+  rowIndex?: number | null;
+  prompt?: string | null;
+  model?: string | null;
+  temperature?: number | null;
+  useContext?: boolean | null;
+}
+
+export async function regenerateStaleCells(
+  input: RegenerateStaleCellsInput,
+): Promise<number> {
+  return invoke("regenerate_stale_cells", {
+    input: {
+      grid_id: input.gridId,
+      column_id: input.columnId,
+      row_index: input.rowIndex ?? null,
+      prompt: input.prompt ?? null,
+      model: input.model ?? null,
+      temperature: input.temperature ?? null,
+      use_context: input.useContext ?? null,
+    },
+  });
+}

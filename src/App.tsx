@@ -4,22 +4,29 @@ import { GenerateDialog } from "./components/CellEditor/GenerateDialog";
 import { ContextPanel } from "./components/ContextPanel";
 import { CostDialog } from "./components/CostDialog";
 import { DataGrid } from "./components/Grid/DataGrid";
+import { DependencyInspector } from "./components/DependencyInspector";
 import { ExportDialog } from "./components/ExportDialog";
 import { GridPromptBar } from "./components/PromptBar/GridPromptBar";
 import { ImportDialog } from "./components/ImportDialog";
+import { RunStatusStrip } from "./components/RunStatusStrip";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { WorkspaceToolbar } from "./components/WorkspaceToolbar";
 import { useCellUpdateEvents } from "./hooks/useCellUpdateEvents";
 import { useGridCells, useGridMeta, useSaveCellMutation } from "./hooks/useGridData";
 import {
+  checkGridDependencyCycle,
   createGrid,
   createProject,
   getEnrichmentPipelineState,
   getSettings,
+  listGraphEdges,
   listGrids,
   listProjects,
+  regenerateStaleCells,
   syncGraphEdges,
 } from "./lib/tauri";
+import { useGridUiStore } from "./stores/grid-ui-store";
+import { useGenUiStore } from "./stores/gen-ui-store";
 import { useUiStore } from "./stores/ui-store";
 
 export default function App() {
@@ -33,6 +40,10 @@ export default function App() {
   const [costOpen, setCostOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
+  const [depInspector, setDepInspector] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
   const qc = useQueryClient();
   const sidebarOpen = useUiStore((s) => s.sidebarOpen);
   const toggleSidebar = useUiStore((s) => s.toggleSidebar);
@@ -89,6 +100,19 @@ export default function App() {
     refetchInterval: 10_000,
   });
 
+  const cycleQ = useQuery({
+    queryKey: ["gridCycle", gridId],
+    queryFn: () => checkGridDependencyCycle(gridId!),
+    enabled: !!gridId,
+    refetchInterval: 45_000,
+  });
+
+  const graphEdgesQ = useQuery({
+    queryKey: ["graphEdges", gridId],
+    queryFn: () => listGraphEdges(gridId!),
+    enabled: !!gridId && !!depInspector,
+  });
+
   useEffect(() => {
     if (!projectId || !gridsQ.data?.length) return;
     if (!gridId || !gridsQ.data.some((g) => g.id === gridId)) {
@@ -126,16 +150,45 @@ export default function App() {
     [],
   );
 
+  const onRegenerateStale = useCallback(
+    async (which: "cell" | "column") => {
+      const sel = useGridUiStore.getState();
+      if (!gridId || !sel.selectedColumnId) return;
+      const rowIndex =
+        which === "cell" && sel.selectedRow != null ? sel.selectedRow : null;
+      try {
+        await regenerateStaleCells({
+          gridId,
+          columnId: sel.selectedColumnId,
+          rowIndex,
+          model: defaultModel,
+          temperature: 0.7,
+          useContext: false,
+        });
+        void qc.invalidateQueries({ queryKey: ["cells", gridId] });
+        void qc.invalidateQueries({ queryKey: ["costSummary", gridId] });
+        void qc.invalidateQueries({ queryKey: ["gridCycle", gridId] });
+      } catch (e) {
+        useGenUiStore
+          .getState()
+          .setLastRunError(e instanceof Error ? e.message : String(e));
+      }
+    },
+    [gridId, defaultModel, qc],
+  );
+
   useEffect(() => {
     if (!gridId) return;
     void (async () => {
       try {
         await syncGraphEdges(gridId);
+        void qc.invalidateQueries({ queryKey: ["gridCycle", gridId] });
+        void qc.invalidateQueries({ queryKey: ["graphEdges", gridId] });
       } catch {
         /* non-fatal */
       }
     })();
-  }, [gridId]);
+  }, [gridId, qc]);
 
   if (bootErr) {
     return (
@@ -231,6 +284,13 @@ export default function App() {
           batchProgress={batchProgress}
         />
       </header>
+      <RunStatusStrip
+        gridId={gridId}
+        batchProgress={batchProgress}
+        pipelinePhase={pipelineQ.data?.phase ?? null}
+        pipelineDetail={pipelineQ.data?.detail ?? null}
+        cycle={cycleQ.data ?? null}
+      />
       <div className="app-body">
         <main className="main">
           <DataGrid
@@ -238,6 +298,11 @@ export default function App() {
             cells={cellsQ.data ?? []}
             onSave={onSave}
             onRequestGenerate={onRequestGenerate}
+            onInspectDependencies={(id, name) => setDepInspector({ id, name })}
+            onRegenerateStale={onRegenerateStale}
+            cycleHint={
+              cycleQ.data?.cyclic ? cycleQ.data.message : null
+            }
           />
         </main>
         <ContextPanel
@@ -266,6 +331,7 @@ export default function App() {
         onClose={() => {
           setSettingsOpen(false);
           void qc.invalidateQueries({ queryKey: ["settings"] });
+          void qc.invalidateQueries({ queryKey: ["costSummary", gridId] });
         }}
       />
       <CostDialog
@@ -290,6 +356,14 @@ export default function App() {
         grid={grid}
         onClose={() => setExportOpen(false)}
       />
+      {depInspector && graphEdgesQ.data ? (
+        <DependencyInspector
+          columnId={depInspector.id}
+          columnName={depInspector.name}
+          edges={graphEdgesQ.data}
+          onClose={() => setDepInspector(null)}
+        />
+      ) : null}
     </div>
   );
 }

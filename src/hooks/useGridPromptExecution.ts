@@ -12,6 +12,7 @@ import {
   type GridState,
   type PromptHistoryRow,
 } from "../lib/tauri";
+import { useGenUiStore } from "../stores/gen-ui-store";
 
 export type GridPromptExecStatus =
   | "idle"
@@ -92,21 +93,24 @@ export function useGridPromptExecution({
   }, []);
 
   const execute = useCallback(async () => {
-    if (!grid || !gridId) {
-      setError("No grid loaded");
+    const fail = (msg: string) => {
+      setError(msg);
       setStatus("error");
+      useGenUiStore.getState().setLastRunError(msg);
+    };
+
+    if (!grid || !gridId) {
+      fail("No grid loaded");
       return;
     }
     const colNames = grid.columns.map((c) => c.name);
     const text = prompt.trim();
     if (!text) {
-      setError("Enter a prompt");
-      setStatus("error");
+      fail("Enter a prompt");
       return;
     }
     if (!targetColumnId) {
-      setError("Select a target column");
-      setStatus("error");
+      fail("Select a target column");
       return;
     }
 
@@ -120,10 +124,12 @@ export function useGridPromptExecution({
     }
 
     setError(null);
+    useGenUiStore.getState().setLastRunError(null);
     setNeedsTargetPick(false);
     setResolvedPlan(null);
     resetBatchProgress();
     setStatus("planning");
+    useGenUiStore.getState().setBatchBusy(true);
 
     try {
       const plannerJson = await runPlannerDraft(colNames, text);
@@ -150,8 +156,7 @@ export function useGridPromptExecution({
       }
 
       if (!grid.columns.some((c) => c.id === effectiveColumnId)) {
-        setError("Pick a valid target column for this grid.");
-        setStatus("error");
+        fail("Pick a valid target column for this grid.");
         return;
       }
 
@@ -170,9 +175,14 @@ export function useGridPromptExecution({
       invalidateCells();
       void listPromptHistory(gridId, 50).then(setHistory).catch(() => {});
       setStatus("done");
+      useGenUiStore.getState().setLastRunError(null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      const msg = e instanceof Error ? e.message : String(e);
+      setError(msg);
       setStatus("error");
+      useGenUiStore.getState().setLastRunError(msg);
+    } finally {
+      useGenUiStore.getState().setBatchBusy(false);
     }
   }, [
     grid,
