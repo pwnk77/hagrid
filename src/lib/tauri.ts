@@ -887,3 +887,75 @@ export async function getHagridRun(runId: string): Promise<HagridRunProgress> {
 export async function cancelHagridRun(runId: string): Promise<void> {
   return invoke("cancel_hagrid_run", { run_id: runId });
 }
+
+// ============================================================================
+// Agent Settings Types and Commands
+// ============================================================================
+
+/** Agent settings bundle. */
+export interface AgentSettings {
+  agentModel: string;
+  provider: string;
+  structuredOutputMode: string;
+  retrievalEnabledDefault: boolean;
+  retrievalLimit: number;
+  maxParallelCellOps: number;
+  maxRetries: number;
+  costLimitUsd: number;
+}
+
+/** Result from testing model connection. */
+export interface ConnectionTestResult {
+  success: boolean;
+  provider: string;
+  model: string;
+  message: string;
+  latencyMs: number | null;
+}
+
+/** Result from testing structured output support. */
+export interface StructuredOutputTestResult {
+  success: boolean;
+  provider: string;
+  model: string;
+  message: string;
+  validationStatus: string;
+  rawOutput: string | null;
+  parsedValue: string | null;
+}
+
+/** Get all agent settings as a bundle. */
+export async function getHagridSettings(): Promise<AgentSettings> {
+  return invoke("get_hagrid_settings");
+}
+
+/** Update a single agent setting. */
+export async function updateHagridSetting(
+  key: string,
+  value: string,
+): Promise<void> {
+  return invoke("update_hagrid_setting", { key, value });
+}
+
+/** Test model connection. */
+export async function testModelConnection(
+  provider: string,
+  model: string,
+): Promise<ConnectionTestResult> {
+  return invoke("test_model_connection", { provider, model });
+}
+
+/** Test structured output support. */
+export async function testStructuredOutput(
+  provider: string,
+  model: string,
+): Promise<StructuredOutputTestResult> {
+  return invoke("test_structured_output", { provider, model });
+}
+
+/** List available models for a provider. */
+export async function listAvailableModels(
+  provider: string,
+): Promise<string[]> {
+  return invoke("list_available_models", { provider });
+}

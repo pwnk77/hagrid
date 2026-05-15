@@ -1,49 +1,33 @@
 /**
- * Agent-level settings with provider/model dropdowns and test connection.
+ * One-agent settings dialog with provider/model, structured output, retrieval, and execution tabs.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import React, { useEffect, useState } from "react";
-import { getSettings, updateSetting, type SettingEntry } from "../lib/tauri";
+import { useEffect, useState } from "react";
+import {
+  getHagridSettings,
+  updateHagridSetting,
+  testModelConnection,
+  testStructuredOutput,
+  listAvailableModels,
+  type ConnectionTestResult,
+  type StructuredOutputTestResult,
+} from "../lib/tauri";
 
-type AgentType = "orchestrator" | "batch" | "planner";
 type ProviderType = "openrouter" | "ollama" | "custom";
-
-interface AgentConfig {
-  id: AgentType;
-  name: string;
-  description: string;
-  icon: React.ReactNode;
-  modelKey: string;
-}
-
-const AGENTS: AgentConfig[] = [
-  {
-    id: "orchestrator",
-    name: "Main Orchestrator",
-    description: "Single-cell generation and prompts",
-    icon: <OrchestratorIcon />,
-    modelKey: "default_model",
-  },
-  {
-    id: "batch",
-    name: "Batch Processor",
-    description: "Parallel cell processing",
-    icon: <BatchIcon />,
-    modelKey: "batch_executor_model",
-  },
-  {
-    id: "planner",
-    name: "Planner",
-    description: "Prompt analysis and strategy",
-    icon: <PlannerIcon />,
-    modelKey: "planner_model",
-  },
-];
+type TabType = "agent" | "retrieval" | "execution";
+type StructuredOutputMode = "auto" | "native" | "tool_call" | "prompt_json";
 
 const PROVIDERS: { id: ProviderType; name: string }[] = [
   { id: "openrouter", name: "OpenRouter" },
   { id: "ollama", name: "Ollama (Local)" },
   { id: "custom", name: "Custom Endpoint" },
+];
+
+const STRUCTURED_OUTPUT_MODES: { id: StructuredOutputMode; name: string; description: string }[] = [
+  { id: "auto", name: "Auto", description: "Let Hagrid choose the best method for the model" },
+  { id: "native", name: "Native", description: "Use provider's native JSON mode if supported" },
+  { id: "tool_call", name: "Tool Call", description: "Use function/tool calling for structured output" },
+  { id: "prompt_json", name: "Prompt JSON", description: "Request JSON via prompt instructions" },
 ];
 
 const OPENROUTER_MODELS = [
@@ -56,136 +40,125 @@ const OPENROUTER_MODELS = [
   { id: "mistralai/mistral-large-latest", name: "Mistral Large" },
 ];
 
-const OLLAMA_MODELS = [
-  { id: "llama3.2", name: "Llama 3.2" },
-  { id: "gemma3:12b", name: "Gemma 3 12B" },
-  { id: "mistral", name: "Mistral 7B" },
-  { id: "codellama", name: "Code Llama" },
-  { id: "phi3", name: "Phi-3" },
-  { id: "qwen2.5:7b", name: "Qwen 2.5 7B" },
-];
-
 interface Props {
   open: boolean;
   onClose: () => void;
 }
 
-const JSON_STRING_KEYS = new Set(["default_model", "planner_model", "batch_executor_model", "provider"]);
-const RAW_NUMBER_KEYS = new Set(["concurrent_workers", "batch_size", "max_retries", "embedding_dim", "cost_limit_usd"]);
-
-function displayValue(entry: SettingEntry): string {
-  const v = entry.value;
-  if (typeof v === "string") return v;
-  if (typeof v === "number" || typeof v === "boolean") return String(v);
-  try { return JSON.stringify(v); } catch { return String(v); }
-}
-
-function toStoredValue(key: string, display: string): string {
-  const t = display.trim();
-  if (RAW_NUMBER_KEYS.has(key)) {
-    if (!/^-?\d+(\.\d+)?$/.test(t)) throw new Error(`${key} must be a number`);
-    return t;
-  }
-  if (JSON_STRING_KEYS.has(key)) return JSON.stringify(t);
-  return JSON.stringify(t);
-}
-
 export function SettingsDialog({ open, onClose }: Props) {
   const qc = useQueryClient();
-  const [activeAgent, setActiveAgent] = useState<AgentType>("orchestrator");
-  const [activeTab, setActiveTab] = useState<"agents" | "execution">("agents");
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
-  const [savedKeys, setSavedKeys] = useState<Set<string>>(new Set());
+  const [activeTab, setActiveTab] = useState<TabType>("agent");
+  const [provider, setProvider] = useState<ProviderType>("openrouter");
+  const [model, setModel] = useState("openai/gpt-4o-mini");
+  const [customModel] = useState("");
+  const [customBaseUrl, setCustomBaseUrl] = useState("");
+  const [structuredOutputMode, setStructuredOutputMode] = useState<StructuredOutputMode>("auto");
+  const [retrievalEnabled, setRetrievalEnabled] = useState(true);
+  const [retrievalLimit, setRetrievalLimit] = useState(8);
+  const [maxParallelCellOps, setMaxParallelCellOps] = useState(4);
+  const [maxRetries, setMaxRetries] = useState(3);
+  const [costLimitUsd, setCostLimitUsd] = useState(10);
   const [err, setErr] = useState<string | null>(null);
-  const [testStatus, setTestStatus] = useState<"idle" | "testing" | "success" | "error">("idle");
-  const [testMessage, setTestMessage] = useState<string | null>(null);
+  
+  const [connTestStatus, setConnTestStatus] = useState<"idle" | "testing" | "success" | "error">("idle");
+  const [connTestResult, setConnTestResult] = useState<ConnectionTestResult | null>(null);
+  const [soTestStatus, setSoTestStatus] = useState<"idle" | "testing" | "success" | "error">("idle");
+  const [soTestResult, setSoTestResult] = useState<StructuredOutputTestResult | null>(null);
+  
+  const [ollamaModels, setOllamaModels] = useState<string[]>([]);
 
-  const q = useQuery({
-    queryKey: ["settings"],
-    queryFn: () => getSettings(),
+  const settingsQ = useQuery({
+    queryKey: ["hagridSettings"],
+    queryFn: () => getHagridSettings(),
     enabled: open,
   });
 
   useEffect(() => {
-    if (!q.data) return;
-    const next: Record<string, string> = {};
-    for (const e of q.data) next[e.key] = displayValue(e);
-    setDrafts(next);
-  }, [q.data]);
+    if (!settingsQ.data) return;
+    const s = settingsQ.data;
+    setProvider(s.provider as ProviderType);
+    setModel(s.agentModel);
+    setStructuredOutputMode(s.structuredOutputMode as StructuredOutputMode);
+    setRetrievalEnabled(s.retrievalEnabledDefault);
+    setRetrievalLimit(s.retrievalLimit);
+    setMaxParallelCellOps(s.maxParallelCellOps);
+    setMaxRetries(s.maxRetries);
+    setCostLimitUsd(s.costLimitUsd);
+  }, [settingsQ.data]);
+
+  useEffect(() => {
+    if (provider === "ollama" && open) {
+      void listAvailableModels("ollama")
+        .then(setOllamaModels)
+        .catch(() => setOllamaModels([]));
+    }
+  }, [provider, open]);
 
   const saveMut = useMutation({
     mutationFn: async ({ key, value }: { key: string; value: string }) => {
-      const stored = toStoredValue(key, value);
-      await updateSetting(key, stored);
+      await updateHagridSetting(key, value);
     },
-    onSuccess: (_data, variables) => {
-      void qc.invalidateQueries({ queryKey: ["settings"] });
-      setSavedKeys((prev) => new Set(prev).add(variables.key));
-      setTimeout(() => {
-        setSavedKeys((prev) => {
-          const next = new Set(prev);
-          next.delete(variables.key);
-          return next;
-        });
-      }, 2000);
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["hagridSettings"] });
     },
     onError: (e) => setErr(e instanceof Error ? e.message : String(e)),
   });
 
-  const handleSave = (key: string, value: string) => {
-    setDrafts((d) => ({ ...d, [key]: value }));
-    void saveMut.mutateAsync({ key, value });
+  const saveValue = (key: string, value: string | number | boolean) => {
+    const stored = typeof value === "string" ? JSON.stringify(value) : String(value);
+    void saveMut.mutateAsync({ key, value: stored });
   };
 
-  const testConnection = async () => {
-    setTestStatus("testing");
-    setTestMessage(null);
-    const provider = (drafts.provider || "openrouter") as ProviderType;
-    
+  const handleTestConnection = async () => {
+    setConnTestStatus("testing");
+    setConnTestResult(null);
     try {
-      if (provider === "ollama") {
-        const res = await fetch("http://localhost:11434/api/tags");
-        if (res.ok) {
-          const data = await res.json();
-          setTestStatus("success");
-          setTestMessage(`Connected! ${data.models?.length || 0} models available`);
-        } else {
-          throw new Error("Ollama not responding");
-        }
-      } else if (provider === "openrouter") {
-        setTestStatus("success");
-        setTestMessage("API key configured via environment");
-      } else {
-        const baseUrl = drafts.custom_base_url || "";
-        if (!baseUrl) {
-          throw new Error("No base URL configured");
-        }
-        const res = await fetch(`${baseUrl}/models`, { method: "GET" });
-        if (res.ok) {
-          setTestStatus("success");
-          setTestMessage("Custom endpoint reachable");
-        } else {
-          throw new Error(`Endpoint returned ${res.status}`);
-        }
-      }
+      const effectiveModel = provider === "custom" ? customModel : model;
+      const result = await testModelConnection(provider, effectiveModel);
+      setConnTestResult(result);
+      setConnTestStatus(result.success ? "success" : "error");
     } catch (e) {
-      setTestStatus("error");
-      setTestMessage(e instanceof Error ? e.message : "Connection failed");
+      setConnTestStatus("error");
+      setConnTestResult({
+        success: false,
+        provider,
+        model,
+        message: e instanceof Error ? e.message : "Connection failed",
+        latencyMs: null,
+      });
     }
-    
-    setTimeout(() => {
-      setTestStatus("idle");
-      setTestMessage(null);
-    }, 4000);
+    setTimeout(() => setConnTestStatus("idle"), 5000);
+  };
+
+  const handleTestStructuredOutput = async () => {
+    setSoTestStatus("testing");
+    setSoTestResult(null);
+    try {
+      const effectiveModel = provider === "custom" ? customModel : model;
+      const result = await testStructuredOutput(provider, effectiveModel);
+      setSoTestResult(result);
+      setSoTestStatus(result.success ? "success" : "error");
+    } catch (e) {
+      setSoTestStatus("error");
+      setSoTestResult({
+        success: false,
+        provider,
+        model,
+        message: e instanceof Error ? e.message : "Test failed",
+        validationStatus: "error",
+        rawOutput: null,
+        parsedValue: null,
+      });
+    }
+    setTimeout(() => setSoTestStatus("idle"), 5000);
   };
 
   if (!open) return null;
 
-  const currentProvider = (drafts.provider || "openrouter") as ProviderType;
-  const models = currentProvider === "ollama" ? OLLAMA_MODELS : OPENROUTER_MODELS;
-  const activeAgentConfig = AGENTS.find((a) => a.id === activeAgent)!;
-  const currentModel = drafts[activeAgentConfig.modelKey] || "";
-  const isCustomModel = !models.some(m => m.id === currentModel);
+  const models = provider === "ollama" 
+    ? ollamaModels.map(m => ({ id: m, name: m }))
+    : OPENROUTER_MODELS;
+  const isCustomModel = !models.some(m => m.id === model);
 
   return (
     <div className="modal-backdrop" role="presentation" onClick={onClose}>
@@ -205,11 +178,18 @@ export function SettingsDialog({ open, onClose }: Props) {
         {/* Tab Bar */}
         <div className="settings-tabs">
           <button
-            className={`settings-tab ${activeTab === "agents" ? "active" : ""}`}
-            onClick={() => setActiveTab("agents")}
+            className={`settings-tab ${activeTab === "agent" ? "active" : ""}`}
+            onClick={() => setActiveTab("agent")}
           >
             <AgentIcon />
-            <span>Agents</span>
+            <span>Agent</span>
+          </button>
+          <button
+            className={`settings-tab ${activeTab === "retrieval" ? "active" : ""}`}
+            onClick={() => setActiveTab("retrieval")}
+          >
+            <RetrievalIcon />
+            <span>Retrieval</span>
           </button>
           <button
             className={`settings-tab ${activeTab === "execution" ? "active" : ""}`}
@@ -220,46 +200,31 @@ export function SettingsDialog({ open, onClose }: Props) {
           </button>
         </div>
 
-        {q.isLoading ? (
+        {settingsQ.isLoading ? (
           <div className="settings-loading">
             <LoadingSpinner />
             <span>Loading settings...</span>
           </div>
-        ) : q.isError ? (
-          <p className="err">{q.error.message}</p>
-        ) : activeTab === "agents" ? (
-          <div className="settings-agents">
-            {/* Agent Selector */}
-            <div className="agent-selector">
-              {AGENTS.map((agent) => (
-                <button
-                  key={agent.id}
-                  className={`agent-card ${activeAgent === agent.id ? "active" : ""}`}
-                  onClick={() => setActiveAgent(agent.id)}
-                >
-                  <div className="agent-card-icon">{agent.icon}</div>
-                  <div className="agent-card-info">
-                    <div className="agent-card-name">{agent.name}</div>
-                    <div className="agent-card-desc">{agent.description}</div>
-                  </div>
-                  {savedKeys.has(agent.modelKey) && (
-                    <div className="agent-card-saved">
-                      <CheckIcon />
-                    </div>
-                  )}
-                </button>
-              ))}
-            </div>
-
-            {/* Agent Configuration */}
-            <div className="agent-config">
-              {/* Provider Dropdown */}
+        ) : settingsQ.isError ? (
+          <p className="err">{settingsQ.error.message}</p>
+        ) : activeTab === "agent" ? (
+          <div className="settings-agent">
+            <div className="settings-section">
+              <h3>Model Configuration</h3>
+              <p className="settings-section-desc">
+                Configure the LLM provider and model used by the Hagrid agent.
+              </p>
+              
               <div className="config-row">
                 <div className="config-field config-field-half">
                   <label>Provider</label>
                   <select
-                    value={currentProvider}
-                    onChange={(e) => handleSave("provider", e.target.value)}
+                    value={provider}
+                    onChange={(e) => {
+                      const newProvider = e.target.value as ProviderType;
+                      setProvider(newProvider);
+                      saveValue("provider", newProvider);
+                    }}
                   >
                     {PROVIDERS.map((p) => (
                       <option key={p.id} value={p.id}>{p.name}</option>
@@ -267,14 +232,16 @@ export function SettingsDialog({ open, onClose }: Props) {
                   </select>
                 </div>
 
-                {/* Model Dropdown */}
                 <div className="config-field config-field-half">
                   <label>Model</label>
                   <select
-                    value={isCustomModel ? "__custom__" : currentModel}
+                    value={isCustomModel ? "__custom__" : model}
                     onChange={(e) => {
                       if (e.target.value !== "__custom__") {
-                        handleSave(activeAgentConfig.modelKey, e.target.value);
+                        setModel(e.target.value);
+                        saveValue("agent_model", e.target.value);
+                      } else {
+                        setModel("");
                       }
                     }}
                   >
@@ -287,134 +254,247 @@ export function SettingsDialog({ open, onClose }: Props) {
                 </div>
               </div>
 
-              {/* Custom Model Input */}
               {isCustomModel && (
                 <div className="config-field">
                   <label>Custom Model ID</label>
                   <input
                     type="text"
-                    placeholder={currentProvider === "ollama" ? "llama3.2:latest" : "openai/gpt-4o"}
-                    value={currentModel}
-                    onChange={(e) => setDrafts((d) => ({ ...d, [activeAgentConfig.modelKey]: e.target.value }))}
+                    placeholder={provider === "ollama" ? "llama3.2:latest" : "openai/gpt-4o"}
+                    value={model}
+                    onChange={(e) => setModel(e.target.value)}
                     onBlur={(e) => {
-                      if (e.target.value) handleSave(activeAgentConfig.modelKey, e.target.value);
+                      if (e.target.value) saveValue("agent_model", e.target.value);
                     }}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        handleSave(activeAgentConfig.modelKey, (e.target as HTMLInputElement).value);
+                      if (e.key === "Enter" && model) {
+                        saveValue("agent_model", model);
                       }
                     }}
                   />
                 </div>
               )}
 
-              {/* API Config for non-Ollama */}
-              {currentProvider === "custom" && (
+              {provider === "custom" && (
                 <div className="config-field">
                   <label>Base URL</label>
                   <input
                     type="text"
                     placeholder="https://api.example.com/v1"
-                    value={drafts.custom_base_url || ""}
-                    onChange={(e) => setDrafts((d) => ({ ...d, custom_base_url: e.target.value }))}
+                    value={customBaseUrl}
+                    onChange={(e) => setCustomBaseUrl(e.target.value)}
                     onBlur={(e) => {
-                      if (e.target.value) handleSave("custom_base_url", e.target.value);
+                      if (e.target.value) saveValue("custom_base_url", e.target.value);
                     }}
                   />
                 </div>
               )}
 
-              {currentProvider !== "ollama" && (
+              {provider !== "ollama" && (
                 <div className="config-hint">
                   API key: set <code>OPENROUTER_API_KEY</code> environment variable
                 </div>
               )}
+            </div>
 
-              {/* Test Connection */}
-              <div className="config-actions">
-                <button
-                  className={`btn btn-test ${testStatus}`}
-                  onClick={() => void testConnection()}
-                  disabled={testStatus === "testing"}
+            <div className="settings-section">
+              <h3>Structured Output</h3>
+              <p className="settings-section-desc">
+                How the agent requests structured JSON responses from the model.
+              </p>
+              
+              <div className="config-field">
+                <label>Mode</label>
+                <select
+                  value={structuredOutputMode}
+                  onChange={(e) => {
+                    const mode = e.target.value as StructuredOutputMode;
+                    setStructuredOutputMode(mode);
+                    saveValue("structured_output_mode", mode);
+                  }}
                 >
-                  {testStatus === "testing" ? (
-                    <>
-                      <LoadingSpinner />
-                      <span>Testing...</span>
-                    </>
-                  ) : testStatus === "success" ? (
-                    <>
-                      <CheckIcon />
-                      <span>Connected</span>
-                    </>
-                  ) : testStatus === "error" ? (
-                    <>
-                      <ErrorIcon />
-                      <span>Failed</span>
-                    </>
-                  ) : (
-                    <>
-                      <TestIcon />
-                      <span>Test Connection</span>
-                    </>
+                  {STRUCTURED_OUTPUT_MODES.map((m) => (
+                    <option key={m.id} value={m.id}>{m.name}</option>
+                  ))}
+                </select>
+                <p className="config-hint">
+                  {STRUCTURED_OUTPUT_MODES.find(m => m.id === structuredOutputMode)?.description}
+                </p>
+              </div>
+            </div>
+
+            <div className="settings-section">
+              <h3>Connection Tests</h3>
+              <div className="config-actions config-actions-col">
+                <div className="test-row">
+                  <button
+                    className={`btn btn-test ${connTestStatus}`}
+                    onClick={() => void handleTestConnection()}
+                    disabled={connTestStatus === "testing"}
+                  >
+                    {connTestStatus === "testing" ? (
+                      <>
+                        <LoadingSpinner />
+                        <span>Testing...</span>
+                      </>
+                    ) : connTestStatus === "success" ? (
+                      <>
+                        <CheckIcon />
+                        <span>Connected</span>
+                      </>
+                    ) : connTestStatus === "error" ? (
+                      <>
+                        <ErrorIcon />
+                        <span>Failed</span>
+                      </>
+                    ) : (
+                      <>
+                        <TestIcon />
+                        <span>Test Connection</span>
+                      </>
+                    )}
+                  </button>
+                  {connTestResult && (
+                    <span className={`test-message ${connTestStatus}`}>
+                      {connTestResult.message}
+                      {connTestResult.latencyMs && ` (${connTestResult.latencyMs}ms)`}
+                    </span>
                   )}
-                </button>
-                {testMessage && (
-                  <span className={`test-message ${testStatus}`}>{testMessage}</span>
-                )}
+                </div>
+
+                <div className="test-row">
+                  <button
+                    className={`btn btn-test ${soTestStatus}`}
+                    onClick={() => void handleTestStructuredOutput()}
+                    disabled={soTestStatus === "testing"}
+                  >
+                    {soTestStatus === "testing" ? (
+                      <>
+                        <LoadingSpinner />
+                        <span>Testing...</span>
+                      </>
+                    ) : soTestStatus === "success" ? (
+                      <>
+                        <CheckIcon />
+                        <span>JSON OK</span>
+                      </>
+                    ) : soTestStatus === "error" ? (
+                      <>
+                        <ErrorIcon />
+                        <span>Failed</span>
+                      </>
+                    ) : (
+                      <>
+                        <JsonIcon />
+                        <span>Test Structured Output</span>
+                      </>
+                    )}
+                  </button>
+                  {soTestResult && (
+                    <span className={`test-message ${soTestStatus}`}>
+                      {soTestResult.message}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : activeTab === "retrieval" ? (
+          <div className="settings-retrieval">
+            <div className="settings-section">
+              <h3>Context Retrieval</h3>
+              <p className="settings-section-desc">
+                Configure how the agent retrieves context for cell generation.
+              </p>
+
+              <div className="config-field config-checkbox">
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={retrievalEnabled}
+                    onChange={(e) => {
+                      setRetrievalEnabled(e.target.checked);
+                      saveValue("retrieval_enabled_default", e.target.checked);
+                    }}
+                  />
+                  <span>Enable context retrieval by default</span>
+                </label>
+                <p className="config-hint">
+                  When enabled, the agent will search indexed context sources for relevant information.
+                </p>
+              </div>
+
+              <div className="config-field">
+                <label>Context Chunk Limit</label>
+                <input
+                  type="number"
+                  min={1}
+                  max={50}
+                  value={retrievalLimit}
+                  onChange={(e) => setRetrievalLimit(Number(e.target.value))}
+                  onBlur={(e) => saveValue("retrieval_limit", Number(e.target.value))}
+                />
+                <p className="config-hint">
+                  Maximum number of context chunks to include per cell generation.
+                </p>
               </div>
             </div>
           </div>
         ) : (
           <div className="settings-execution">
-            <div className="execution-grid">
-              <div className="config-field">
-                <label>Batch Size</label>
-                <p className="config-hint">Cells processed per batch</p>
-                <input
-                  type="number"
-                  min={1}
-                  max={100}
-                  value={drafts.batch_size || "10"}
-                  onChange={(e) => setDrafts((d) => ({ ...d, batch_size: e.target.value }))}
-                  onBlur={(e) => handleSave("batch_size", e.target.value)}
-                />
+            <div className="settings-section">
+              <h3>Cell Operations</h3>
+              <p className="settings-section-desc">
+                Control parallel execution and retry behavior.
+              </p>
+
+              <div className="execution-grid">
+                <div className="config-field">
+                  <label>Max Parallel Cell Ops</label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={16}
+                    value={maxParallelCellOps}
+                    onChange={(e) => setMaxParallelCellOps(Number(e.target.value))}
+                    onBlur={(e) => saveValue("max_parallel_cell_ops", Number(e.target.value))}
+                  />
+                  <p className="config-hint">Concurrent cell generations (1-16)</p>
+                </div>
+
+                <div className="config-field">
+                  <label>Max Retries</label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={10}
+                    value={maxRetries}
+                    onChange={(e) => setMaxRetries(Number(e.target.value))}
+                    onBlur={(e) => saveValue("max_retries", Number(e.target.value))}
+                  />
+                  <p className="config-hint">Retry attempts on failure (0-10)</p>
+                </div>
               </div>
-              <div className="config-field">
-                <label>Concurrent Workers</label>
-                <p className="config-hint">Parallel generation threads</p>
-                <input
-                  type="number"
-                  min={1}
-                  max={16}
-                  value={drafts.concurrent_workers || "4"}
-                  onChange={(e) => setDrafts((d) => ({ ...d, concurrent_workers: e.target.value }))}
-                  onBlur={(e) => handleSave("concurrent_workers", e.target.value)}
-                />
-              </div>
-              <div className="config-field">
-                <label>Max Retries</label>
-                <p className="config-hint">Retry attempts on failure</p>
-                <input
-                  type="number"
-                  min={0}
-                  max={10}
-                  value={drafts.max_retries || "3"}
-                  onChange={(e) => setDrafts((d) => ({ ...d, max_retries: e.target.value }))}
-                  onBlur={(e) => handleSave("max_retries", e.target.value)}
-                />
-              </div>
+            </div>
+
+            <div className="settings-section">
+              <h3>Budget</h3>
+              <p className="settings-section-desc">
+                Set spending limits for LLM API usage.
+              </p>
+
               <div className="config-field">
                 <label>Cost Limit (USD)</label>
-                <p className="config-hint">Budget cap per grid</p>
                 <input
                   type="number"
                   min={0}
-                  step={0.01}
-                  value={drafts.cost_limit_usd || "10"}
-                  onChange={(e) => setDrafts((d) => ({ ...d, cost_limit_usd: e.target.value }))}
-                  onBlur={(e) => handleSave("cost_limit_usd", e.target.value)}
+                  step={0.5}
+                  value={costLimitUsd}
+                  onChange={(e) => setCostLimitUsd(Number(e.target.value))}
+                  onBlur={(e) => saveValue("cost_limit_usd", Number(e.target.value))}
                 />
+                <p className="config-hint">
+                  Maximum spend per grid. Set to 0 for unlimited.
+                </p>
               </div>
             </div>
           </div>
@@ -439,8 +519,19 @@ function CloseIcon() {
 function AgentIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="12" cy="12" r="10" />
       <circle cx="12" cy="12" r="3" />
-      <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
+      <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+    </svg>
+  );
+}
+
+function RetrievalIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="11" cy="11" r="8" />
+      <path d="M21 21l-4.35-4.35" />
+      <path d="M11 8v6M8 11h6" />
     </svg>
   );
 }
@@ -449,36 +540,6 @@ function ExecutionIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
       <polygon points="5 3 19 12 5 21 5 3" />
-    </svg>
-  );
-}
-
-function OrchestratorIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <circle cx="12" cy="12" r="10" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  );
-}
-
-function BatchIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="3" y="3" width="7" height="7" />
-      <rect x="14" y="3" width="7" height="7" />
-      <rect x="14" y="14" width="7" height="7" />
-      <rect x="3" y="14" width="7" height="7" />
-    </svg>
-  );
-}
-
-function PlannerIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M12 2L2 7l10 5 10-5-10-5z" />
-      <path d="M2 17l10 5 10-5" />
-      <path d="M2 12l10 5 10-5" />
     </svg>
   );
 }
@@ -496,6 +557,15 @@ function TestIcon() {
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
       <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
       <polyline points="22 4 12 14.01 9 11.01" />
+    </svg>
+  );
+}
+
+function JsonIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M4 6h2a2 2 0 012 2v1a2 2 0 01-2 2H4v2h2a2 2 0 012 2v1a2 2 0 01-2 2H4" />
+      <path d="M20 6h-2a2 2 0 00-2 2v1a2 2 0 002 2h2v2h-2a2 2 0 00-2 2v1a2 2 0 002 2h2" />
     </svg>
   );
 }

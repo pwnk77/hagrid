@@ -177,6 +177,7 @@ CREATE TABLE IF NOT EXISTS settings (
 );
 
 INSERT OR IGNORE INTO settings (key, value, scope) VALUES
+    -- Legacy keys (preserved for compatibility)
     ('default_model', '"openai/gpt-4o-mini"', 'global'),
     ('planner_model', '"anthropic/claude-sonnet-4"', 'global'),
     ('batch_executor_model', '"gemma3:12b"', 'global'),
@@ -186,7 +187,13 @@ INSERT OR IGNORE INTO settings (key, value, scope) VALUES
     ('cost_limit_usd', '10.0', 'global'),
     ('stream_cells', 'true', 'global'),
     ('provider', '"openrouter"', 'global'),
-    ('embedding_dim', '768', 'global');
+    ('embedding_dim', '768', 'global'),
+    -- New agent-centric keys (Manual 3: Core Run Settings UX)
+    ('agent_model', '"openai/gpt-4o-mini"', 'global'),
+    ('structured_output_mode', '"auto"', 'global'),
+    ('retrieval_enabled_default', 'true', 'global'),
+    ('retrieval_limit', '8', 'global'),
+    ('max_parallel_cell_ops', '4', 'global');
 
 CREATE TABLE IF NOT EXISTS graph_edges (
     id TEXT PRIMARY KEY,

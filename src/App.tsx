@@ -13,6 +13,7 @@ import { DependencyInspector } from "./components/DependencyInspector";
 import { ExportDialog } from "./components/ExportDialog";
 import { GridPromptBar } from "./components/PromptBar/GridPromptBar";
 import { ImportDialog } from "./components/ImportDialog";
+import { RunStatusStrip } from "./components/RunStatusStrip";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { Sidebar } from "./components/Sidebar";
 import { useCellUpdateEvents } from "./hooks/useCellUpdateEvents";
@@ -23,9 +24,11 @@ import {
   createProject,
   deleteGrid,
   deleteProject,
+  getEnrichmentPipelineState,
   getSettings,
   listGraphEdges,
   listGrids,
+  listPlanRuns,
   listProjects,
   regenerateStaleCells,
   syncGraphEdges,
@@ -114,6 +117,20 @@ export default function App() {
     queryKey: ["graphEdges", gridId],
     queryFn: () => listGraphEdges(gridId!),
     enabled: !!gridId && !!depInspector,
+  });
+
+  const pipelineQ = useQuery({
+    queryKey: ["enrichmentPipeline", gridId],
+    queryFn: () => getEnrichmentPipelineState(gridId!),
+    enabled: !!gridId,
+    refetchInterval: 3000,
+  });
+
+  const planRunsQ = useQuery({
+    queryKey: ["planRuns", gridId],
+    queryFn: () => listPlanRuns(gridId!, 1),
+    enabled: !!gridId,
+    refetchInterval: 2000,
   });
 
   useEffect(() => {
@@ -381,6 +398,14 @@ export default function App() {
             onToggleContext={handleToggleContext}
             onImport={() => setImportOpen(true)}
             onExport={() => setExportOpen(true)}
+          />
+          <RunStatusStrip
+            gridId={gridId}
+            batchProgress={batchProgress}
+            pipelinePhase={pipelineQ.data?.phase ?? null}
+            pipelineDetail={pipelineQ.data?.detail ?? null}
+            cycle={cycleQ.data ?? null}
+            latestPlanRun={planRunsQ.data?.[0] ?? null}
           />
         </div>
 

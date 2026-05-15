@@ -2997,3 +2997,128 @@ h4 { font-size: var(--text-lg); }
 .cell-validation-issue .cell-value {
   padding-right: 14px;
 }
+
+/* ============================================
+   RUN STATUS STRIP (Tool Phases)
+   ============================================ */
+
+.run-status-hagrid {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.run-status-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--muted);
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+
+.run-status-phase.active {
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+  color: var(--primary);
+}
+
+.run-phase-icon {
+  font-size: var(--text-sm);
+}
+
+.run-phase-label {
+  font-size: var(--text-xs);
+}
+
+.run-status-progress {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+}
+
+.run-status-failed {
+  color: var(--destructive);
+  font-size: var(--text-xs);
+}
+
+.run-status-canceled {
+  color: var(--accent);
+  font-size: var(--text-xs);
+}
+
+.run-status-cycle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--destructive);
+}
+
+.btn-cancel:hover {
+  background: var(--cell-error-bg);
+}
+
+/* ============================================
+   SETTINGS: Agent, Retrieval, Execution Tabs
+   ============================================ */
+
+.settings-agent,
+.settings-retrieval,
+.settings-execution {
+  flex: 1;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.settings-section {
+  margin-bottom: 1.5rem;
+}
+
+.settings-section h3 {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.settings-section-desc {
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+  margin-bottom: 0.75rem;
+}
+
+.config-actions-col {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.test-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.config-checkbox {
+  margin-bottom: 0.5rem;
+}
+
+.config-checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+
+.config-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}

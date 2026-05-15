@@ -153,6 +153,12 @@ pub fn run() {
             commands::execute_hagrid_run,
             commands::get_hagrid_run,
             commands::cancel_hagrid_run,
+            // Agent settings and testing commands
+            commands::get_hagrid_settings,
+            commands::update_hagrid_setting,
+            commands::test_model_connection,
+            commands::test_structured_output,
+            commands::list_available_models,
         ])
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { .. } = event {

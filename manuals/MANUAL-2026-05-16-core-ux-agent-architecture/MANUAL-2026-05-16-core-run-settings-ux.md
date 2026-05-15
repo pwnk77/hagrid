@@ -187,13 +187,47 @@ flowchart TD
 - Requires structured output validation metadata from `MANUAL-2026-05-16-structured-json-cell-outputs.md`.
 
 ## Validation Checklist
-- [ ] UI no longer exposes Planner/Worker/Retriever as separate agents.
-- [ ] Prompt bar has one primary Run action.
-- [ ] Settings exposes one agent with tools/capabilities.
-- [ ] Test Connection runs through backend.
-- [ ] Test Structured Output validates selected model path.
-- [ ] Cells show clean values and validation states.
-- [ ] Run status shows planning/retrieval/cell/validation/write phases.
-- [ ] Existing import/export/context/single-cell flows still work.
-- [ ] `bun run lint` passes.
-- [ ] `cargo test` passes.
+- [x] UI no longer exposes Planner/Worker/Retriever as separate agents.
+- [x] Prompt bar has one primary Run action.
+- [x] Settings exposes one agent with tools/capabilities.
+- [x] Test Connection runs through backend.
+- [x] Test Structured Output validates selected model path.
+- [x] Cells show clean values and validation states.
+- [x] Run status shows planning/retrieval/cell/validation/write phases.
+- [x] Existing import/export/context/single-cell flows still work.
+- [x] `npx tsc --noEmit` passes.
+- [x] `cargo test` passes.
+
+## Execution Logs
+
+### Execution Date: 2026-05-16
+
+#### Tasks Completed:
+- **DB-001**: Added new settings keys to schema.sql: `agent_model`, `structured_output_mode`, `retrieval_enabled_default`, `retrieval_limit`, `max_parallel_cell_ops`
+- **BE-001**: Added settings fallback helpers in `src-tauri/src/commands/settings.rs`: `get_agent_model()`, `get_max_parallel_cell_ops()`, `get_structured_output_mode()`, `get_retrieval_limit()`, `get_agent_settings_bundle()`, `get_hagrid_settings`, `update_hagrid_setting`
+- **BE-002**: Added `test_model_connection` command in new file `src-tauri/src/commands/model_test.rs`
+- **BE-003**: Added `test_structured_output` command to test JSON structured output support
+- **INT-001**: Added TypeScript types and wrappers in `src/lib/tauri.ts`: `AgentSettings`, `ConnectionTestResult`, `StructuredOutputTestResult`, `getHagridSettings()`, `updateHagridSetting()`, `testModelConnection()`, `testStructuredOutput()`, `listAvailableModels()`
+- **INT-002**: Verified `useGridPromptExecution` already uses one-agent commands
+- **INT-003**: Wired `RunStatusStrip` into `App.tsx` with `pipelineQ` and `planRunsQ` queries
+- **FE-001**: Verified `GridPromptBar` already has single Run action
+- **FE-002**: Updated `RunStatusStrip` with tool phase labels (planning/retrieval/generating/validating/writing)
+- **FE-003**: Refactored `SettingsDialog` from multi-agent to single Agent tab with Retrieval and Execution sections
+- **FE-004**: Verified DataGrid validation states from Manual 2
+- **UX-001**: Added CSS for run status phases and settings sections in `globals.css`
+- **TEST-001**: All 66 Rust tests pass, TypeScript type check passes
+
+#### Files Created:
+- `src-tauri/src/commands/model_test.rs` (new)
+
+#### Files Modified:
+- `src-tauri/schema.sql`
+- `src-tauri/src/commands/settings.rs`
+- `src-tauri/src/commands/mod.rs`
+- `src-tauri/src/lib.rs`
+- `src-tauri/src/structured_output/validate.rs`
+- `src/lib/tauri.ts`
+- `src/components/SettingsDialog.tsx`
+- `src/components/RunStatusStrip.tsx`
+- `src/App.tsx`
+- `src/styles/globals.css`

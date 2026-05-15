@@ -40,6 +40,22 @@ impl ValidationStatus {
             _ => None,
         }
     }
+
+    pub fn is_valid(&self) -> bool {
+        matches!(self, ValidationStatus::Valid)
+    }
+
+    pub fn is_coerced(&self) -> bool {
+        matches!(self, ValidationStatus::Coerced)
+    }
+
+    pub fn is_invalid(&self) -> bool {
+        matches!(self, ValidationStatus::Invalid)
+    }
+
+    pub fn is_error(&self) -> bool {
+        matches!(self, ValidationStatus::Error)
+    }
 }
 
 /// Result of validating a structured output.
@@ -50,22 +66,27 @@ pub struct ValidationResult {
     pub message: Option<String>,
     pub output: Option<StructuredCellOutput>,
     pub raw_json: String,
+    pub clean_value: Option<String>,
 }
 
 impl ValidationResult {
     pub fn valid(output: StructuredCellOutput, raw_json: String) -> Self {
+        let clean_value = Some(output.display_value.clone());
         Self {
             status: ValidationStatus::Valid,
             message: None,
+            clean_value,
             output: Some(output),
             raw_json,
         }
     }
 
     pub fn coerced(output: StructuredCellOutput, raw_json: String, message: &str) -> Self {
+        let clean_value = Some(output.display_value.clone());
         Self {
             status: ValidationStatus::Coerced,
             message: Some(message.to_string()),
+            clean_value,
             output: Some(output),
             raw_json,
         }
@@ -75,6 +96,7 @@ impl ValidationResult {
         Self {
             status: ValidationStatus::Invalid,
             message: Some(message.to_string()),
+            clean_value: None,
             output: None,
             raw_json,
         }
@@ -84,6 +106,7 @@ impl ValidationResult {
         Self {
             status: ValidationStatus::Error,
             message: Some(message.to_string()),
+            clean_value: None,
             output: None,
             raw_json,
         }
