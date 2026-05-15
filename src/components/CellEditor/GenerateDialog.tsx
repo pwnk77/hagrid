@@ -185,10 +185,10 @@ export function GenerateDialog({
         </label>
         {err ? <p className="err">{err}</p> : null}
         <div className="modal-actions">
-          <button type="button" onClick={onClose} disabled={busy}>
+          <button type="button" className="btn btn-ghost" onClick={onClose} disabled={busy}>
             Cancel
           </button>
-          <button type="button" onClick={() => void submit()} disabled={busy}>
+          <button type="button" className="btn btn-primary" onClick={() => void submit()} disabled={busy}>
             {busy ? "Generating…" : "Generate"}
           </button>
         </div>

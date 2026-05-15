@@ -1,5 +1,6 @@
 /**
- * Context sources: paste, URL, or local text file; search + full preview.
+ * Context panel — clean, minimal design matching the prompt bar.
+ * Supports paste, URL, or file sources with search and preview.
  */
 import { open as openPathDialog } from "@tauri-apps/plugin-dialog";
 import { readTextFile } from "@tauri-apps/plugin-fs";
@@ -43,6 +44,7 @@ export function ContextPanel({ projectId, open, onClose }: Props) {
   const [searchHits, setSearchHits] = useState<ContextSourceRow[] | null>(null);
   const [preview, setPreview] = useState<ContextSourceDetail | null>(null);
   const [previewErr, setPreviewErr] = useState<string | null>(null);
+  
   const statusQ = useQuery({
     queryKey: ["contextIndexStatus", projectId],
     queryFn: () => getContextIndexStatus(projectId),
@@ -134,44 +136,40 @@ export function ContextPanel({ projectId, open, onClose }: Props) {
 
   return (
     <>
-      <aside className="context-drawer">
-        <div className="context-head">
-          <strong>Context</strong>
-          <button type="button" className="btn-ghost" onClick={onClose}>
-            Close
+      <aside className="context-panel">
+        <div className="context-header">
+          <h3>Context</h3>
+          <button type="button" className="context-close" onClick={onClose}>
+            <CloseIcon />
           </button>
         </div>
-        <div className="segmented context-tabs">
+
+        {/* Tab Bar */}
+        <div className="context-tabs">
           <button
             type="button"
-            className={tab === "paste" ? "seg-active" : ""}
+            className={tab === "paste" ? "active" : ""}
             onClick={() => setTab("paste")}
           >
             Paste
           </button>
           <button
             type="button"
-            className={tab === "url" ? "seg-active" : ""}
+            className={tab === "url" ? "active" : ""}
             onClick={() => setTab("url")}
           >
             URL
           </button>
           <button
             type="button"
-            className={tab === "file" ? "seg-active" : ""}
+            className={tab === "file" ? "active" : ""}
             onClick={() => setTab("file")}
           >
             File
           </button>
         </div>
-        {tab === "file" ? (
-          <p className="context-file-hint muted">
-            <button type="button" className="btn-ghost" onClick={() => void pickTextFile()}>
-              Read text file…
-            </button>{" "}
-            (text only, local; first {MAX_FILE_CHARS.toLocaleString()} chars)
-          </p>
-        ) : null}
+
+        {/* Add Form */}
         <form
           className="context-form"
           onSubmit={(e) => {
@@ -185,132 +183,209 @@ export function ContextPanel({ projectId, open, onClose }: Props) {
             });
           }}
         >
-          <label>
-            Name
+          <div className="context-field">
+            <label>Name</label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              placeholder="Source name"
             />
-          </label>
-          <label>
-            {tab === "url" ? "URL" : tab === "file" ? "File text" : "Text"}
+          </div>
+          <div className="context-field">
+            <label>{tab === "url" ? "URL" : "Text"}</label>
+            {tab === "file" && (
+              <button
+                type="button"
+                className="context-file-btn"
+                onClick={() => void pickTextFile()}
+              >
+                <FileIcon />
+                <span>Choose file...</span>
+              </button>
+            )}
             <textarea
-              rows={5}
+              rows={4}
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder={
                 tab === "url"
                   ? "https://example.com/doc"
-                  : "Paste notes or documentation…"
+                  : "Paste notes or documentation..."
               }
             />
-          </label>
-          <button type="submit" disabled={mut.isPending}>
-            Add source
+          </div>
+          <button type="submit" className="context-submit" disabled={mut.isPending || !content.trim()}>
+            <PlusIcon />
+            <span>Add source</span>
           </button>
         </form>
-        <label className="context-search">
-          <span className="muted">Search in context</span>
+
+        {/* Search */}
+        <div className="context-search">
+          <SearchIcon />
           <input
             type="search"
             value={searchQ}
             onChange={(e) => setSearchQ(e.target.value)}
-            placeholder="Filter…"
+            placeholder="Search context..."
           />
-        </label>
-        <ul className="context-list">
+        </div>
+
+        {/* Sources List */}
+        <div className="context-list">
           {q.isLoading ? (
-            <li className="muted">Loading…</li>
+            <div className="context-empty">Loading...</div>
           ) : listData.length === 0 ? (
-            <li className="muted">No sources yet.</li>
+            <div className="context-empty">No sources yet.</div>
           ) : (
-            listData.map((s) => (
-              <li key={s.id}>
-                <button
-                  type="button"
-                  className="context-item-btn"
-                  onClick={() => void openPreview(s.id)}
-                >
-                  <div className="context-item-title">{s.name}</div>
-                  <div className="muted context-preview">{s.preview}</div>
-                  <div className="muted context-type">{s.sourceType}</div>
-                  {statusBySource.get(s.id) ? (
-                    <div className="muted context-type">
-                      {statusBySource.get(s.id)!.status} ·{" "}
-                      {statusBySource.get(s.id)!.chunkCount} chunks ·{" "}
-                      {statusBySource.get(s.id)!.retrievalMode}
-                    </div>
-                  ) : null}
-                </button>
-                <button
-                  type="button"
-                  className="btn-ghost btn-tiny"
-                  onClick={() =>
-                    void (async () => {
-                      await indexContextSource(s.id);
-                      void qc.invalidateQueries({
-                        queryKey: ["contextIndexStatus", projectId],
-                      });
-                    })()
-                  }
-                >
-                  Retry index
-                </button>
-                <button
-                  type="button"
-                  className="btn-ghost btn-danger context-remove"
-                  onClick={() =>
-                    void (async () => {
-                      await removeContextSource(s.id);
-                      void qc.invalidateQueries({
-                        queryKey: ["contextSources", projectId],
-                      });
-                    })()
-                  }
-                >
-                  Remove
-                </button>
-              </li>
-            ))
+            listData.map((s) => {
+              const status = statusBySource.get(s.id);
+              return (
+                <div key={s.id} className="context-item">
+                  <button
+                    type="button"
+                    className="context-item-main"
+                    onClick={() => void openPreview(s.id)}
+                  >
+                    <div className="context-item-name">{s.name}</div>
+                    <div className="context-item-preview">{s.preview}</div>
+                    {status && (
+                      <div className="context-item-meta">
+                        <span className={`context-status context-status-${status.status}`}>
+                          {status.status}
+                        </span>
+                        <span>{status.chunkCount} chunks</span>
+                      </div>
+                    )}
+                  </button>
+                  <div className="context-item-actions">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void (async () => {
+                          await indexContextSource(s.id);
+                          void qc.invalidateQueries({
+                            queryKey: ["contextIndexStatus", projectId],
+                          });
+                        })()
+                      }
+                      title="Re-index"
+                    >
+                      <RefreshIcon />
+                    </button>
+                    <button
+                      type="button"
+                      className="context-delete"
+                      onClick={() =>
+                        void (async () => {
+                          await removeContextSource(s.id);
+                          void qc.invalidateQueries({
+                            queryKey: ["contextSources", projectId],
+                          });
+                        })()
+                      }
+                      title="Remove"
+                    >
+                      <TrashIcon />
+                    </button>
+                  </div>
+                </div>
+              );
+            })
           )}
-        </ul>
+        </div>
       </aside>
-      {preview ? (
-        <div
-          className="modal-backdrop"
-          role="presentation"
-          onClick={() => setPreview(null)}
-        >
+
+      {/* Preview Modal */}
+      {preview && (
+        <div className="modal-backdrop" role="presentation" onClick={() => setPreview(null)}>
           <div
             className="modal modal-wide"
             role="dialog"
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3>{preview.name}</h3>
-            <p className="muted">
-              {preview.sourceType} · {preview.createdAt}
-            </p>
+            <div className="context-preview-header">
+              <h3>{preview.name}</h3>
+              <span className="muted">{preview.sourceType}</span>
+            </div>
             <pre className="context-preview-body">{preview.content}</pre>
             <div className="modal-actions">
-              <button type="button" onClick={() => setPreview(null)}>
+              <button type="button" className="btn btn-ghost" onClick={() => setPreview(null)}>
                 Close
               </button>
             </div>
           </div>
         </div>
-      ) : null}
-      {previewErr ? (
+      )}
+
+      {/* Error Modal */}
+      {previewErr && (
         <div className="modal-backdrop" role="presentation" onClick={() => setPreviewErr(null)}>
           <div className="modal" role="alertdialog" onClick={(e) => e.stopPropagation()}>
             <p className="err">{previewErr}</p>
-            <button type="button" onClick={() => setPreviewErr(null)}>
+            <button type="button" className="btn btn-ghost" onClick={() => setPreviewErr(null)}>
               OK
             </button>
           </div>
         </div>
-      ) : null}
+      )}
     </>
+  );
+}
+
+/* === Icons === */
+function CloseIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  );
+}
+
+function PlusIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <line x1="12" y1="5" x2="12" y2="19" />
+      <line x1="5" y1="12" x2="19" y2="12" />
+    </svg>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+  );
+}
+
+function FileIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+      <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+    </svg>
+  );
+}
+
+function RefreshIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M23 4v6h-6M1 20v-6h6" />
+      <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" />
+    </svg>
+  );
+}
+
+function TrashIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <polyline points="3 6 5 6 21 6" />
+      <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
+    </svg>
   );
 }

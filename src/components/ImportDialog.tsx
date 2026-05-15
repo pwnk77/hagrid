@@ -190,13 +190,13 @@ export function ImportDialog({
           </div>
         ) : null}
         <div className="modal-actions">
-          <button type="button" onClick={onClose} disabled={busy}>
+          <button type="button" className="btn btn-ghost" onClick={onClose} disabled={busy}>
             Cancel
           </button>
-          <button type="button" className="btn-ghost" onClick={() => void runPreview()} disabled={busy}>
+          <button type="button" className="btn btn-secondary" onClick={() => void runPreview()} disabled={busy}>
             Preview
           </button>
-          <button type="button" className="btn-primary" onClick={() => void runImport()} disabled={busy}>
+          <button type="button" className="btn btn-primary" onClick={() => void runImport()} disabled={busy}>
             {busy ? "Importing…" : "Import as new grid"}
           </button>
         </div>

@@ -61,7 +61,7 @@ export function DependencyInspector({
           )}
         </section>
         <div className="modal-actions">
-          <button type="button" onClick={onClose}>
+          <button type="button" className="btn btn-ghost" onClick={onClose}>
             Close
           </button>
         </div>
