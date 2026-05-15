@@ -1,0 +1,171 @@
+     1|<!DOCTYPE html>
+     2|<html lang="en">
+     3|<head>
+     4|<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+     5|<title>hagrid — UI Design</title>
+     6|<style>
+     7|*{margin:0;padding:0;box-sizing:border-box;}
+     8|:root{--bg:#0a0a0a;--bg2:#0d0d0d;--card:#141414;--card2:#1a1a1a;--fg:#e8e8e8;--fg2:#a0a0a0;--muted:#555;--amber:#f59e0b;--amber-dim:rgba(245,158,11,0.12);--blue:#60a5fa;--green:#34d399;--red:#f87171;--border:#222;--border2:#2a2a2a;}
+     9|body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;}
+    10|.wrap{max-width:860px;margin:0 auto;padding:40px 20px;}
+    11|h1{font-size:2.2rem;font-weight:800;margin-bottom:4px;}
+    12|h1 span{color:var(--amber)}
+    13|.back{color:var(--blue);text-decoration:none;font-size:0.9rem;display:inline-block;margin-bottom:24px;}
+    14|.back:hover{text-decoration:underline;}
+    15|h2{font-size:1.5rem;font-weight:700;margin:32px 0 12px;color:var(--amber);}
+    16|h3{font-size:1.2rem;font-weight:600;margin:24px 0 10px;color:var(--blue);}
+    17|p{margin-bottom:16px;color:var(--fg2);}
+    18|ul{margin:0 0 16px 20px;}
+    19|li{margin-bottom:8px;color:var(--fg2);}
+    20|
+    21|/* Mockup styles */
+    22|.mockup{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:20px 0;}
+    23|.mockup-header{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--border);}
+    24|.mockup-dot{width:10px;height:10px;border-radius:50%;}
+    25|.mockup-dot.r{background:#ff5f56;}
+    26|.mockup-dot.y{background:#ffbd2e;}
+    27|.mockup-dot.g{background:#27c93f;}
+    28|.mockup-title{color:var(--muted);font-size:0.8rem;margin-left:8px;}
+    29|.mockup-body{padding:0;}
+    30|
+    31|.mockup-bar{display:flex;gap:8px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--border);}
+    32|.mockup-bar-input{flex:1;background:var(--bg2);border:1px solid var(--border2);border-radius:6px;padding:10px 14px;color:var(--fg);font-size:0.85rem;outline:none;}
+    33|.mockup-bar-input:focus{border-color:var(--amber);}
+    34|.mockup-bar-input .prompt-text{color:var(--fg2);}
+    35|.mockup-bar-input .mention{color:var(--amber);font-weight:500;}
+    36|.mockup-bar-btn{background:var(--amber);border:none;border-radius:6px;padding:10px 20px;color:#000;font-weight:600;font-size:0.85rem;cursor:pointer;}
+    37|.mockup-bar-btn:hover{background:#eab308;}
+    38|
+    39|.mockup-grid{padding:0;overflow-x:auto;}
+    40|.mockup-grid table{width:100%;border-collapse:collapse;font-size:0.82rem;}
+    41|.mockup-grid th{background:var(--card);border-bottom:1px solid var(--border);padding:10px 14px;text-align:left;font-weight:600;color:var(--muted);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap;}
+    42|.mockup-grid td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--fg);}
+    43|
+    44|.cell-ai{background:rgba(52,211,153,0.06);}
+    45|.cell-human{background:rgba(96,165,250,0.06);}
+    46|.cell-gen{background:rgba(245,158,11,0.06);}
+    47|
+    48|.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:0.7rem;font-weight:600;letter-spacing:0.3px;}
+    49|.badge-ai{background:rgba(52,211,153,0.15);color:var(--green);}
+    50|.badge-human{background:rgba(96,165,250,0.15);color:var(--blue);}
+    51|.badge-gen{background:rgba(245,158,11,0.15);color:var(--amber);}
+    52|
+    53|.sidebar-demo{display:grid;grid-template-columns:240px 1fr;gap:0;background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:20px 0;}
+    54|.sidebar-panel{background:var(--card);border-right:1px solid var(--border);padding:16px;}
+    55|.sidebar-panel h4{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);margin-bottom:12px;}
+    56|.sidebar-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;margin-bottom:4px;cursor:pointer;}
+    57|.sidebar-item:hover{background:var(--card2);}
+    58|.sidebar-item .icon{width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;}
+    59|.sidebar-item .name{font-size:0.85rem;color:var(--fg);}
+    60|.sidebar-item .size{font-size:0.75rem;color:var(--muted);margin-left:auto;}
+    61|.main-area{padding:16px;}
+    62|
+    63|.footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.85rem;text-align:center;}
+    64|</style>
+    65|</head>
+    66|<body>
+    67|<div class="wrap">
+    68|<a class="back" href="index.html">← Back to hagrid home</a>
+    69|<h1>UI Design <span>· 07</span></h1>
+    70|<p>Dark minimalist theme inspired by Linear, Arc, and Warp. Keyboard-first navigation with mouse alternatives.</p>
+    71|
+    72|<h2>Three-Zone Layout</h2>
+    73|<div class="sidebar-demo">
+    74|<div class="sidebar-panel">
+    75|<h4>Context Sources</h4>
+    76|<div class="sidebar-item"><div class="icon" style="background:rgba(96,165,250,0.2)">📄</div><span class="name">healthcare-report.pdf</span><span class="size">2.4MB</span></div>
+    77|<div class="sidebar-item"><div class="icon" style="background:rgba(52,211,153,0.2)">🔗</div><span class="name">competitor-pricing.html</span><span class="size">180KB</span></div>
+    78|<div class="sidebar-item"><div class="icon" style="background:rgba(245,158,11,0.2)">📝</div><span class="name">market-notes.txt</span><span class="size">12KB</span></div>
+    79|<div class="sidebar-item" style="opacity:0.5;border:1px dashed var(--border);">+ Add source</div>
+    80|</div>
+    81|<div class="main-area">
+    82|<p style="font-size:0.85rem;color:var(--muted);margin-bottom:8px;">The left sidebar holds context documents. Drag-drop files, paste URLs, or type notes. Content is vector-embedded for RAG context injection during generation.</p>
+    83|</div>
+    84|</div>
+    85|
+<h2>Prompt Bar + Grid (Core Interface)</h2>
+<p>The prompt bar includes a history dropdown (<code>Up/Down</code> arrows to cycle) for tweak-and-re-run iteration. The last 50 prompts are persisted per project via the generation_log table.</p>
+<div class="mockup">
+<div class="mockup-header">
+<div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div>
+<div class="mockup-title">hagrid — Customer Personas</div>
+    91|</div>
+    92|<div class="mockup-body">
+    93|<div class="mockup-bar">
+    94|<div class="mockup-bar-input"><span class="prompt-text">Based on </span><span class="mention">@Industry</span><span class="prompt-text">, generate a </span><span class="mention">@CompanyName</span><span class="prompt-text"> and </span><span class="mention">@EstimatedBudget</span></div>
+    95|<button class="mockup-bar-btn">Generate</button>
+    96|</div>
+    97|<div class="mockup-grid">
+    98|<table>
+    99|<tr>
+   100|<th style="width:30px">#</th>
+   101|<th>Industry <span style="color:var(--muted)">↕</span></th>
+   102|<th>Company Name <span style="color:var(--muted)">↕</span></th>
+   103|<th>Pain Point</th>
+   104|<th>Est. Budget <span style="color:var(--muted)">↕</span></th>
+   105|<th style="width:80px">Status</th>
+   106|</tr>
+   107|<tr class="cell-ai"><td>1</td><td>Healthcare</td><td>MedSync AI</td><td>Legacy EHR integration</td><td>$450,000</td><td><span class="badge badge-ai">AI</span></td></tr>
+   108|<tr class="cell-ai"><td>2</td><td>Fintech</td><td>PayFlow Inc</td><td>Cross-border settlement delay</td><td>$1,200,000</td><td><span class="badge badge-ai">AI</span></td></tr>
+   109|<tr class="cell-human"><td>3</td><td>SaaS</td><td>CloudHive</td><td>User churn &gt; 8% monthly</td><td>$89,000</td><td><span class="badge badge-human">Edited</span></td></tr>
+   110|<tr class="cell-gen"><td>4</td><td>Healthcare</td><td>—</td><td style="color:var(--amber)">generating...</td><td>—</td><td><span class="badge badge-gen">...</span></td></tr>
+   111|<tr class="cell-ai"><td>5</td><td>EdTech</td><td>LearnPath</td><td>Low course completion rates</td><td>$210,000</td><td><span class="badge badge-ai">AI</span></td></tr>
+   112|</table>
+   113|</div>
+   114|</div>
+   115|</div>
+   116|
+   117|<h2>Visual Design System</h2>
+   118|<h3>Color Palette</h3>
+   119|<ul>
+   120|<li><strong>Background:</strong> #0a0a0a (near-black) — reduces eye strain, OLED-friendly</li>
+   121|<li><strong>Cards/Surfaces:</strong> #141414, #1a1a1a — subtle hierarchy through luminance, not color</li>
+   122|<li><strong>Accent:</strong> #f59e0b (amber) — primary actions, headers, active states</li>
+   123|<li><strong>Blue:</strong> #60a5fa — secondary information, links, column headers</li>
+   124|<li><strong>Green:</strong> #34d399 — success, AI-generated cells, completion</li>
+   125|<li><strong>Red:</strong> #f87171 — errors, validation failures</li>
+   126|<li><strong>Borders:</strong> #222, #2a2a2a — subtle separation without visual noise</li>
+   127|</ul>
+   128|
+   129|<h3>Cell Status Color-Coding</h3>
+   130|<ul>
+   131|<li><span style="color:var(--green)">■ Green tint</span> — AI-generated successfully</li>
+   132|<li><span style="color:var(--blue)">■ Blue tint</span> — Human-edited (user modified the value)</li>
+   133|<li><span style="color:var(--amber)">■ Amber tint</span> — Currently generating (pulsing animation)</li>
+   134|<li><span style="color:var(--red)">■ Red tint</span> — Error (hover to see error message)</li>
+   135|<li><span style="color:var(--muted)">■ No tint</span> — Empty cell</li>
+   136|</ul>
+   137|
+   138|<h3>@ Mention System</h3>
+   139|<p>In the prompt bar, typing <code>@</code> triggers a dropdown of existing column names. Selecting one inserts a highlighted token that the Planner agent interprets as a column reference.</p>
+   140|<ul>
+   141|<li><code>@Industry</code> → "Use values from the Industry column as input"</li>
+   142|<li><code>@CompanyName</code> → "Generate values for the CompanyName column"</li>
+   143|<li>New columns are created automatically when referenced in prompts</li>
+   144|</ul>
+   145|
+<h3>Keyboard Shortcuts</h3>
+<ul>
+<li><code>Cmd/Ctrl + Enter</code> — Execute prompt bar command</li>
+<li><code>Tab</code> — Navigate to next cell</li>
+<li><code>Shift + Tab</code> — Navigate to previous cell</li>
+<li><code>Cmd/Ctrl + Z</code> — Undo last cell edit</li>
+<li><code>Cmd/Ctrl + Shift + Z</code> — Redo</li>
+<li><code>Esc</code> — Cancel current generation</li>
+<li><code>/</code> — Focus prompt bar</li>
+<li><code>Up / Down</code> — Cycle through prompt history (in prompt bar)</li>
+</ul>
+   156|
+   157|<h3>Typography</h3>
+   158|<ul>
+   159|<li><strong>UI:</strong> System UI font stack (San Francisco / Inter). Clean, legible at 14-16px.</li>
+   160|<li><strong>Code/Data:</strong> Monospace (SF Mono / JetBrains Mono) for cell values where appropriate.</li>
+   161|<li><strong>No custom fonts loaded</strong> — faster startup, consistent cross-platform rendering.</li>
+   162|</ul>
+   163|
+   164|<div class="footer">
+   165|<p><strong>hagrid</strong> · UI Design · Working draft · May 2026</p>
+   166|</div>
+   167|</div>
+   168|</body>
+   169|</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hagrid — Model Selection</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#0a0a0a;--bg2:#111;--card:#1a1a1a;--fg:#e8e8e8;--muted:#666;--amber:#f59e0b;--blue:#60a5fa;--green:#34d399;--border:#2a2a2a;}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;}
+.wrap{max-width:800px;margin:0 auto;padding:40px 20px;}
+h1{font-size:2.2rem;font-weight:800;margin-bottom:4px;}
+h1 span{color:var(--green)}
+.back{color:var(--blue);text-decoration:none;font-size:0.9rem;display:inline-block;margin-bottom:24px;}
+.back:hover{text-decoration:underline;}
+h2{font-size:1.5rem;font-weight:700;margin:32px 0 12px;color:var(--amber);}
+h3{font-size:1.2rem;font-weight:600;margin:24px 0 10px;color:var(--blue);}
+p{margin-bottom:16px;}
+ul{margin:0 0 16px 20px;}
+li{margin-bottom:8px;}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0;font-size:0.78rem;line-height:1.45;color:var(--green);}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.9rem;background:var(--card);border-radius:8px;overflow:hidden;border:1px solid var(--border);}
+th{background:rgba(245,158,11,0.15);color:var(--amber);padding:12px;text-align:left;font-weight:600;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.5px;}
+td{padding:12px;border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+.provider-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:16px 0;}
+@media(min-width:600px){.provider-grid{grid-template-columns:1fr 1fr;}}
+.provider-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;}
+.provider-card h4{margin-bottom:4px;font-size:1.1rem;}
+.provider-card .tag{font-size:0.75rem;color:var(--muted);margin-bottom:12px;}
+.provider-card p{font-size:0.9rem;color:var(--fg2, #999);}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.85rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Back to hagrid home</a>
+<h1>Model Selection <span>· 09</span></h1>
+<p>hagrid supports four LLM providers. Users can configure which provider and model each agent uses independently, via the settings UI or a config file.</p>
+
+<h2>Supported Providers</h2>
+<div class="provider-grid">
+<div class="provider-card">
+<h4>🌐 OpenRouter</h4>
+<div class="tag">Primary remote provider</div>
+<p>300+ models from 60+ providers (OpenAI, Anthropic, Google, Meta, DeepSeek, etc.). Single API key, provider fallback, cost optimization, structured output support. <strong>Recommended default.</strong></p>
+<p style="margin-top:8px;font-size:0.85rem;">Rust crate: openrouter_api v0.7</p>
+</div>
+<div class="provider-card">
+<h4>⚡ OpenAI-Compatible (OpenCode Go, etc.)</h4>
+<div class="tag">High-performance inference / any OpenAI-compatible endpoint</div>
+<p>Any provider that speaks the OpenAI API format. Includes OpenCode Go (opencode.ai/zen/go/v1) for fast open-weight inference, Together AI, Fireworks, Groq, and more. User-configurable base URL. <strong>Best for Planner and Schema Resolver — use via OpenRouter for Claude Sonnet 4 / GPT-4o mini.</strong></p>
+<p style="margin-top:8px;font-size:0.85rem;">Base URL: configurable (default: opencode.ai/zen/go/v1)</p>
+</div>
+<div class="provider-card">
+<h4>🦙 Ollama</h4>
+<div class="tag">Local open-source models</div>
+<p>Run Llama, Mistral, Qwen, DeepSeek, Gemma locally. OpenAI-compatible endpoint at localhost:11434/v1. No internet required, no API costs. <strong>Best for Batch Executor — use Gemma 3 12B for fast, free generation.</strong></p>
+<p style="margin-top:8px;font-size:0.85rem;">HTTP: localhost:11434/v1</p>
+</div>
+<div class="provider-card">
+<h4>🏠 LM Studio</h4>
+<div class="tag">Local model playground</div>
+<p>GUI for running local models. OpenAI-compatible endpoint at localhost:1234/v1. Supports GPU acceleration. <strong>Alternative to Ollama for local execution.</strong></p>
+<p style="margin-top:8px;font-size:0.85rem;">HTTP: localhost:1234/v1</p>
+</div>
+</div>
+
+<h2>Per-Agent Model Configuration</h2>
+<p>Users configure models for each agent independently. The settings UI exposes these controls (default: API models for planning + local model for batch generation):</p>
+<pre>{
+  "planner": {
+    "provider": "openrouter",
+    "model": "anthropic/claude-sonnet-4",
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "schema_resolver": {
+    "provider": "openrouter",
+    "model": "openai/gpt-4o-mini",
+    "temperature": 0.1,
+    "max_tokens": 1024
+  },
+  "batch_executor": {
+    "provider": "ollama",
+    "model": "gemma3:12b",
+    "temperature": 0.3,
+    "max_tokens": 512,
+    "concurrent_workers": 4,
+    "batch_size": 10
+  },
+  "rag_embedding": {
+    "provider": "local",
+    "model": "fastembed",
+    "dimensions": 384
+  }
+}</pre>
+
+<h2>Recommended Configuration Profiles</h2>
+<table>
+<tr><th>Profile</th><th>Planner</th><th>Schema Resolver</th><th>Batch Executor</th><th>Use Case</th></tr>
+<tr><th>Profile</th><th>Planner</th><th>Schema Resolver</th><th>Batch Executor</th><th>Strategy</th></tr>
+<tr><td><strong>Default</strong> (recommended)</td><td>OpenRouter (Claude Sonnet 4)</td><td>OpenRouter (GPT-4o mini)</td><td>Ollama (Gemma 3 12B)</td><td>API for planning &amp; schema, local model for free batch generation</td></tr>
+<tr><td><strong>Full Local</strong></td><td>Ollama (Qwen2.5 32B)</td><td>Ollama (Qwen2.5 7B)</td><td>Ollama (Qwen2.5 7B)</td><td>100% offline, no API costs</td></tr>
+<tr><td><strong>Cost-Optimized</strong></td><td>OpenRouter (GPT-4o mini)</td><td>OpenRouter (GPT-4o mini)</td><td>Ollama (Gemma 3 12B)</td><td>API for planning only when needed, local for everything else</td></tr>
+<tr><td><strong>Hybrid</strong></td><td>OpenRouter (Claude Sonnet 4)</td><td>OpenRouter (GPT-4o mini)</td><td>Ollama (Gemma 3 12B)</td><td>Strong planner + free local batch execution</td></tr>
+</table>'''
+</table>
+
+<h2>Provider Fallback Chain</h2>
+<p>For each agent, users configure a fallback order. If the primary provider fails, the next in the chain is tried automatically.</p>
+<pre>// Example fallback chain for Batch Executor:
+{
+  "fallback_order": [
+    "ollama",           // Primary: local Gemma (free, private)
+    "opencode",         // Fallback 1: fast cloud inference
+    "openrouter"        // Fallback 2: most reliable cloud API
+  ],
+  "fallback_conditions": {
+    "on_timeout": true,
+    "on_rate_limit": true,
+    "on_provider_error": true,
+    "on_high_latency": { "threshold_ms": 10000 }
+  }
+}</pre>
+
+<h2>Rust Trait for Provider Abstraction</h2>
+<pre>#[async_trait]
+pub trait LlmProvider: Send + Sync {
+    async fn chat(&self, request: ChatRequest) -> Result<ChatResponse>;
+    async fn chat_stream(&self, request: ChatRequest) -> Result<BoxStream<ChatChunk>>;
+    fn name(&self) -> &str;
+    fn supported_models(&self) -> Vec<String>;
+}
+
+// Implemented for each provider:
+pub struct OpenRouterProvider { client: openrouter_api::OpenRouterClient }
+pub struct OpenCodeProvider { client: reqwest::Client, base_url: String }
+pub struct OllamaProvider { client: reqwest::Client, base_url: String }
+pub struct LmStudioProvider { client: reqwest::Client, base_url: String }</pre>
+
+<h2>Provider Configuration UI</h2>
+<p>Users configure providers through a settings dialog with the following fields:</p>
+<ul>
+<li><strong>API Key</strong> — Stored securely (zeroize on drop, encrypted at rest via libSQL encryption)</li>
+<li><strong>Base URL</strong> — Defaults to provider standard, editable for self-hosted instances</li>
+<li><strong>Rate Limit</strong> — Requests per minute (prevents 429s)</li>
+<li><strong>Cost Limit</strong> — Max spend per session/daily/weekly</li>
+<li><strong>Fallback Order</strong> — Drag to reorder provider priority</li>
+</ul>
+
+<div class="footer">
+<p><strong>hagrid</strong> · Model Selection · Working draft · May 2026</p>
+</div>
+</div>
+</body>
+</html>

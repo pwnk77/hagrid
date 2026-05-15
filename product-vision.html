@@ -1,0 +1,81 @@
+     1|<!DOCTYPE html>
+     2|<html lang="en">
+     3|<head>
+     4|<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+     5|<title>hagrid — Product Vision</title>
+     6|<style>
+     7|*{margin:0;padding:0;box-sizing:border-box;}
+     8|:root{--bg:#0a0a0a;--bg2:#111;--card:#1a1a1a;--fg:#e8e8e8;--muted:#666;--amber:#f59e0b;--blue:#60a5fa;--green:#34d399;--border:#2a2a2a;}
+     9|body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;}
+    10|.wrap{max-width:800px;margin:0 auto;padding:40px 20px;}
+    11|h1{font-size:2.2rem;font-weight:800;margin-bottom:4px;}
+    12|h1 span{color:var(--amber)}
+    13|.back{color:var(--blue);text-decoration:none;font-size:0.9rem;display:inline-block;margin-bottom:24px;}
+    14|.back:hover{text-decoration:underline;}
+    15|h2{font-size:1.5rem;font-weight:700;margin:32px 0 12px;color:var(--amber);}
+    16|h3{font-size:1.2rem;font-weight:600;margin:24px 0 10px;color:var(--blue);}
+    17|p{margin-bottom:16px;color:var(--fg);}
+    18|ul{margin:0 0 16px 20px;}
+    19|li{margin-bottom:8px;}
+    20|.highlight{background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(96,165,250,0.08));border:1px solid var(--amber);border-radius:10px;padding:20px;margin:16px 0;}
+    21|.highlight h4{color:var(--amber);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+    22|.footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.85rem;text-align:center;}
+    23|</style>
+    24|</head>
+    25|<body>
+    26|<div class="wrap">
+    27|<a class="back" href="index.html">← Back to hagrid home</a>
+    28|<h1>Product Vision <span>· 01</span></h1>
+    29|
+    30|<h2>The Core Premise</h2>
+    31|<p><strong>hagrid</strong> is a desktop application that reimagines how humans interact with LLMs. Instead of prompting through a chat interface (unstructured linear text), you prompt <strong>through a grid</strong> (structured 2D coordinates). The grid is both the input surface and the output surface — a spreadsheet where every cell can be populated, transformed, or analyzed by an LLM.</p>
+    32|
+    33|<div class="highlight">
+    34|<h4>Structured Prompting Paradigm</h4>
+    35|<p>Instead of: <em>"Generate 50 customer personas with name, industry, pain point, and budget"</em></p>
+    36|<p>You do: Define 4 columns (Name, Industry, Pain Point, Budget), set a <strong>row prompt</strong> like "Generate a B2B SaaS customer from the healthcare industry," and watch 50 rows populate. Then type: <em>"Based on the Industry column, update the Budget column accordingly"</em> — and watch the grid ripple.</p>
+    37|<p style="margin-top:12px"><strong>This is the fundamental shift:</strong> from prompting in linear text to prompting in a 2D coordinate system where cells have relationships, dependencies, and structured semantics.</p>
+    38|</div>
+    39|
+    40|<h2>Two Distinct Workflows</h2>
+<p>hagrid serves two related but distinct flows. The Planner agent detects which one the user intends based on the prompt:</p>
+<ul>
+<li><strong>Generate</strong> — Create new data from scratch. Prompts like "Generate 50 B2B customer personas" produce entirely new rows. No existing data is referenced (beyond column schema). Batch Executor creates new rows in the grid.</li>
+<li><strong>Enrich</strong> — Take existing data and make it more valuable. Prompts like "Based on @Industry, fill @Budget" or "Classify each @Description into @Category" read existing cell values and generate or update the target columns. Existing values are NOT overwritten unless explicitly targeted with @ syntax.</li>
+</ul>
+<p>The Planner distinguishes these by scanning for <strong>@mentions of existing columns</strong>: if the prompt references existing columns as <em>sources</em>, it's enrichment. If it references only new columns or nothing at all, it's generation. This is a prompt-level signal, not a UX toggle — no extra UI needed.</p>
+
+<h2>Updated Target: Data Enrichment</h2>
+<p><strong>Primary use case:</strong> You have existing data (a CSV, a database export, scraped data). You load it into hagrid. Then you use the grid to enrich it — generate new columns based on existing ones, transform values, classify rows, or generate entirely new derivative datasets.</p>
+<p>The grid is optimized for this flow: <strong>load → prompt → enrich → export</strong>. Not for creating data from scratch (though it can do that too), but for taking existing data and making it more valuable through LLM-powered operations.</p>
+
+<h2>Three-Zone Layout</h2>
+    41|<ul>
+    42|<li><strong>Top: Prompt Bar</strong> — Natural language command center. Type grid-level prompts like "Generate 100 rows," "Sort by column B descending," "Based on @Industry update @Budget." The @ syntax lets you reference column names directly.</li>
+    43|<li><strong>Center: The Grid</strong> — Rich interactive table (TanStack Table). Sorting, filtering, column resizing, cell editing, row selection, pagination/virtual scrolling. Cells are color-coded by provenance: green (AI-generated), blue (human-edited), yellow (generating), red (error).</li>
+    44|<li><strong>Left: Context Panel</strong> — Sidebar for unstructured data sources. Drag in PDFs, CSVs, or paste raw text. These become the "context" that informs the LLM when generating grid content. Vector-embedded via libSQL for semantic retrieval.</li>
+    45|</ul>
+    46|
+    47|<h2>Target Users</h2>
+    48|<ul>
+    49|<li><strong>Data teams</strong> — Generate synthetic data for testing, enrichment, classification pipelines</li>
+    50|<li><strong>Product managers</strong> — Bulk customer persona generation, competitive analysis matrices</li>
+    51|<li><strong>Researchers</strong> — Structured data extraction from unstructured sources</li>
+    52|<li><strong>Operations</strong> — Data enrichment, normalization, categorization at scale</li>
+    53|<li><strong>Developers</strong> — API mocking data, test fixtures, configuration generation</li>
+    54|</ul>
+    55|
+    56|<h2>What hagrid Is Not</h2>
+    57|<ul>
+    58|<li>Not a spreadsheet replacement — it's a data <em>generation</em> tool</li>
+    59|<li>Not a chat interface — the grid is the primary interaction mode</li>
+    60|<li>Not a database GUI — data lives in libSQL but the grid is the interface</li>
+    61|<li>Not a no-code platform — it's a power tool for people who work with data</li>
+    62|</ul>
+    63|
+    64|<div class="footer">
+    65|<p><strong>hagrid</strong> · Product Vision · Working draft · May 2026</p>
+    66|</div>
+    67|</div>
+    68|</body>
+    69|</html>

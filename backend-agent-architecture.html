@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hagrid — Backend & Agent Architecture</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#0a0a0a;--bg2:#111;--card:#1a1a1a;--fg:#e8e8e8;--muted:#666;--amber:#f59e0b;--blue:#60a5fa;--green:#34d399;--border:#2a2a2a;}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;}
+.wrap{max-width:800px;margin:0 auto;padding:40px 20px;}
+h1{font-size:2.2rem;font-weight:800;margin-bottom:4px;}
+h1 span{color:var(--blue)}
+.back{color:var(--blue);text-decoration:none;font-size:0.9rem;display:inline-block;margin-bottom:24px;}
+.back:hover{text-decoration:underline;}
+h2{font-size:1.5rem;font-weight:700;margin:32px 0 12px;color:var(--amber);}
+h3{font-size:1.2rem;font-weight:600;margin:24px 0 10px;color:var(--blue);}
+p{margin-bottom:16px;}
+ul{margin:0 0 16px 20px;}
+li{margin-bottom:8px;}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0;font-size:0.78rem;line-height:1.45;color:var(--green);}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.85rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Back to hagrid home</a>
+<h1>Backend &amp; Agent Architecture <span>· 08</span></h1>
+
+<h2>Rust Backend Overview</h2>
+<p>The entire backend runs in-process as a Tauri Rust application. No server process, no sidecars (except optional local LLM). The backend consists of four major subsystems:</p>
+<ul>
+<li><strong>Orchestrator</strong> — Routes prompts, manages execution state, coordinates agents</li>
+<li><strong>Agent Execution Engine</strong> — Three specialized agent pipelines</li>
+<li><strong>LLM Router</strong> — Multi-provider gateway (OpenRouter, OpenCode Go, Ollama, LM Studio) with startup health checks</li>
+<li><strong>Data Layer</strong> — libSQL access, embedding generation, content extraction</li>
+</ul>
+
+<h2>Orchestrator</h2>
+<p>The Orchestrator is a Rust state machine that receives prompts from the frontend and coordinates the agent pipeline.</p>
+<pre>pub struct Orchestrator {
+    agent_pipeline: AgentPipeline,
+    llm_router: LlmRouter,
+    db: Database,
+    active_generations: HashMap<String, GenerationHandle>,
+}
+
+impl Orchestrator {
+    pub async fn handle_generation_request(
+        &self,
+        grid_id: String,
+        prompt: String,
+        user_settings: UserSettings,
+    ) -> Result<GenerationHandle> {
+        // 1. Load grid metadata
+        let grid_meta = self.db.load_grid_metadata(&grid_id).await?;
+        
+        // 2. Classify the prompt
+        let operation = self.classify_operation(&prompt, &grid_meta).await?;
+        
+        // 3. Run the agent pipeline
+        let plan = self.agent_pipeline.execute(
+            operation,
+            grid_meta,
+            prompt,
+            user_settings,
+        ).await?;
+        
+        // 4. Spawn batch execution
+        let handle = self.spawn_batch_executor(plan).await?;
+        
+        Ok(handle)
+    }
+    
+    fn classify_operation(&self, prompt: &str, meta: &GridMetadata) -> Operation {
+        if prompt.contains("generate") || prompt.contains("create") {
+            if prompt.contains('@') {
+                Operation::GenerateWithColumns
+            } else {
+                Operation::Generate
+            }
+        } else if prompt.contains("based on") || prompt.contains("update") {
+            Operation::Transform
+        } else if prompt.contains("classif") || prompt.contains("categoriz") {
+            Operation::Classify
+        } else {
+            Operation::Generate // default
+        }
+    }
+}</pre>
+
+<h2>Agent Execution Engine</h2>
+<p>Three specialized agents run sequentially. Each agent is an LLM call with a specific system prompt and structured output schema.</p>
+<pre>pub struct AgentPipeline {
+    planner: Agent<PlannerInput, PlannerOutput>,
+    schema_resolver: Agent<SchemaInput, SchemaOutput>,
+    batch_executor: BatchExecutor,
+}
+
+pub struct Agent<I, O> {
+    model: String,          // e.g. "anthropic/claude-sonnet-4"
+    system_prompt: String,
+    response_schema: JsonSchema,  // Structured output schema
+    llm_router: LlmRouter,
+}
+
+impl<I: DeserializeOwned, O: Serialize> Agent<I, O> {
+    pub async fn run(&self, input: I) -> Result<O> {
+        let response = self.llm_router
+            .chat_completion()
+            .model(&self.model)
+            .system(&self.system_prompt)
+            .user(serde_json::to_string(&input)?)
+            .response_format(StructuredOutput::JsonSchema {
+                schema: self.response_schema.clone(),
+            })
+            .send()
+            .await?;
+        
+        Ok(serde_json::from_str(&response.content)?)
+    }
+}</pre>
+
+<h2>Batch Executor (Workhorse)</h2>
+<p>The Batch Executor runs in a Tokio async worker pool. It handles parallel LLM calls, retries, streaming, and cost tracking.</p>
+<pre>pub struct BatchExecutor {
+    workers: usize,               // Configurable (default: 5)
+    batch_size: usize,            // Rows per batch (default: 10)
+    max_retries: u32,             // Per-cell retries (default: 3)
+    retry_delay: Duration,        // Exponential backoff base (default: 1s)
+    timeout: Duration,            // Per-LLM-call timeout (default: 30s)
+    llm_router: LlmRouter,
+    app_handle: AppHandle,        // For emitting Tauri events
+}
+
+impl BatchExecutor {
+    pub async fn execute(
+        &self,
+        plan: ResolvedPlan,
+    ) -> Result<BatchSummary> {
+        let total_rows = plan.row_count;
+        let total_batches = (total_rows + self.batch_size - 1) / self.batch_size;
+        
+        for batch_idx in 0..total_batches {
+            let start_row = batch_idx * self.batch_size;
+            let end_row = (start_row + self.batch_size).min(total_rows);
+            
+            // Process batch rows concurrently
+            let results: Vec<CellResult> = futures::future::join_all(
+                (start_row..end_row).map(|row_index| {
+                    self.process_row(row_index, &plan)
+                })
+            ).await;
+            
+            // Persist batch results
+            self.persist_batch(results).await?;
+            
+            // Emit batch progress
+            self.emit_batch_progress(batch_idx, total_batches).await;
+        }
+        
+        Ok(BatchSummary { total_cells, total_cost, total_tokens })
+    }
+    
+    async fn process_row(&self, row_index: usize, plan: &ResolvedPlan) -> CellResult {
+        // For each column in the plan, make an LLM call
+        // In parallel within the row (or sequential if dependencies exist)
+        let mut row_values = Vec::new();
+        
+        for column in &plan.columns {
+            if let Some(dep_col) = &column.depends_on {
+                // Wait for dependency to resolve first
+                let dep_value = row_values.iter()
+                    .find(|v: &&CellResult| v.column_id == *dep_col)
+                    .ok_or("Dependency not found")?;
+                // Build prompt with dependency context
+            }
+            
+            let cell_prompt = self.assemble_cell_prompt(row_index, column, &row_values, plan);
+            
+            let value = self.call_llm_with_retry(&cell_prompt).await?;
+            
+            // Emit individual cell update via Tauri event
+            self.app_handle.emit("cell_update", CellUpdate {
+                grid_id: plan.grid_id,
+                row_index,
+                column_id: column.id,
+                value: value.clone(),
+                status: "ai_done",
+                token_cost: token_cost,
+            })?;
+            
+            row_values.push(CellResult { column_id: column.id, value });
+        }
+        
+        Ok(row_values)
+    }
+    
+    async fn call_llm_with_retry(&self, prompt: &str) -> Result<String> {
+        let mut last_error = None;
+        for attempt in 0..self.max_retries {
+            match self.llm_router
+                .chat_completion()
+                .model(&plan.batch_model)
+                .user(prompt)
+                .max_tokens(500)
+                .temperature(0.3)
+                .timeout(self.timeout)
+                .send()
+                .await
+            {
+                Ok(response) => return Ok(parse_cell_value(response.content)),
+                Err(e) => {
+                    last_error = Some(e);
+                    tokio::time::sleep(self.retry_delay * 2u32.pow(attempt)).await;
+                }
+            }
+        }
+        Err(last_error.unwrap())
+    }
+}</pre>
+
+<h2>LLM Router</h2>
+<p>The router abstracts over multiple providers, allowing per-agent model configuration.</p>
+<pre>pub struct LlmRouter {
+    openrouter: Option<OpenRouterClient>,
+    opencode: Option<OpenCodeClient>,
+    ollama: Option<OllamaClient>,
+    lm_studio: Option<LmStudioClient>,
+    active_provider: Provider,
+}
+
+impl LlmRouter {
+    pub async fn chat_completion(&self) -> RequestBuilder {
+        match self.active_provider {
+            Provider::OpenRouter => self.openrouter.chat_completion(),
+            Provider::OpenCode => self.opencode.chat_completion(),
+            Provider::Ollama => self.ollama.chat_completion(),
+            Provider::LmStudio => self.lm_studio.chat_completion(),
+        }
+    }
+    
+    pub async fn with_fallback(&self, model: &str) -> Result<Response> {
+        // Try primary first, then fallback chain
+        for provider in &self.provider_order {
+            match provider.chat_completion().model(model).send().await {
+                Ok(resp) => return Ok(resp),
+                Err(_) => continue,
+            }
+        }
+        Err(Error::AllProvidersFailed)
+    }
+}</pre>
+
+<h3>Startup Health Checks</h3>
+<p>Before accepting any generation request, the app runs a health check for each configured provider:</p>
+<pre>// Performed during app startup, before the first prompt is accepted
+pub async fn check_provider_health(&self) -> Vec<ProviderHealth> {
+    let mut results = Vec::new();
+    
+    // Ollama: check /api/version (Rust headless, fast)
+    if let Some(ollama) = &self.ollama {
+        let healthy = reqwest::get(format!("{}/api/version", ollama.base_url))
+            .await
+            .map(|r| r.status().is_success())
+            .unwrap_or(false);
+        results.push(ProviderHealth {
+            provider: "ollama".into(),
+            healthy,
+            message: if healthy { "ready".into() } else {
+                "Ollama not running — start with 'ollama serve' and pull gemma3:12b".into()
+            },
+        });
+    }
+    
+    // OpenRouter: lightweight /v1/models ping (no auth needed for health)
+    if let Some(_or) = &self.openrouter {
+        let healthy = reqwest::get("https://openrouter.ai/api/v1/models?limit=1")
+            .await
+            .map(|r| r.status().is_success())
+            .unwrap_or(false);
+        results.push(ProviderHealth {
+            provider: "openrouter".into(),
+            healthy,
+            message: if healthy { "ready".into() } else { "offline".into() },
+        });
+    }
+    
+    results
+}</pre>
+<p>The health check results are displayed in the status bar at the bottom of the app. If Ollama is down when the Batch Executor needs it, the user sees a clear, actionable error: <em>"Ollama not running — start with 'ollama serve' and pull gemma3:12b"</em> instead of a cryptic connection refused after 3 retries.</p>
+
+<h2>Streaming Architecture</h2>
+<p>Cells stream into the grid in real-time via Tauri's event system:</p>
+<pre>// Rust → TypeScript event flow:
+//
+// 1. Batch Executor completes a cell
+// 2. Rust emits: app_handle.emit("cell_update", payload)
+// 3. Tauri IPC delivers to frontend
+// 4. React listener calls table.updateData() to update the specific row
+// 5. TanStack Table re-renders that row
+
+// TypeScript listener:
+listen<CellUpdatePayload>("cell_update", (event) => {
+    const { rowIndex, columnId, value, status } = event.payload;
+    setData(prev => prev.map((row, i) =>
+        i === rowIndex ? { ...row, [columnId]: value, _status: status } : row
+    ));
+});</pre>
+
+<div class="footer">
+<p><strong>hagrid</strong> · Backend & Agent Architecture · Working draft · May 2026</p>
+</div>
+</div>
+</body>
+</html>

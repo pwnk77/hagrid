@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hagrid — Project Kanban</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#0a0a0a;--bg2:#111;--card:#1a1a1a;--fg:#e8e8e8;--muted:#666;--amber:#f59e0b;--blue:#60a5fa;--green:#34d399;--red:#f87171;--border:#2a2a2a;}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 20px;}
+h1{font-size:2.2rem;font-weight:800;margin-bottom:4px;}
+h1 span{color:var(--amber)}
+.sub{color:var(--muted);margin-bottom:32px;}
+h2{font-size:1.2rem;font-weight:700;margin:32px 0 16px;color:var(--amber);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border);padding-bottom:8px;}
+.kanban{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0;}
+@media(min-width:800px){.kanban{grid-template-columns:repeat(3,1fr);}}
+.column{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;min-height:120px;}
+.column h3{font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid;display:flex;justify-content:space-between;}
+.col-todo h3{color:var(--muted);border-color:var(--muted);}
+.col-doing h3{color:var(--amber);border-color:var(--amber);}
+.col-done h3{color:var(--green);border-color:var(--green);}
+.count{color:var(--muted);font-size:0.7rem;background:var(--bg2);padding:0 6px;border-radius:4px;}
+.ticket{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:6px;font-size:0.8rem;}
+.ticket .phase{font-size:0.65rem;color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:0.3px;}
+.ticket .title{font-weight:600;margin:2px 0;}
+.ticket .desc{color:var(--muted);font-size:0.75rem;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.85rem;background:var(--card);border-radius:8px;overflow:hidden;border:1px solid var(--border);}
+th{background:rgba(245,158,11,0.15);color:var(--amber);padding:10px;text-align:left;font-weight:600;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;}
+td{padding:10px;border-bottom:1px solid var(--border);}
+.footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.85rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>hagrid <span>· Kanban</span></h1>
+<p class="sub">20 tickets across 6 phases · Last updated May 14, 2026 · <a style="color:var(--blue)" href="https://github.com/pwnk77/pwnsters-mind/tree/main/hagrid">pwnsters-mind/hagrid</a></p>
+
+<div class="kanban">
+<div class="column col-todo">
+<h3>📋 To Do <span class="count">18</span></h3>
+<div class="ticket"><div class="phase">P0 · Foundation</div><div class="title">Tauri 2.0 + React 19 scaffold + libSQL init</div><div class="desc">Project skeleton, database schema, CI setup</div></div>
+<div class="ticket"><div class="phase">P0 · Foundation</div><div class="title">TanStack Table integration + dark theme UI</div><div class="desc">Headless table with custom cell rendering, status colors, keyboard nav</div></div>
+<div class="ticket"><div class="phase">P0 · Foundation</div><div class="title">Tauri IPC: load_grid, save_cell, list_projects</div><div class="desc">Basic command surface between React frontend and Rust backend</div></div>
+<div class="ticket"><div class="phase">P1 · Single-Cell</div><div class="title">OpenRouter Rust client (openrouter_api crate)</div><div class="desc">Wire up LLM provider, structured output support, fallback chain</div></div>
+<div class="ticket"><div class="phase">P1 · Single-Cell</div><div class="title">Single-cell LLM generation + cell context menu</div><div class="desc">Right-click → "Generate with AI", first cell value appears</div></div>
+<div class="ticket"><div class="phase">P1 · Single-Cell</div><div class="title">Cell status tracking</div><div class="desc">5 states: empty → generating → ai_done | human_edit | error. Provenance colors.</div></div>
+<div class="ticket"><div class="phase">P2 · Multi-Cell</div><div class="title">@mention parser for column references</div><div class="desc">Client-side autocomplete + server-side parse. @Industry → column binding.</div></div>
+<div class="ticket"><div class="phase">P2 · Multi-Cell</div><div class="title">Planner agent (Claude Sonnet 4)</div><div class="desc">Receives prompt + schema map, returns structured execution plan</div></div>
+<div class="ticket"><div class="phase">P2 · Multi-Cell</div><div class="title">Schema Resolver agent (GPT-4o mini)</div><div class="desc">Validates plan, infers column types, generates per-cell prompt templates</div></div>
+<div class="ticket"><div class="phase">P2 · Multi-Cell</div><div class="title">Batch Executor (Tokio + local Gemma via Ollama)</div><div class="desc">Worker pool, parallel local LLM calls, retry logic, cost tracking</div></div>
+<div class="ticket"><div class="phase">P2 · Multi-Cell</div><div class="title">Streaming cell updates</div><div class="desc">Tauri events → React setState → TanStack re-render in real-time</div></div>
+<div class="ticket"><div class="phase">P3 · Enrichment</div><div class="title">Context panel (file drop, URL, paste)</div><div class="desc">Left sidebar for context sources. PDF/CSV/TXT extraction.</div></div>
+<div class="ticket"><div class="phase">P3 · Enrichment</div><div class="title">Vector embeddings + pre-pass RAG injection</div><div class="desc">libSQL vector store, context chunking, semantic retrieval → inject into cell prompts before generation</div></div>
+<div class="ticket"><div class="phase">P3 · Enrichment</div><div class="title">Data enrichment pipeline</div><div class="desc">Load → prompt → enrich → export. The core workflow end-to-end.</div></div>
+<div class="ticket"><div class="phase">P4 · Polish</div><div class="title">Export: CSV, JSON, Excel</div><div class="desc">rust_xlsxwriter for formatted .xlsx, csv crate for CSV</div></div>
+<div class="ticket"><div class="phase">P4 · Polish</div><div class="title">Cost tracking dashboard</div><div class="desc">Real-time token/$ counter per grid, column, session</div></div>
+<div class="ticket"><div class="phase">P3 · Enrichment</div><div class="title">Prompt history (Up/Down to cycle)</div><div class="desc">Persist last 50 prompts per project. Allows tweak-and-re-run without retyping.</div></div>
+<div class="ticket"><div class="phase">P4 · Polish</div><div class="title">Ollama provider integration</div><div class="desc">Local model support via localhost:11434/v1, fully offline</div></div>
+<div class="ticket"><div class="phase">P5 · Advanced</div><div class="title">Dependency graph + stale cell cascade</div><div class="desc">Visual dependency indicators, cascade regeneration when source cells change</div></div>
+</div>
+
+<div class="column col-doing">
+<h3>⚡ Doing <span class="count">2</span></h3>
+<div class="ticket"><div class="phase">Docs</div><div class="title">Product docs published to pwnsters-mind/hagrid</div><div class="desc">13 HTML files covering vision, architecture, schema, UI, agents, models, kanban</div></div>
+<div class="ticket"><div class="phase">Decisions</div><div class="title">Core architecture locked: TanStack, OpenRouter, Ollama (Gemma local for batch)</div><div class="desc">Planner/Schema via API, Batch via local model. Pre-pass RAG (no quality scorer). TanStack Table MIT license.</div></div>
+</div>
+
+<div class="column col-done">
+<h3>✅ Done <span class="count">0</span></h3>
+<p style="color:var(--muted);font-size:0.85rem;text-align:center;margin-top:20px;">Start with Phase 0</p>
+</div>
+</div>
+
+<h2>🗺️ Phase Roadmap</h2>
+<table>
+<tr><th>Phase</th><th>Tickets</th><th>Focus</th><th>Timeline</th></tr>
+<tr><td><strong>P0</strong></td><td>3</td><td>Tauri scaffold, libSQL, TanStack Table, dark theme</td><td>Week 1</td></tr>
+<tr><td><strong>P1</strong></td><td>3</td><td>OpenRouter client, single-cell generation, cell status</td><td>Weeks 2-3</td></tr>
+<tr><td><strong>P2</strong></td><td>5</td><td>@mentions, Planner→Schema→Batch pipeline, streaming</td><td>Weeks 4-6</td></tr>
+<tr><td><strong>P3</strong></td><td>4</td><td>Context panel, RAG, enrichment workflow, prompt history</td><td>Weeks 7-9</td></tr>
+<tr><td><strong>P4</strong></td><td>3</td><td>Export, cost tracking, Ollama local models</td><td>Weeks 10-12</td></tr>
+<tr><td><strong>P5</strong></td><td>2</td><td>Dependency graph, stale cell cascade</td><td>Weeks 13-16</td></tr>
+</table>
+
+<div class="footer">
+<p><strong>hagrid</strong> · 20 tickets · May 14, 2026</p>
+</div>
+</div>
+</body>
+</html>

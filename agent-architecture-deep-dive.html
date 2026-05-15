@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hagrid — Agent Architecture: Deep Dive</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#0a0a0a;--bg2:#111;--card:#1a1a1a;--fg:#e8e8e8;--muted:#666;--amber:#f59e0b;--blue:#60a5fa;--green:#34d399;--red:#f87171;--border:#2a2a2a;}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;}
+.wrap{max-width:800px;margin:0 auto;padding:40px 20px;}
+h1{font-size:2.2rem;font-weight:800;margin-bottom:4px;}
+h1 span{color:var(--amber)}
+.back{color:var(--blue);text-decoration:none;font-size:0.9rem;display:inline-block;margin-bottom:24px;}
+.back:hover{text-decoration:underline;}
+h2{font-size:1.5rem;font-weight:700;margin:36px 0 12px;color:var(--amber);border-bottom:1px solid var(--border);padding-bottom:8px;}
+h3{font-size:1.2rem;font-weight:600;margin:24px 0 10px;color:var(--blue);}
+h4{font-size:1rem;font-weight:600;margin:18px 0 8px;color:var(--green);}
+p{margin-bottom:16px;}
+ul{margin:0 0 16px 20px;}
+li{margin-bottom:8px;}
+ol{margin:0 0 16px 20px;}
+ol li{margin-bottom:8px;}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0;font-size:0.78rem;line-height:1.45;color:var(--green);}
+pre.flow{color:var(--blue);border-left:3px solid var(--blue);}
+.highlight{background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(96,165,250,0.08));border:1px solid var(--amber);border-radius:10px;padding:20px;margin:16px 0;}
+.highlight h4{color:var(--amber);margin:0 0 8px;}
+.flow-chart{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;margin:16px 0;font-family:monospace;font-size:0.85rem;line-height:1.6;color:var(--fg);}
+.flow-chart .step{color:var(--amber);font-weight:600;}
+.flow-chart .data{color:var(--blue);}
+.flow-chart .action{color:var(--green);}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.85rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Back to hagrid home</a>
+<h1>Agent Architecture: Deep Dive <span>· 10</span></h1>
+<p>The complete pipeline from user prompt to populated grid cells. This document covers the schema map, @mentions, plan generation, prompt construction, SQL generation, sub-agent delegation, async parallel execution, and pre-pass RAG context injection.</p>
+
+<h2>Overview: The Parent Agent Pipeline</h2>
+<div class="flow-chart">
+┌─────────────────────────────────────────────────────────┐
+│                     USER PROMPT                          │
+│  "Based on @Industry generate a @CompanyName and        │
+│   @EstimatedBudget for 50 B2B SaaS companies"           │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│ <span class="step">STEP 1: PARSE PROMPT</span>                                  │
+│  • Extract @mentions: @Industry, @CompanyName,           │
+│    @EstimatedBudget                                      │
+│  • Detect operation: generate                            │
+│  • Detect quantity: 50                                   │
+│  • Detect constraint: B2B SaaS                           │
+│  • Load schema map from libSQL                           │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│ <span class="step">STEP 2: SCHEMA MAP & TABLE METADATA</span>                    │
+│  • @Industry → exists? type: string. 5 unique values.   │
+│  • @CompanyName → new column. infer: string.            │
+│  • @EstimatedBudget → new column. infer: number.        │
+│  • Load existing row context from database               │
+│  • Load context sources from vector store                │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│ <span class="step">STEP 3: PLANNER AGENT (Claude Sonnet 4)</span>                │
+│  • Receives: parsed_prompt, schema_map, existing_data    │
+│  • Creates structured plan with operation breakdown      │
+│  • Determines: independent rows (parallel safe) or       │
+│    sequential (each row depends on previous)             │
+│  • Selects batch strategy                                │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│ <span class="step">STEP 4: PROMPT WRITER</span>                                   │
+│  • For each column, writes a cell-level prompt template │
+│  • Injects row context via template variables            │
+│  • Injects RAG context chunks if available               │
+│  • Configures structured output format per cell type     │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│ <span class="step">STEP 5: SQL GENERATOR (Optional)</span>                         │
+│  • If operations need DB queries (filter, search,        │
+│    aggregate existing data), generates SQL               │
+│  • Executes against libSQL                               │
+│  • Returns result sets to inform generation              │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│ <span class="step">STEP 6: SUB-AGENT DISPATCH</span>                              │
+│  • Each row becomes a task for a sub-agent               │
+│  • Independent rows → parallel dispatch                  │
+│  • Dependent rows → sequential with pipeline             │
+│  • Each sub-agent: cell_prompt → LLM call → parse        │
+│  • Results stream back via Tauri events                  │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│ <span class="step">STEP 7: ASYNC AGGREGATION</span>                               │
+│  • Collect sub-agent results                            │
+│  • Write to libSQL (cells table)                         │
+│  • Update grid metadata (row_count, column_count)        │
+│  • Log to generation_log                                 │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│ <span class="step">STEP 8: CONTEXT INJECTION & GENERATION</span>                    │
+│  • Context chunks are injected into cell prompts         │
+│    during Step 4 (Prompt Writer) — before generation     │
+│  • Each cell gets 3-5 relevant chunks as reference       │
+│  • No post-generation quality pass needed               │
+│  • Batch Executor streams correct cells on first try    │
+└─────────────────────────────────────────────────────────┘
+</div>
+
+<h2>Step 1: Prompt Parsing</h2>
+<p>When the user types a prompt in the prompt bar, the frontend sends it to the Rust backend via Tauri IPC. The Parsing Engine (rule-based, not an LLM call) extracts structured components.</p>
+
+<pre>// Rust struct for parsed prompt
+pub struct ParsedPrompt {
+    pub raw: String,
+    pub mentions: Vec<ColumnMention>,      // @Industry, @CompanyName
+    pub operation: PromptOperation,         // generate, transform, enrich, classify
+    pub quantity: Option<usize>,            // "50" rows
+    pub constraints: Vec<String>,           // "B2B SaaS", "healthcare"
+    pub dependencies: Vec<ColumnDependency>,// @CompanyName depends on @Industry
+    pub has_sql: bool,                      // Does prompt need a DB query?
+}
+
+pub struct ColumnMention {
+    pub name: String,                        // "Industry"
+    pub is_source: bool,                     // existing column (input)
+    pub is_target: bool,                     // new or existing column (output)
+    pub is_new: bool,                        // column doesn't exist yet
+}
+
+// Example parse result for:
+// "Based on @Industry generate a @CompanyName and @EstimatedBudget"
+{
+  "mentions": [
+    { "name": "Industry", "is_source": true, "is_target": false, "is_new": false },
+    { "name": "CompanyName", "is_source": false, "is_target": true, "is_new": true },
+    { "name": "EstimatedBudget", "is_source": false, "is_target": true, "is_new": true }
+  ],
+  "operation": "generate",
+  "quantity": 0,                                   // not specified, use all
+  "constraints": [],
+  "dependencies": [
+    { "source": "Industry", "target": "CompanyName" },
+    { "source": "Industry", "target": "EstimatedBudget" }
+  ]
+}</pre>
+
+<p><strong>Frontend @mention UX:</strong> As the user types <code>@</code> in the prompt bar, a dropdown appears showing all existing column names. Selecting one inserts a highlighted token. Typing a new name (not in the list) creates a new column reference — the Schema Resolver will infer its type.</p>
+
+<h2>Step 2: Schema Map &amp; Table Metadata</h2>
+<p>The Schema Map is the complete picture of the current grid state, loaded from libSQL and provided to the Planner agent and Schema Resolver.</p>
+
+<pre>// The complete schema map given to the Planner
+pub struct SchemaMap {
+    pub grid_id: String,
+    pub grid_name: String,
+    pub row_count: usize,
+    pub columns: Vec<ColumnInfo>,
+    pub existing_context_sources: Vec<ContextSummary>,
+    pub recent_generations: Vec<GenerationSummary>,
+}
+
+pub struct ColumnInfo {
+    pub id: String,
+    pub name: String,
+    pub col_type: String,          // string | number | boolean | enum | date
+    pub unique_values: usize,      // For enum detection
+    pub sample_values: Vec<String>,// First 3 values for context
+    pub null_count: usize,         // How many cells are empty
+    pub status_distribution: HashMap<String, usize>, // { "ai_done": 30, "empty": 20 }
+    pub depends_on: Vec<String>,   // Column IDs this column depends on
+    pub generation_prompt: Option<String>,
+}
+
+// Database query to build schema map:
+// SELECT * FROM columns WHERE grid_id = ? ORDER BY display_order;
+// SELECT row_index, column_id, value, status FROM cells
+//   WHERE grid_id = ? AND row_index IN (0, 1, 2)
+//   ORDER BY row_index, column_id;</pre>
+
+<h2>Step 3: Planner Agent</h2>
+<p>The Planner agent receives the parsed prompt + schema map and produces a structured execution plan. This is the highest-reasoning step and uses the most capable model.</p>
+
+<pre>// System prompt (concise):
+" You are the Planner agent for hagrid, a structured data generation grid.
+  Your job is to analyze the user's prompt against the current grid schema
+  and produce a detailed execution plan.
+
+  RULES:
+  - @mentions refer to column names (existing or new).
+  - If @Industry is a source and @CompanyName is a target, generate per row.
+  - Batch strategies:
+    * 'independent' — rows don't depend on each other (generate in parallel)
+    * 'sequential' — each row builds on previous row (generate in order)
+    * 'column_wise' — generate entire column at once (efficient for simple)
+  - Estimate token cost per cell before committing to a plan.
+  - If quantity is specified (e.g. '50 rows'), use it. Otherwise use existing row count. "
+
+// Planner output:
+{
+  "operation": "generate",
+  "overall_strategy": "independent",
+  "rows_to_generate": 50,
+  "columns": [
+    {
+      "name": "CompanyName",
+      "col_type": "string",
+      "generation_prompt": "Generate a realistic B2B SaaS company name in the {Industry} industry",
+      "depends_on": ["Industry"],
+      "batchable": true,
+      "estimated_tokens_per_cell": 30
+    },
+    {
+      "name": "EstimatedBudget",
+      "col_type": "number",
+      "generation_prompt": "Based on the company in {CompanyName} and industry {Industry}, estimate annual software budget in USD. Return only the number.",
+      "depends_on": ["Industry", "CompanyName"],
+      "batchable": true,
+      "estimated_tokens_per_cell": 50
+    }
+  ],
+  "batch_strategy": {
+    "type": "parallel_rows",
+    "batch_size": 10,
+    "concurrency": 5,
+    "estimated_total_tokens": 4000,
+    "estimated_cost_usd": 0.12
+  },
+  "needs_sql": false,
+  "needs_rag": true,
+  "rag_query": "B2B SaaS company characteristics, budget ranges by industry",
+  "explanatory_note": "50 independent rows with 2 new columns. Industry exists with 5 unique values. Rows are independent so parallel execution is safe."
+}</pre>
+
+<h2>Step 4: Prompt Writer</h2>
+<p>The Prompt Writer takes the Planner's column definitions and generates concrete per-cell prompts. This is done in Rust (not an LLM call) — it's template interpolation with context injection. This is also where RAG happens: if the user has provided context sources, the Prompt Writer fetches relevant chunks from the vector store and injects them into each cell prompt as reference material <strong>before</strong> the Batch Executor makes a single LLM call.</p>
+
+<pre>// Rust PromptWriter
+pub struct PromptWriter {
+    row_context_max_chars: usize,  // Truncate context to avoid token overflow
+    rag_enabled: bool,
+    vector_store: VectorStore,
+}
+
+impl PromptWriter {
+    pub fn build_cell_prompt(
+        &self,
+        row_index: usize,
+        column: &ColumnPlan,
+        row_values: &HashMap<String, String>,  // Already-generated column values
+        context_chunks: &[ContextChunk],       // From RAG step
+    ) -> String {
+        // 1. Build system prompt
+        let mut system = String::from("You are generating structured data. Respond with ONLY the value, no explanation.");
+        if !context_chunks.is_empty() {
+            system.push_str("\n\nReference context:\n");
+            for chunk in context_chunks {
+                system.push_str(&format!("- {}\n", chunk.text));
+            }
+        }
+        
+        // 2. Build user prompt with row context
+        let mut user = format!("Row {} context:\n", row_index);
+        for (col_name, value) in row_values {
+            user.push_str(&format!("  - {}: {}\n", col_name, value));
+        }
+        
+        // 3. Add generation instruction
+        let prompt = column.generation_prompt
+            .replace("{Industry}", row_values.get("Industry").unwrap_or(&"unknown"));
+        user.push_str(&format!("\nTask: {}", prompt));
+        
+        format!("System: {}\n\nUser: {}", system, user)
+    }
+    
+    pub async fn fetch_rag_context(
+        &self,
+        plan: &PlannerOutput,
+    ) -> Vec<ContextChunk> {
+        if !self.rag_enabled || !plan.needs_rag {
+            return vec![];
+        }
+        // Search vector store with the rag_query
+        self.vector_store
+            .search(&plan.rag_query, 5) // top 5 chunks
+            .await
+            .unwrap_or_default()
+    }
+}</pre>
+
+<p><strong>Cell prompt example (fully assembled):</strong></p>
+<pre>System: You are generating structured data. Respond with ONLY the value,
+no explanation.
+
+Reference context:
+- Enterprise SaaS companies typically spend 2-5% of revenue on tools
+- Healthcare IT budgets average $3-8M annually for mid-market
+- B2B SaaS valuation multiples are 5-10x ARR in 2026
+
+User:
+Row 5 context:
+  - Industry: Healthcare
+  - CompanySize: Enterprise
+
+Task: Based on the company in CompanyName and industry Healthcare,
+estimate annual software budget in USD. Return only the number.</pre>
+
+<h2>Step 5: SQL Generator (Optional)</h2>
+<p>Some prompts require querying the database before generation can proceed. The SQL Generator handles these cases.</p>
+
+<pre>// When does hagrid generate SQL?
+// 1. "Find rows where Budget > 100000 and flag them in @HighValue"
+// 2. "Group by Industry and show count in @IndustryCount"
+// 3. "Get the average Budget by Industry and put in @AvgBudgetByIndustry"
+
+pub struct SqlGenerator {
+    db: Database,
+}
+
+impl SqlGenerator {
+    pub async fn generate_and_execute(
+        &self,
+        plan: &PlannerOutput,
+    ) -> Result<SqlResults> {
+        // For simple operations, use templated SQL:
+        // "Find rows where {condition}" → SELECT row_index FROM cells
+        //   WHERE column_id = ? AND CAST(value AS REAL) > ?
+        
+        // For complex operations, use an LLM to generate SQL:
+        if plan.needs_complex_sql {
+            let sql = self.llm_generate_sql(plan).await?;
+            let results = self.db.execute(&sql).await?;
+            return Ok(SqlResults { sql, results });
+        }
+        
+        Ok(SqlResults::empty())
+    }
+    
+    async fn llm_generate_sql(&self, plan: &PlannerOutput) -> Result<String> {
+        // Use a small model (GPT-4o mini) to generate SQL from NL
+        let prompt = format!(
+            "Given a database with tables: columns(id, name, col_type, grid_id), \
+             cells(grid_id, row_index, column_id, value, status), \
+             generate SQL for: {}",
+            plan.sql_description
+        );
+        // Call LLM, validate SQL, return
+    }
+}</pre>
+
+<h2>Step 6: Sub-Agent Dispatch</h2>
+<p>The plan is executed by dispatching sub-agents — one per row or per batch. Each sub-agent is an LLM call with the assembled cell prompt.</p>
+
+<pre>// Sub-agent task
+pub struct SubAgentTask {
+    pub task_id: String,           // UUID
+    pub row_index: usize,
+    pub columns: Vec<ColumnPlan>,  // Columns to generate in this task
+    pub cell_prompts: Vec<String>, // Pre-assembled prompts
+    pub dependency_order: Vec<usize>, // Column execution order (respects deps)
+}
+
+// Sub-agent result
+pub struct SubAgentResult {
+    pub task_id: String,
+    pub row_index: usize,
+    pub cells: Vec<CellValue>,
+    pub token_usage: TokenUsage,
+    pub duration_ms: u64,
+    pub error: Option<String>,
+}
+
+// Dispatch logic
+pub async fn dispatch_sub_agents(
+    plan: &ResolvedPlan,
+    executor: &BatchExecutor,
+) -> Vec<SubAgentResult> {
+    let tasks: Vec<SubAgentTask> = (0..plan.row_count)
+        .map(|row_index| create_task(row_index, plan))
+        .collect();
+    
+    // Independent rows → join_all (parallel)
+    // Sequential rows → chain futures (sequential)
+    match plan.strategy {
+        BatchStrategy::Independent => {
+            futures::future::join_all(
+                tasks.into_iter().map(|task| {
+                    execute_sub_agent(task, executor)
+                })
+            ).await
+        }
+        BatchStrategy::Sequential => {
+            let mut results = Vec::new();
+            for task in tasks {
+                results.push(execute_sub_agent(task, executor).await);
+            }
+            results
+        }
+        BatchStrategy::ColumnWise => {
+            // Generate entire column at once (single LLM call with all rows)
+            execute_column_wise(plan, executor).await
+        }
+    }
+}
+
+async fn execute_sub_agent(
+    task: SubAgentTask,
+    executor: &BatchExecutor,
+) -> SubAgentResult {
+    let start = Instant::now();
+    let mut cells = Vec::new();
+    let mut total_tokens = 0;
+    
+    // Process columns in dependency order
+    for col_idx in &task.dependency_order {
+        let prompt = &task.cell_prompts[*col_idx];
+        let response = executor.call_llm_with_retry(prompt).await;
+        
+        match response {
+            Ok(value) => {
+                cells.push(CellValue {
+                    column_id: task.columns[*col_idx].id.clone(),
+                    value,
+                });
+                // Emit streaming update
+                executor.emit_cell_update(
+                    task.row_index,
+                    &task.columns[*col_idx].id,
+                    &value,
+                    "ai_done",
+                ).await;
+            }
+            Err(e) => {
+                executor.emit_cell_update(
+                    task.row_index,
+                    &task.columns[*col_idx].id,
+                    "",
+                    "error",
+                ).await;
+                return SubAgentResult {
+                    task_id: task.task_id,
+                    row_index: task.row_index,
+                    cells,
+                    error: Some(e.to_string()),
+                    ..Default::default()
+                };
+            }
+        }
+    }
+    
+    SubAgentResult {
+        task_id: task.task_id,
+        row_index: task.row_index,
+        cells,
+        duration_ms: start.elapsed().as_millis() as u64,
+        ..Default::default()
+    }
+}</pre>
+
+<h2>Step 7: Async Aggregation</h2>
+<p>As sub-agents complete, their results are collected, validated, and persisted.</p>
+
+<pre>// Collection logic in Orchestrator
+pub async fn collect_and_persist(
+    &self,
+    grid_id: &str,
+    results: Vec<SubAgentResult>,
+) -> Result<GenerationSummary> {
+    let mut total_cells = 0;
+    let mut total_cost = 0.0;
+    let mut total_tokens = 0;
+    let mut errors = 0;
+    
+    for result in &results {
+        for cell in &result.cells {
+            // Validate cell value against column type
+            let validated = self.validate_cell(cell).await?;
+            
+            // Write to libSQL
+            self.db.execute(
+                "INSERT INTO cells (id, grid_id, row_index, column_id, value, status, source, via, cost_usd, token_count)
+                 VALUES (?, ?, ?, ?, ?, 'ai_done', 'ai', 'batch_executor', ?, ?)
+                 ON CONFLICT(grid_id, row_index, column_id) DO UPDATE
+                 SET value = excluded.value, status = 'ai_done', source = 'ai',
+                     cost_usd = excluded.cost_usd, token_count = excluded.token_count",
+                params![
+                    uuid(), grid_id, result.row_index, cell.column_id,
+                    cell.value, cell.token_cost, cell.token_count
+                ]
+            ).await?;
+            
+            total_cells += 1;
+            total_cost += cell.token_cost.unwrap_or(0.0);
+            total_tokens += cell.token_count.unwrap_or(0);
+        }
+        
+        if result.error.is_some() {
+            errors += 1;
+        }
+    }
+    
+    // Log the generation
+    self.log_generation(grid_id, total_cells, total_cost, total_tokens, errors).await;
+    
+    Ok(GenerationSummary {
+        total_cells,
+        total_cost,
+        total_tokens,
+        errors,
+        duration_ms: /* compute */,
+    })
+}</pre>
+
+<h3>Partial Row Error Semantics</h3>
+<p>When a 4-column row has 3 cells green and 1 red, the row is considered <strong>partially complete</strong>. The green cells are streamed and persisted normally. The errored cell shows a red status with the error message on hover. The generation_log records the row as <code>partial</code>, listing the errored column IDs in <code>error_message</code>. Users can:</p>
+<ul>
+<li><strong>Regenerate the single cell</strong> — Right-click → "Regenerate" retries only the errored cell (with existing row values as context)</li>
+<li><strong>Export with gaps</strong> — The errored cell exports as <code>null</code>/empty with a warning flag in the export metadata</li>
+<li><strong>Bulk retry</strong> — "Retry errors" button on the generation status panel re-dispatches only errored cells across all rows</li>
+</ul>
+<p>The orchestrator's <code>collect_and_persist</code> method never blocks successful cells waiting for errored ones. A row is never reverted — partial results are always preserved.</p>
+
+<h2>Step 8: Pre-pass Context Injection</h2>
+<p>Context injection happens <strong>before</strong> generation, not after. During Step 4 (Prompt Writer), the system fetches relevant context chunks from the vector store and injects them directly into the cell prompt template. This means the generating LLM has reference material from the start — no second pass needed.</p>
+
+<pre>// Context injection happens inside PromptWriter::build_cell_prompt()
+// (see Step 4 above for the full code)
+
+// The Prompt Writer's fetch_rag_context() runs during prompt assembly:
+pub async fn build_cell_prompt(
+    &self,
+    row_index: usize,
+    column: &amp;ColumnPlan,
+    row_values: &amp;HashMap&lt;String, String&gt;,
+) -> String {
+    // 1. Fetch RAG context if available
+    let context_chunks = if self.rag_enabled {
+        self.fetch_rag_context(&amp;column.generation_query).await
+            .unwrap_or_default()
+    } else {
+        vec![]
+    };
+    
+    // 2. Build system prompt with context
+    let mut system = String::from(
+        "You are generating structured data. Respond with ONLY the value, no explanation."
+    );
+    if !context_chunks.is_empty() {
+        system.push_str("\n\nReference context:\n");
+        for chunk in &amp;context_chunks {
+            system.push_str(&amp;format!("- {}\n", chunk.text));
+        }
+    }
+    
+    // 3. Add row context and generation instruction
+    let mut user = format!("Row {} context:\n", row_index);
+    for (col_name, value) in row_values {
+        user.push_str(&amp;format!("  - {}: {}\n", col_name, value));
+    }
+    user.push_str(&amp;format!("\nTask: {}", column.generation_prompt));
+    
+    format!("System: {}\n\nUser: {}", system, user)
+}
+
+// Key differences from post-pass approach:
+//   ✓ 1 LLM call per cell (not 2-3)
+//   ✓ Cells appear correct on first stream
+//   ✓ No quality scorer agent needed
+//   ✓ Simpler error handling
+//   ✓ Context is available when the model needs it most</pre>
+
+<h3>When RAG Is Used</h3>
+<p>The Planner agent sets <code>needs_rag</code> in the execution plan. This triggers when:</p>
+<ul>
+<li>The prompt references domain knowledge not present in the grid itself (e.g., "classify this company description into NAICS industry codes")</li>
+<li>Context sources have been uploaded to the project (PDFs, URLs, notes)</li>
+<li>The user explicitly requests context-informed generation</li>
+</ul>
+<p>If no context sources exist or the planner determines context isn't needed, <code>needs_rag</code> is set to <code>false</code> — the vector store query is skipped entirely, adding zero overhead.</p>
+
+<h2>Complete Agent Pipeline Sequence Diagram</h2>
+<pre class="flow">
+┌──────────┐   ┌──────────┐   ┌───────────┐   ┌──────────┐   ┌────────────────────┐
+│  USER     │   │ PARSER   │   │ PLANNER   │   │ SCHEMA   │   │ PROMPT WRITER     │
+│  PROMPT   │→  │ (Rust)   │→  │ (Claude   │→  │ RESOLVER │→  │ (Rust: assemble   │
+│           │   │          │   │  Sonnet 4)│   │ (GPT-4o  │   │  prompts + fetch  │
+└──────────┘   └──────────┘   └──────────┘   │  mini)    │   │  RAG context)     │
+                                              └──────────┘   └────────┬───────────┘
+                                                                      │
+                                                                      ▼
+                                                              ┌──────────────────────────┐
+                                                              │  BATCH EXECUTOR          │
+                                                              │  (Tokio + Gemma 3 12B    │
+                                                              │   via Ollama — local)    │
+                                                              │                         │
+                                                              │  ┌─────┐ ┌─────┐ ┌────┐ │
+                                                              │  │Row 1│ │Row 2│ │RowN│ │
+                                                              │  │LLM  │ │LLM  │ │LLM │ │
+                                                              │  │call │ │call │ │call│ │
+                                                              │  └──┬──┘ └──┬──┘ └──┬──┘ │
+                                                              │     │       │       │    │
+                                                              │     ▼       ▼       ▼    │
+                                                              │  ┌───────────────────────┐│
+                                                              │  │   Tauri Events        ││
+                                                              │  │   (stream to grid)    ││
+                                                              │  └───────────────────────┘│
+                                                              └──────────┬───────────────┘
+                                                                         ▼
+                                                              ┌──────────────────────────┐
+                                                              │  AGGREGATOR + PERSIST    │
+                                                              │  (libSQL write + log)    │
+                                                              └──────────────────────────┘
+</pre>
+
+<h2>Key Design Decisions</h2>
+<ol>
+<li><strong>Parent agent (Orchestrator) doesn't generate anything</strong> — it coordinates. All generation happens in sub-agents (LLM calls). The parent is pure Rust state management.</li>
+<li><strong>@mentions are parsed client-side AND server-side</strong> — Client-side for autocomplete UX. Server-side as the authoritative parse (avoids prompt injection).</li>
+<li><strong>Column dependency order matters</strong> — If column B depends on column A, column A must be generated first. The Prompt Writer sorts columns by dependency depth before assembling prompts.</li>
+<li><strong>SQL generation is optional and tiered</strong> — Simple filter/sort uses templated SQL (no LLM cost). Complex analytical queries use an LLM call (GPT-4o mini) with SQL validation.</li>
+<li><strong>RAG is a pre-pass, not post-pass</strong> — Context is injected into cell prompts before generation, not as a correction after. This keeps the architecture simpler (no quality scorer agent, no re-generation loop) and produces better cells on the first try. If no context sources exist, the vector store query is skipped entirely — zero overhead.</li>
+<li><strong>Sub-agents are stateless</strong> — Each sub-agent call is self-contained. State lives in the Orchestrator. This makes retries and error recovery simple.</li>
+</ol>
+
+<div class="footer">
+<p><strong>hagrid</strong> · Agent Architecture: Deep Dive · Working draft · May 2026</p>
+</div>
+</div>
+</body>
+</html>

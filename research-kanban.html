@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hagrid — Research Kanban</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#0a0a0a;--bg2:#111;--card:#1a1a1a;--fg:#e8e8e8;--muted:#666;--amber:#f59e0b;--blue:#60a5fa;--green:#34d399;--red:#f87171;--border:#2a2a2a;}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 20px;}
+h1{font-size:2.2rem;font-weight:800;margin-bottom:4px;}
+h1 span{color:var(--amber)}
+.sub{color:var(--muted);margin-bottom:24px;}
+h2{font-size:1.2rem;font-weight:700;margin:32px 0 16px;color:var(--amber);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border);padding-bottom:8px;}
+.kanban{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0;}
+@media(min-width:800px){.kanban{grid-template-columns:repeat(3,1fr);}}
+.column{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;min-height:120px;}
+.column h3{font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid;display:flex;justify-content:space-between;}
+.col-todo h3{color:var(--muted);border-color:var(--muted);}
+.col-doing h3{color:var(--amber);border-color:var(--amber);}
+.col-done h3{color:var(--green);border-color:var(--green);}
+.count{color:var(--muted);font-size:0.7rem;background:var(--bg2);padding:2px 8px;border-radius:10px;}
+.ticket{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:6px;font-size:0.8rem;}
+.ticket .cat{font-size:0.65rem;color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:0.3px;}
+.ticket .title{font-weight:600;margin:2px 0;}
+.ticket .desc{color:var(--muted);font-size:0.75rem;}
+.ticket .output{font-size:0.7rem;color:var(--green);margin-top:4px;}
+.footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.85rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>hagrid <span>· Research Kanban</span></h1>
+<p class="sub">Each ticket = research a concept → extract real code snippets + examples + reference files → archive to <code>hagrid/research/</code></p>
+
+<h2>🧪 Research Tasks</h2>
+<div class="kanban">
+<div class="column col-todo">
+<h3>📋 To Research <span class="count">11</span></h3>
+
+<div class="ticket">
+<div class="cat">Rust · Desktop</div>
+<div class="title">Tauri 2.0 scaffold + IPC + events</div>
+<div class="desc">Clone reference projects, extract real Cargo.toml, tauri.conf.json, command handler patterns, event emit/listen patterns</div>
+<div class="output">→ research/tauri-scaffold.md + code/tauri-commands.rs</div>
+</div>
+
+<div class="ticket">
+<div class="cat">Frontend · Grid</div>
+<div class="title">TanStack Table + React 19</div>
+<div class="desc">Virtual scrolling setup, custom cell renderers, row/column virtualization, dark theme CSS, inline editing, keyboard nav</div>
+<div class="output">→ research/tanstack-grid.md + code/tanstack-components.tsx</div>
+</div>
+
+<div class="ticket">
+<div class="cat">Rust · LLM</div>
+<div class="title">openrouter_api Rust crate</div>
+<div class="desc">Client instantiation, chat completion with structured output, provider preferences, fallback chains, token tracking, error handling</div>
+<div class="output">→ research/openrouter-rust.md + code/openrouter-client.rs</div>
+</div>
+
+<div class="ticket">
+<div class="cat">Rust · Database</div>
+<div class="title">libSQL async Rust client</div>
+<div class="desc">Embedded database setup, async queries with tokio, vector search with F32_BLOB, FTS5, migration patterns, connection pooling</div>
+<div class="output">→ research/libsql-patterns.md + code/libsql-queries.rs</div>
+</div>
+
+<div class="ticket">
+<div class="cat">Rust · LLM</div>
+<div class="title">OpenCode Go + OpenAI-compatible API</div>
+<div class="desc">HTTP client setup for OpenAI-compatible endpoints, DeepSeek V4 Pro model config, streaming responses, auth patterns</div>
+<div class="output">→ research/opencode-api.md + code/opencode-client.rs</div>
+</div>
+
+<div class="ticket">
+<div class="cat">Rust · LLM</div>
+<div class="title">Ollama REST API</div>
+<div class="desc">OpenAI-compatible local endpoint, model management, pull/run patterns, streaming chat completion, fallback integration</div>
+<div class="output">→ research/ollama-local.md + code/ollama-client.rs</div>
+</div>
+
+<div class="ticket">
+<div class="cat">Rust · Async</div>
+<div class="title">Tokio worker pool + rate limiting</div>
+<div class="desc">Semaphore-based concurrency control, parallel LLM calls, backpressure, graceful shutdown, progress tracking</div>
+<div class="output">→ research/tokio-workers.md + code/worker-pool.rs</div>
+</div>
+
+<div class="ticket">
+<div class="cat">Rust · Content</div>
+<div class="title">PDF/HTML content extraction in Rust</div>
+<div class="desc">pdf-extract crate patterns, scraper crate for HTML parsing, html2text for clean text, file type detection</div>
+<div class="output">→ research/content-extraction.md + code/extractors.rs</div>
+</div>
+
+<div class="ticket">
+<div class="cat">Frontend · State</div>
+<div class="title">Zustand + React Query patterns</div>
+<div class="desc">Grid state store design, optimistic cell updates, cache invalidation on generation, background refetching</div>
+<div class="output">→ research/state-management.md + code/grid-store.ts</div>
+</div>
+
+<div class="ticket">
+<div class="cat">Rust · Frontend</div>
+<div class="title">Tauri events (Rust→JS streaming)</div>
+<div class="desc">Event payload patterns, streaming cell updates, progress tracking, error propagation, batch completion signals</div>
+<div class="output">→ research/tauri-events.md + code/streaming-events.rs</div>
+</div>
+
+<div class="ticket">
+<div class="cat">Frontend · Grid</div>
+<div class="title">TanStack cell editors & keyboard nav</div>
+<div class="desc">Custom cell editor components, inline edit mode, tab navigation between cells, keyboard shortcuts, autofocus patterns</div>
+<div class="output">→ research/cell-editors.md + code/cell-components.tsx</div>
+</div>
+
+</div>
+
+<div class="column col-doing">
+<h3>🔬 In Progress <span class="count">0</span></h3>
+<p style="color:var(--muted);font-size:0.85rem;text-align:center;margin-top:40px;">Ready to start — just say go</p>
+</div>
+
+<div class="column col-done">
+<h3>✅ Archived <span class="count">0</span></h3>
+<p style="color:var(--muted);font-size:0.85rem;text-align:center;margin-top:40px;">Reference files + code snippets will land here</p>
+</div>
+</div>
+
+<h2>📦 Output Structure</h2>
+<p style="margin-bottom:8px;">Each research task produces:</p>
+<ul>
+<li><strong>Markdown doc</strong> → <code>hagrid/research/&lt;topic&gt;.md</code> — real code snippets, configuration, patterns discovered</li>
+<li><strong>Code files</strong> → <code>hagrid/research/code/&lt;topic&gt;.rs</code> or <code>.ts</code> — compilable example files</li>
+<li><strong>Reference links</strong> — specific lines/files in reference repos that demonstrate the pattern</li>
+</ul>
+
+<div class="footer">
+<p><strong>hagrid</strong> · Research Kanban · 11 tasks · May 14, 2026</p>
+</div>
+</div>
+</body>
+</html>

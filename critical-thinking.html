@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hagrid — First Order Issues & Critical Thinking</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#0a0a0a;--bg2:#111;--card:#1a1a1a;--fg:#e8e8e8;--muted:#666;--amber:#f59e0b;--red:#f87171;--blue:#60a5fa;--green:#34d399;--border:#2a2a2a;}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;}
+.wrap{max-width:800px;margin:0 auto;padding:40px 20px;}
+h1{font-size:2.2rem;font-weight:800;margin-bottom:4px;}
+h1 span{color:var(--red)}
+.back{color:var(--blue);text-decoration:none;font-size:0.9rem;display:inline-block;margin-bottom:24px;}
+.back:hover{text-decoration:underline;}
+h2{font-size:1.5rem;font-weight:700;margin:32px 0 12px;color:var(--red);}
+h3{font-size:1.2rem;font-weight:600;margin:24px 0 10px;color:var(--fg);}
+p{margin-bottom:16px;}
+ul{margin:0 0 16px 20px;}
+li{margin-bottom:8px;}
+.risk{border-left:3px solid var(--red);background:var(--card);padding:16px;margin:12px 0;border-radius:0 8px 8px 0;}
+.risk h4{color:var(--red);margin-bottom:6px;}
+.risk-green{border-left:3px solid var(--green);background:var(--card);padding:16px;margin:12px 0;border-radius:0 8px 8px 0;}
+.risk-green h4{color:var(--green);margin-bottom:6px;}
+.risk-amber{border-left:3px solid var(--amber);background:var(--card);padding:16px;margin:12px 0;border-radius:0 8px 8px 0;}
+.risk-amber h4{color:var(--amber);margin-bottom:6px;}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.85rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Back to hagrid home</a>
+<h1>First Order Issues &amp; Critical Thinking <span>· 02</span></h1>
+
+<h2>Assumptions That Must Be True</h2>
+
+<div class="risk-green">
+<h4>✅ The structured prompting paradigm is intuitive</h4>
+<p>Users must understand "based on column A, update column B" without a manual. If the grid interaction model doesn't click within 30 seconds, adoption dies. <strong>Test this with 5 non-technical users before writing production code.</strong></p>
+</div>
+
+<div class="risk-green">
+<h4>✅ LLMs are good enough at structured data generation</h4>
+<p>This is more true in 2026 than it was in 2024, but not universally. Gemma 3 12B (local) is excellent for customer personas but may lack precision on domain-specific data compared to API models. <strong>Local-plus-API hybrid routing mitigates this.</strong></p>
+</div>
+
+<div class="risk">
+<h4>❌ Users will pay for a desktop data generation tool</h4>
+<p>The biggest unknown. AI spreadsheet tools (Querri, Ajelix) are free or cheap. A desktop app with BYOK means no subscription revenue from API calls. <strong>Revenue model is unclear — one-time purchase? Enterprise licensing?</strong></p>
+</div>
+
+<div class="risk-amber">
+<h4>⚠️ The grid dependency graph won't confuse users</h4>
+<p>If column B depends on column A, that's intuitive. If column C depends on both A and B, and column D depends on C — the graph can become spaghetti. <strong>Visual dependency indicators are critical, not optional.</strong></p>
+</div>
+
+<h2>First Order Issues</h2>
+
+<div class="risk">
+<h4>1. LLM Cost at Scale</h4>
+<p>A grid with 10,000 cells at $0.0015/cell = $15 per generation (API). With local models (Gemma via Ollama), batch execution costs $0 — free and private. <strong>Trade-off:</strong> local models are slower and may produce lower quality. API fallback for complex cells, local for bulk.</p>
+</div>
+
+<div class="risk">
+<h4>2. Cell Dependency Hell</h4>
+<p>Cell A1 depends on B1 which depends on C1 which errors. What happens? The entire column freezes? Partial regeneration? Circular dependency detection? <strong>The dependency resolver must detect cycles and have clear error propagation rules.</strong></p>
+</div>
+
+<div class="risk">
+<h4>3. OpenRouter as a Single Point of Failure</h4>
+<p>If OpenRouter goes down, all remote generation stops. <strong>Mitigation:</strong> LM Studio fallback, direct API support (OpenAI, Anthropic) as alternative providers without going through OpenRouter.</p>
+</div>
+
+<div class="risk-amber">
+<h4>4. Tauri/WebView Performance for Large Grids</h4>
+<p>100K rows × 10 columns = 1M cells. TanStack Table with @tanstack/react-virtual handles DOM virtualization, but Tauri's system webview has memory limits on large datasets. <strong>Target: 100K rows at 60fps scroll. Profile early.</strong></p>
+</div>
+
+<h2>Why This Might Fail</h2>
+<ul>
+<li><strong>Excel/Google Sheets adds AI features:</strong> If they ship native LLM grid generation, the use case is commoditized overnight.</li>
+<li><strong>Users don't want to prompt through a grid:</strong> Chat-based LLMs are the default mental model. Grid prompting requires a paradigm shift that may not happen.</li>
+<li><strong>Too complex for casual users, too limited for power users:</strong> The worst place to be. Need clear positioning for a specific user segment.</li>
+<li><strong>Desktop distribution is hard:</strong> vs. web app which has zero-install. Tauri helps (small binary) but users still need to download and run.</li>
+</ul>
+
+<h2>What To Validate First</h2>
+<ol>
+<li>Can a non-technical user understand "based on @Industry generate @Budget" in under 30 seconds?</li>
+<li>Does local Gemma 3 12B produce acceptable quality for 3 different data generation scenarios?</li>
+<li>Is sub-second cell streaming satisfying or distracting?</li>
+<li>Do users prefer generating all cells at once or watching them stream in?</li>
+</ol>
+
+<div class="footer">
+<p><strong>hagrid</strong> · Critical Thinking · Working draft · May 2026</p>
+</div>
+</div>
+</body>
+</html>

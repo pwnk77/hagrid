@@ -1,0 +1,208 @@
+     1|<!DOCTYPE html>
+     2|<html lang="en">
+     3|<head>
+     4|<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+     5|<title>hagrid — Database Schema</title>
+     6|<style>
+     7|*{margin:0;padding:0;box-sizing:border-box;}
+     8|:root{--bg:#0a0a0a;--bg2:#111;--card:#1a1a1a;--fg:#e8e8e8;--muted:#666;--amber:#f59e0b;--blue:#60a5fa;--green:#34d399;--orange:#fb923c;--border:#2a2a2a;}
+     9|body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;}
+    10|.wrap{max-width:800px;margin:0 auto;padding:40px 20px;}
+    11|h1{font-size:2.2rem;font-weight:800;margin-bottom:4px;}
+    12|h1 span{color:var(--orange)}
+    13|.back{color:var(--blue);text-decoration:none;font-size:0.9rem;display:inline-block;margin-bottom:24px;}
+    14|.back:hover{text-decoration:underline;}
+    15|h2{font-size:1.5rem;font-weight:700;margin:32px 0 12px;color:var(--amber);}
+    16|h3{font-size:1.2rem;font-weight:600;margin:24px 0 10px;color:var(--blue);}
+    17|p{margin-bottom:16px;}
+    18|pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0;font-size:0.78rem;line-height:1.45;color:var(--fg);}
+    19|.footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.85rem;text-align:center;}
+    20|</style>
+    21|</head>
+    22|<body>
+    23|<div class="wrap">
+    24|<a class="back" href="index.html">← Back to hagrid home</a>
+    25|<h1>Database Schema <span>· 06</span></h1>
+    26|
+    27|<p>hagrid uses <strong>libSQL</strong> — a Rust-based SQLite fork with async support, MVCC concurrency, and native vector search. The database is embedded (no separate server), stored at <code>~/.hagrid/data.db</code>.</p>
+    28|
+    29|<h2>Entity Relationship</h2>
+    30|<pre>
+    31|Project (1) ──── (N) Grid (1) ──── (N) Column
+    32|                        │
+    33|                        ├── (N) Cell
+    34|                        │
+    35|                        └── (N) GenerationLog
+    36|
+    37|Project (1) ──── (N) ContextSource (has F32_BLOB embedding)
+    38|
+    39|Cell (1) ──── (N) CellHistory (undo/redo trail)
+    40|</pre>
+    41|
+    42|<h2>Projects</h2>
+    43|<pre>CREATE TABLE projects (
+    44|    id TEXT PRIMARY KEY,                        -- UUID v4
+    45|    name TEXT NOT NULL,
+    46|    description TEXT DEFAULT '',
+    47|    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    48|    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    49|);</pre>
+    50|
+    51|<h2>Grids</h2>
+    52|<pre>CREATE TABLE grids (
+    53|    id TEXT PRIMARY KEY,
+    54|    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    55|    name TEXT NOT NULL,
+    56|    prompt_template TEXT DEFAULT NULL,           -- Default row prompt
+    57|    row_count INTEGER NOT NULL DEFAULT 0,
+    58|    column_count INTEGER NOT NULL DEFAULT 0,
+    59|    status TEXT NOT NULL DEFAULT 'active',
+    60|    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    61|    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    62|);</pre>
+    63|
+    64|<h2>Columns</h2>
+    65|<pre>CREATE TABLE columns (
+    66|    id TEXT PRIMARY KEY,
+    67|    grid_id TEXT NOT NULL REFERENCES grids(id) ON DELETE CASCADE,
+    68|    name TEXT NOT NULL,                          -- Header name
+    69|    col_type TEXT NOT NULL DEFAULT 'string',      -- string, number, boolean, enum, date
+    70|    generation_prompt TEXT DEFAULT NULL,          -- LLM prompt for this column
+    71|    depends_on TEXT DEFAULT '[]',                 -- JSON array of column IDs
+    72|    display_order INTEGER NOT NULL DEFAULT 0,
+    73|    width INTEGER DEFAULT NULL,
+    74|    visible INTEGER NOT NULL DEFAULT 1,
+    75|    frozen INTEGER NOT NULL DEFAULT 0,
+    76|    validation_rules TEXT DEFAULT '{}',           -- { "min":0, "max":100, "unique":true }
+    77|    sortable INTEGER NOT NULL DEFAULT 1,
+    78|    filterable INTEGER NOT NULL DEFAULT 1,
+    79|    editable INTEGER NOT NULL DEFAULT 1,
+    80|    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    81|    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    82|    FOREIGN KEY (grid_id) REFERENCES grids(id) ON DELETE CASCADE,
+    83|    UNIQUE(grid_id, name)
+    84|);</pre>
+    85|
+    86|<h2>Cells (Core Data Table)</h2>
+    87|<pre>CREATE TABLE cells (
+    88|    id TEXT PRIMARY KEY,
+    89|    grid_id TEXT NOT NULL REFERENCES grids(id) ON DELETE CASCADE,
+    90|    row_index INTEGER NOT NULL,                  -- 0-based row position
+    91|    column_id TEXT NOT NULL REFERENCES columns(id) ON DELETE CASCADE,
+    92|    value TEXT DEFAULT NULL,                      -- Stored as TEXT, cast by col_type
+    93|    status TEXT NOT NULL DEFAULT 'empty',          -- empty | generating | ai_done | human_edit | stale | error
+    94|    source TEXT DEFAULT NULL,                      -- 'ai' | 'human' | 'import' | 'formula'
+    95|    prompt_used TEXT DEFAULT NULL,                 -- Exact prompt for audit
+    96|    model_used TEXT DEFAULT NULL,
+    97|    token_count INTEGER DEFAULT NULL,
+    98|    cost_usd REAL DEFAULT NULL,
+    99|    error_message TEXT DEFAULT NULL,
+   100|    parent_cell_ids TEXT DEFAULT '[]',             -- Dependency tracking
+   101|    checksum TEXT DEFAULT NULL,
+   102|    generated_at TEXT DEFAULT NULL,
+   103|    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+   104|    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+   105|    FOREIGN KEY (grid_id) REFERENCES grids(id) ON DELETE CASCADE,
+   106|    FOREIGN KEY (column_id) REFERENCES columns(id) ON DELETE CASCADE,
+   107|    UNIQUE(grid_id, row_index, column_id)
+   108|);
+   109|
+   110|CREATE INDEX idx_cells_grid_row ON cells(grid_id, row_index);
+   111|CREATE INDEX idx_cells_grid_column ON cells(grid_id, column_id);
+   112|CREATE INDEX idx_cells_status ON cells(grid_id, status);
+   113|
+   114|-- Full-text search on cell values
+   115|CREATE VIRTUAL TABLE cells_fts USING fts5(
+   116|    value, content='cells', content_rowid='rowid'
+   117|);</pre>
+   118|
+   119|<h2>Context Sources (Left Panel)</h2>
+   120|<pre>CREATE TABLE context_sources (
+   121|    id TEXT PRIMARY KEY,
+   122|    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+   123|    name TEXT NOT NULL,
+   124|    source_type TEXT NOT NULL,                     -- pdf | text | csv | url | scrape
+   125|    content TEXT NOT NULL,
+   126|    embedding F32_BLOB($EMBEDDING_DIM) DEFAULT NULL,   -- libSQL vector column (dimension set via settings.embedding_dim)
+   127|    metadata TEXT DEFAULT '{}',
+   128|    token_count INTEGER DEFAULT NULL,
+   129|    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+   130|    FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
+   131|);
+   132|
+   133|-- IVF index for vector search
+   134|-- CREATE INDEX idx_context_embedding ON context_sources USING ivf (embedding);
+   135|</pre>
+   136|
+   137|<h2>Generation Log (Audit Trail)</h2>
+   138|<pre>CREATE TABLE generation_log (
+   139|    id TEXT PRIMARY KEY,
+   140|    grid_id TEXT NOT NULL REFERENCES grids(id) ON DELETE CASCADE,
+   141|    operation TEXT NOT NULL,                       -- generate | transform | enrich | classify | analyze
+   142|    prompt_used TEXT NOT NULL,
+   143|    model_used TEXT NOT NULL,
+   144|    provider TEXT DEFAULT NULL,
+   145|    rows_affected INTEGER NOT NULL DEFAULT 0,
+   146|    cells_affected INTEGER NOT NULL DEFAULT 0,
+   147|    tokens_prompt INTEGER DEFAULT NULL,
+   148|    tokens_completion INTEGER DEFAULT NULL,
+   149|    tokens_total INTEGER DEFAULT NULL,
+   150|    cost_usd REAL DEFAULT NULL,
+   151|    duration_ms INTEGER DEFAULT NULL,
+   152|    status TEXT NOT NULL DEFAULT 'success',
+   153|    error_message TEXT DEFAULT NULL,
+   154|    metadata TEXT DEFAULT '{}',                    -- { "batch_size":10, "concurrency":5 }
+   155|    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+   156|    FOREIGN KEY (grid_id) REFERENCES grids(id) ON DELETE CASCADE
+   157|);</pre>
+   158|
+   159|<h2>Cell History (Undo/Redo)</h2>
+   160|<pre>CREATE TABLE cell_history (
+   161|    id TEXT PRIMARY KEY,
+   162|    cell_id TEXT NOT NULL REFERENCES cells(id) ON DELETE CASCADE,
+   163|    previous_value TEXT,
+   164|    new_value TEXT,
+   165|    source TEXT NOT NULL,                           -- 'ai' | 'human' | 'undo' | 'redo'
+   166|    generation_log_id TEXT REFERENCES generation_log(id) ON DELETE SET NULL,
+   167|    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+   168|    FOREIGN KEY (cell_id) REFERENCES cells(id) ON DELETE CASCADE
+   169|);</pre>
+   170|
+   171|<h2>Settings (User Preferences)</h2>
+   172|<pre>CREATE TABLE settings (
+   173|    key TEXT PRIMARY KEY,
+   174|    value TEXT NOT NULL,                            -- JSON value
+   175|    scope TEXT NOT NULL DEFAULT 'global',            -- global | project | grid
+   176|    scope_id TEXT DEFAULT NULL,
+   177|    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+   178|);
+   179|
+INSERT OR IGNORE INTO settings (key, value, scope) VALUES
+    ('default_model', '"openai/gpt-4o-mini"', 'global'),
+    ('planner_model', '"anthropic/claude-sonnet-4"', 'global'),
+    ('batch_executor_model', '"gemma3:12b"', 'global'),
+    ('concurrent_workers', '4', 'global'),
+    ('batch_size', '10', 'global'),
+    ('max_retries', '3', 'global'),
+    ('cost_limit_usd', '10.0', 'global'),
+    ('stream_cells', 'true', 'global'),
+    ('provider', '"openrouter"', 'global'),
+    ('embedding_dim', '768', 'global');               -- 768 for fastembed, 384 for lightweight, 1536 for ada-002
+   190|</pre>
+   191|
+   192|<h2>Key Design Decisions</h2>
+   193|<ul>
+   194|<li><strong>Cells stored individually</strong> — Not as JSON rows. Enables per-cell status, streaming updates, partial regeneration, and efficient dependency tracking.</li>
+   195|<li><strong>Cell status as first-class citizen</strong> — Every cell knows if it's empty/generating/ai_done/human_edit/stale/error. This enables color-coding, provenance tracking, and stale detection.</li>
+   196|<li><strong>Parent cell tracking</strong> — parent_cell_ids stores which cells informed this cell's generation. Enables cascade re-generation when a source cell changes.</li>
+   197|<li><strong>FTS5 for cell search</strong> — Full-text search across all cell values for in-grid search functionality.</li>
+   198|<li><strong>F32_BLOB for embeddings</strong> — Dimension is configurable via <code>settings.embedding_dim</code> (default 768 for local fastembed, also supports 384 for lightweight or 1536 for OpenAI ada-002). IVF index for approximate nearest neighbor search on context sources. The schema uses <code>$EMBEDDING_DIM</code> as a placeholder — the migration script resolves it from settings at runtime.</li>
+   199|<li><strong>Generation log as economic ledger</strong> — Every operation records tokens and cost. Enables the analytics dashboard and cost controls.</li>
+   200|</ul>
+   201|
+   202|<div class="footer">
+   203|<p><strong>hagrid</strong> · Database Schema · Working draft · May 2026</p>
+   204|</div>
+   205|</div>
+   206|</body>
+   207|</html>

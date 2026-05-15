@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hagrid — Novel Approach</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#0a0a0a;--bg2:#111;--card:#1a1a1a;--fg:#e8e8e8;--muted:#666;--amber:#f59e0b;--green:#34d399;--blue:#60a5fa;--border:#2a2a2a;}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;}
+.wrap{max-width:800px;margin:0 auto;padding:40px 20px;}
+h1{font-size:2.2rem;font-weight:800;margin-bottom:4px;}
+h1 span{color:var(--green)}
+.back{color:var(--blue);text-decoration:none;font-size:0.9rem;display:inline-block;margin-bottom:24px;}
+.back:hover{text-decoration:underline;}
+h2{font-size:1.5rem;font-weight:700;margin:32px 0 12px;color:var(--green);}
+h3{font-size:1.2rem;font-weight:600;margin:24px 0 10px;color:var(--blue);}
+p{margin-bottom:16px;}
+ul{margin:0 0 16px 20px;}
+li{margin-bottom:8px;}
+.highlight{background:linear-gradient(135deg,rgba(52,211,153,0.08),rgba(96,165,250,0.08));border:1px solid var(--green);border-radius:10px;padding:20px;margin:16px 0;}
+.highlight h4{color:var(--green);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.comp-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0;}
+@media(min-width:600px){.comp-grid{grid-template-columns:1fr 1fr;}}
+.comp{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;}
+.comp h4{margin-bottom:8px;font-size:1rem;}
+.comp p{font-size:0.9rem;color:var(--muted);}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.85rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Back to hagrid home</a>
+<h1>Novel Approach <span>· 03</span></h1>
+
+<h2>The Greenfield</h2>
+<p><strong>No existing tool</strong> combines all four of these:</p>
+<ul>
+<li><strong>Generative Grid:</strong> LLM populates cells, rows, and columns with new data — not just analyzing existing data</li>
+<li><strong>Cell Dependency Graph:</strong> Cells reference other cells via LLM calls with @ syntax</li>
+<li><strong>Desktop-Native Performance:</strong> Rust backend for batch processing, libSQL for vector storage, Tauri for small binary</li>
+<li><strong>Per-Agent Model Routing:</strong> Different LLMs for different tasks (Planner gets Claude, Batch gets GPT-4o mini)</li>
+</ul>
+
+<div class="highlight">
+<h4>Core Differentiation</h4>
+<p><strong>Existing tools control grid state.</strong> Grid AI toolkits let you say "group by country and show total" — they manipulate filters and pivots. <strong>hagrid generates grid content.</strong> You say "generate 200 customer personas" and cells populate with new data. These are fundamentally different capabilities — one is consumption, the other is creation.</p>
+</div>
+
+<h2>Comparison to Existing Approaches</h2>
+<div class="comp-grid">
+<div class="comp"><h4>📊 Grid AI Toolkits</h4><p>Control grid state via NL (filter, sort, group). Do NOT generate cell data. Different use case entirely.</p></div>
+<div class="comp"><h4>🤖 ChatGPT / Claude Chat</h4><p>Unstructured chat. You ask for data, get a markdown table you must copy-paste. No iteration, no dependency tracking.</p></div>
+<div class="comp"><h4>📈 Excel/Sheets + AI</h4><p>AI helps with formulas and analysis. Data must already exist. Can't generate new structured data from scratch.</p></div>
+<div class="comp"><h4>🗄️ tablite (tmg0)</h4><p>Tauri DB GUI with NL querying. Read-only databases. Not a generation tool.</p></div>
+<div class="comp"><h4>📄 Text-to-Table Research</h4><p>Academic (Map&Make, Ragtable). One-shot conversion from text to table. Not interactive, no cell dependencies.</p></div>
+<div class="comp"><h4>🔧 Oracle Prompt-to-Table</h4><p>Enterprise, cloud-locked. Generates tables in Oracle DB. No rich grid, no desktop app, no BYOK.</p></div>
+</div>
+
+<h2>The @ Mention Paradigm</h2>
+<p>Inspired by Notion and Linear, the @ syntax lets you reference columns directly in prompts:</p>
+<ul>
+<li><code>"Based on @Industry, generate a @CompanyName and @EstimatedBudget"</code></li>
+<li><code>"Translate @Description from English to Spanish and put it in @DescripcionEspanol"</code></li>
+<li><code>"Classify each @SupportTicket as urgent, normal, or low priority in @Priority"</code></li>
+</ul>
+<p>This is <strong>not</strong> a spreadsheet formula language. It's a natural language reference system that the Planner agent interprets into structured operations.</p>
+
+<h2>Why Desktop (Tauri) and Not Web</h2>
+<ul>
+<li><strong>Local-first data:</strong> Sensitive data never leaves the machine. BYOK means no man-in-the-middle.</li>
+<li><strong>Performance:</strong> Rust backend for batch LLM calls at 50+ cells/second. No network latency to a cloud backend.</li>
+<li><strong>Offline capability:</strong> Full operation with local models via LM Studio.</li>
+<li><strong>Small binary:</strong> Tauri produces ~10MB binaries vs. Electron's 200MB+.</li>
+<li><strong>Native file system:</strong> Drag-drop files, direct libSQL access, no upload step.</li>
+</ul>
+
+<div class="footer">
+<p><strong>hagrid</strong> · Novel Approach · Working draft · May 2026</p>
+</div>
+</div>
+</body>
+</html>

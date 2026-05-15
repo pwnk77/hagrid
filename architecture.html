@@ -1,0 +1,161 @@
+     1|<!DOCTYPE html>
+     2|<html lang="en">
+     3|<head>
+     4|<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+     5|<title>hagrid — Architecture</title>
+     6|<style>
+     7|*{margin:0;padding:0;box-sizing:border-box;}
+     8|:root{--bg:#0a0a0a;--bg2:#111;--card:#1a1a1a;--fg:#e8e8e8;--muted:#666;--amber:#f59e0b;--blue:#60a5fa;--green:#34d399;--border:#2a2a2a;}
+     9|body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;}
+    10|.wrap{max-width:800px;margin:0 auto;padding:40px 20px;}
+    11|h1{font-size:2.2rem;font-weight:800;margin-bottom:4px;}
+    12|h1 span{color:var(--blue)}
+    13|.back{color:var(--blue);text-decoration:none;font-size:0.9rem;display:inline-block;margin-bottom:24px;}
+    14|.back:hover{text-decoration:underline;}
+    15|h2{font-size:1.5rem;font-weight:700;margin:32px 0 12px;color:var(--amber);}
+    16|h3{font-size:1.2rem;font-weight:600;margin:24px 0 10px;color:var(--blue);}
+    17|p{margin-bottom:16px;}
+    18|ul{margin:0 0 16px 20px;}
+    19|li{margin-bottom:8px;}
+    20|pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0;font-size:0.8rem;line-height:1.5;color:var(--green);}
+    21|.footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:0.85rem;text-align:center;}
+    22|</style>
+    23|</head>
+    24|<body>
+    25|<div class="wrap">
+    26|<a class="back" href="index.html">← Back to hagrid home</a>
+    27|<h1>Architecture <span>· 04</span></h1>
+    28|
+    29|<h2>Three-Layer System</h2>
+    30|<p>hagrid uses a three-layer architecture separating the frontend, backend agent runtime, and data layer. Communication between layers happens through Tauri's IPC system (commands + events).</p>
+    31|
+    32|<h3>Layer 1: Frontend (React + TanStack Table)</h3>
+    33|<ul>
+    34|<li>Renders the grid, prompt bar, and context panel</li>
+    35|<li>All state managed via Zustand (grid state, cell values, UI state)</li>
+    36|<li>Async operations via React Query with optimistic updates</li>
+    37|<li>Streaming cell updates via Tauri events (cells appear in real-time)</li>
+    38|<li>No direct database access — everything goes through Rust backend</li>
+    39|</ul>
+    40|
+    41|<h3>Layer 2: Backend (Rust + Tokio)</h3>
+    42|<ul>
+    43|<li>Tauri core with custom commands exposed to the frontend</li>
+    44|<li>Agent Execution Engine: Orchestrator → Planner → Schema Resolver → Batch Executor</li>
+    45|<li>OpenRouter API client via openrouter_api crate</li>
+    46|<li>Tokio async runtime for parallel LLM calls (configurable worker pool)</li>
+    47|<li>libSQL database access via libsql-rust crate (async queries)</li>
+    48|<li>Content extraction: PDF (pdf-extract), HTML (scraper + html2text)</li>
+    49|<li>Embedding generation (local or API-based)</li>
+    50|</ul>
+    51|
+    52|<h3>Layer 3: Data (libSQL)</h3>
+    53|<ul>
+    54|<li>Embedded SQLite fork with async, MVCC, vector search</li>
+    55|<li>8 tables: projects, grids, columns, cells, context_sources, generation_log, cell_history, settings</li>
+    56|<li>Full-text search via FTS5 on cell values</li>
+    57|<li>Vector search via IVF index on context embeddings</li>
+    58|<li>No separate database server — runs in-process</li>
+    59|</ul>
+    60|
+    61|<h2>Data Flow (End-to-End)</h2>
+    62|<pre>
+    63|User types prompt in Prompt Bar
+    64|        │
+    65|        ▼
+    66|Tauri IPC command: generate_cells
+    67|        │
+    68|        ▼
+    69|ORCHESTRATOR (Rust)
+    70|  ├─ Classifies prompt type (generate/transform/enrich/classify)
+    71|  ├─ Loads grid metadata from libSQL (columns, types, existing values)
+    72|  └─ Routes to appropriate agent pipeline
+    73|        │
+    74|        ▼
+    75|PLANNER AGENT (Claude Sonnet 4 via OpenRouter)
+    76|  ├─ Parses prompt, identifies @column references
+    77|  ├─ Determines operation scope (which columns, how many rows)
+    78|  ├─ Creates structured plan JSON
+    79|  └─ Returns plan to Orchestrator
+    80|        │
+    81|        ▼
+    82|SCHEMA RESOLVER (GPT-4o mini via OpenRouter)
+    83|  ├─ Validates plan against existing schema
+    84|  ├─ Resolves column types (inferred or explicit)
+    85|  ├─ Generates per-cell prompt templates
+    86|  ├─ Determines batch size (API rate limits × cost budget)
+    87|  └─ Returns resolved plan
+    88|        │
+    89|        ▼
+    90|BATCH EXECUTOR (Rust + Tokio worker pool)
+  ├─ Decomposes N rows into batches of B
+  ├─ Spawns (configurable) concurrent workers
+  ├─ Each worker: assemble prompt (with RAG context if available) → call local LLM (Gemma 3 12B via Ollama) → parse → emit Tauri event
+    94|  ├─ Streaming: cells appear in TanStack Table in real-time
+    95|  ├─ Retry logic: 3 attempts with exponential backoff
+    96|  ├─ Cost tracking: tokens used per cell
+    97|  └─ On complete: persist to libSQL + log to generation_log
+    98|        │
+    99|        ▼
+Cells stream into TanStack Table (green = ai_done, yellow = generating, red = error)
+   101|</pre>
+   102|
+   103|<h2>IPC Surface (Tauri Commands)</h2>
+   104|<pre>
+   105|// Core grid operations
+   106|load_grid(id: String) -> GridState
+   107|save_cell(grid_id, row_index, column_id, value) -> CellState
+   108|load_cells(grid_id, row_start, row_end, column_ids) -> Vec<CellState>
+   109|
+   110|// Generation
+   111|generate_cells(request: GenerationRequest) -> GenerationHandle  // returns stream
+   112|cancel_generation(handle_id: String) -> ()
+   113|regenerate_cell(grid_id, row_index, column_id) -> CellState
+   114|
+   115|// Context sources
+   116|add_context_source(project_id, file_path) -> SourceState
+   117|remove_context_source(source_id) -> ()
+   118|search_context(project_id, query) -> Vec<SearchResult>
+   119|
+   120|// Projects & grids
+   121|create_project(name) -> Project
+   122|create_grid(project_id, name, columns) -> Grid
+   123|delete_grid(grid_id) -> ()
+   124|
+   125|// Settings & analytics
+   126|get_settings() -> Settings
+   127|update_settings(key, value) -> ()
+   128|get_generation_stats(grid_id) -> Stats
+   129|</pre>
+   130|
+   131|<h2>Streaming Architecture</h2>
+   132|<p>When the Batch Executor processes cells, each completed cell triggers a Tauri event:</p>
+   133|<pre>
+   134|// Rust side
+   135|fn emit_cell_update(grid_id, row_index, column_id, value, status) {
+   136|    app_handle.emit("cell_update", CellUpdatePayload {
+   137|        grid_id, row_index, column_id, value, status,
+   138|        token_cost: Option<f64>,
+   139|    }).unwrap();
+   140|}
+   141|
+   142|// TypeScript side (React)
+   143|useEffect(() => {
+   144|    const unlisten = await listen<CellUpdatePayload>("cell_update", (event) => {
+   145|        // Update the specific cell in TanStack Table
+   146|        table.updateData({
+   147|            update: [{ rowIndex: event.payload.row_index, ...event.payload }]
+   148|        });
+   149|        // Update cost display
+   150|        setRunningCost(prev => prev + (event.payload.token_cost || 0));
+   151|    });
+   152|    return () => unlisten();
+   153|}, []);
+   154|</pre>
+   155|
+   156|<div class="footer">
+   157|<p><strong>hagrid</strong> · Architecture · Working draft · May 2026</p>
+   158|</div>
+   159|</div>
+   160|</body>
+   161|</html>
