@@ -523,6 +523,25 @@ mod validate_tests {
         );
         assert_eq!(plan.proposed_columns.len(), 1);
         assert_eq!(plan.proposed_columns[0].name, "Summary");
+        assert!(plan.warnings.iter().all(|w| !w.blocking));
+    }
+
+    #[test]
+    fn proposed_target_requires_confirmation_when_disallowed() {
+        let plan = build_executable_plan(
+            "g-1",
+            "Summarize @Topic into Summary",
+            &normalize_row_range(10, Some(0), Some(9)),
+            None,
+            false,
+            &json!({"target_columns": ["Summary"]}),
+            &sample_catalog(),
+        );
+        assert_eq!(plan.proposed_columns.len(), 1);
+        assert!(plan
+            .warnings
+            .iter()
+            .any(|w| w.code == "confirmation_required_new_column" && w.blocking));
     }
 
     #[test]

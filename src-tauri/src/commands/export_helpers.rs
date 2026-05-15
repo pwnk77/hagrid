@@ -245,4 +245,33 @@ mod export_row_tests {
         let (a, b) = export_row_range(5, Some(&o));
         assert_eq!((a, b), (1, 3));
     }
+
+    #[test]
+    fn json_export_includes_status_and_meta() {
+        let headers = vec![ExportColumn {
+            id: "c1".into(),
+            name: "Topic".into(),
+        }];
+        let mut map = HashMap::new();
+        map.insert(
+            (0, "c1".into()),
+            CellExport {
+                value: "Robotics".into(),
+                status: "ai_done".into(),
+                source: Some("ai".into()),
+                model_used: Some("m".into()),
+                updated_at: Some("now".into()),
+            },
+        );
+        let opts = GridExportOptions {
+            include_status: true,
+            include_metadata: true,
+            ..Default::default()
+        };
+        let rows = build_json_rows(&headers, 0, 0, &map, Some(&opts));
+        let obj = rows[0].as_object().unwrap();
+        assert_eq!(obj.get("Topic").and_then(|v| v.as_str()), Some("Robotics"));
+        assert!(obj.contains_key("Topic__status"));
+        assert!(obj.contains_key("Topic__meta"));
+    }
 }

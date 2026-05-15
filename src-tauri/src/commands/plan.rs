@@ -21,6 +21,10 @@ pub struct ConfirmedPlanColumn {
     pub created: bool,
 }
 
+fn budget_warning(spent_usd: f64, estimated_cost_usd: f64, cost_limit_usd: f64) -> bool {
+    spent_usd + estimated_cost_usd > cost_limit_usd
+}
+
 #[tauri::command(rename_all = "snake_case")]
 pub async fn preview_grid_prompt_plan(
     state: State<'_, AppState>,
@@ -131,7 +135,7 @@ pub async fn preview_grid_prompt_plan(
     plan.preflight.spent_usd = spent_usd;
     plan.preflight.estimated_cost_usd = avg_cost_per_cell * (plan.estimated_calls as f64);
     plan.preflight.budget_warning =
-        spent_usd + plan.preflight.estimated_cost_usd > cost_limit_usd;
+        budget_warning(spent_usd, plan.preflight.estimated_cost_usd, cost_limit_usd);
     if plan.preflight.budget_warning {
         plan.warnings.push(crate::plan::PlanWarning {
             code: "budget_risk".into(),
@@ -244,4 +248,15 @@ pub async fn confirm_plan_column(
         },
         created: true,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn budget_warning_when_plan_exceeds_limit() {
+        assert!(budget_warning(8.0, 3.0, 10.0));
+        assert!(!budget_warning(6.0, 3.5, 10.0));
+    }
 }

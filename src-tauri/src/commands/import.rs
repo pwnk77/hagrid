@@ -231,4 +231,10 @@ mod tests {
     fn rejects_empty_csv() {
         assert!(preview_csv("   \n".to_string(), false, None).is_err());
     }
+
+    #[test]
+    fn normalizes_blank_headers() {
+        let p = preview_csv("A,\n1,2\n".to_string(), true, None).unwrap();
+        assert_eq!(p.headers, vec!["A", "Column 2"]);
+    }
 }

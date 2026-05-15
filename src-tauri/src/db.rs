@@ -65,12 +65,16 @@ pub async fn health_check(db: &libsql::Database) -> Result<DbHealth, AppError> {
         "columns",
         "cells",
         "context_sources",
+        "context_chunks",
+        "embedding_jobs",
         "generation_log",
         "cell_history",
         "settings",
         "graph_edges",
         "prompt_history",
         "pipeline_state",
+        "plan_runs",
+        "plan_run_steps",
     ];
 
     let mut rows = conn
@@ -143,4 +147,18 @@ pub async fn init_and_verify() -> Result<(libsql::Database, DbHealth), AppError>
     run_migrations(&db).await?;
     let health = health_check(&db).await?;
     Ok((db, health))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn schema_template_is_idempotent_style() {
+        let lower = SCHEMA_TEMPLATE.to_ascii_lowercase();
+        assert!(lower.contains("create table if not exists context_chunks"));
+        assert!(lower.contains("create table if not exists embedding_jobs"));
+        assert!(lower.contains("create table if not exists plan_runs"));
+        assert!(lower.contains("create table if not exists plan_run_steps"));
+    }
 }

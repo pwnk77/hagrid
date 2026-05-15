@@ -420,6 +420,11 @@ pub async fn sync_pipeline_state_from_run(
     conn: &Connection,
     run: &PlanRunRow,
 ) -> Result<(), AppError> {
+    let (phase, detail) = pipeline_summary_for_run(run);
+    upsert_pipeline(conn, &run.grid_id, phase, &detail).await
+}
+
+fn pipeline_summary_for_run(run: &PlanRunRow) -> (&'static str, String) {
     let phase = match run.status.as_str() {
         "queued" | "running" => "running",
         "completed" => "idle",
@@ -441,7 +446,7 @@ pub async fn sync_pipeline_state_from_run(
         "canceled" => format!("Run {} canceled", run.id),
         _ => format!("Run {} in progress", run.id),
     };
-    upsert_pipeline(conn, &run.grid_id, phase, &detail).await
+    (phase, detail)
 }
 
 #[cfg(test)]
@@ -472,5 +477,35 @@ mod tests {
     fn topo_rejects_cycles() {
         let steps = vec![mk_step("s1", &["s2"]), mk_step("s2", &["s1"])];
         assert!(topologically_order_steps(&steps).is_err());
+    }
+
+    #[test]
+    fn topo_rejects_unknown_dependency() {
+        let steps = vec![mk_step("s1", &["missing"])];
+        assert!(topologically_order_steps(&steps).is_err());
+    }
+
+    #[test]
+    fn pipeline_summary_maps_terminal_states() {
+        let run = PlanRunRow {
+            id: "r1".into(),
+            grid_id: "g1".into(),
+            plan_json: "{}".into(),
+            status: "failed".into(),
+            total_steps: 1,
+            completed_steps: 0,
+            total_cells: 10,
+            completed_cells: 3,
+            canceled_cells: 0,
+            failed_cells: 1,
+            error_message: Some("boom".into()),
+            started_at: None,
+            completed_at: None,
+            created_at: "".into(),
+            updated_at: "".into(),
+        };
+        let (phase, detail) = pipeline_summary_for_run(&run);
+        assert_eq!(phase, "error");
+        assert!(detail.contains("boom"));
     }
 }

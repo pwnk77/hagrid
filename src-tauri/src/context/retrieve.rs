@@ -117,3 +117,23 @@ pub fn build_rag_snippet(chunks: &[RetrievedChunk]) -> String {
         .collect::<Vec<_>>()
         .join("\n\n")
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rag_snippet_contains_source_and_mode() {
+        let chunks = vec![RetrievedChunk {
+            chunk_id: "c1".into(),
+            source_id: "s1".into(),
+            source_name: "Doc A".into(),
+            text: "some snippet".into(),
+            score: 0.9,
+            retrieval_mode: "fallback_keyword".into(),
+        }];
+        let out = build_rag_snippet(&chunks);
+        assert!(out.contains("Doc A"));
+        assert!(out.contains("fallback_keyword"));
+    }
+}
