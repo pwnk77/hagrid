@@ -30,3 +30,27 @@ pub fn attach_resolution_meta(mut draft: Value) -> Value {
     }
     draft
 }
+
+#[cfg(test)]
+mod validate_tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn rejects_unknown_target_column() {
+        let draft = json!({ "target_columns": ["A", "Ghost"] });
+        let pairs = vec![("A".into(), "id-a".into())];
+        let err = validate_plan_columns(&draft, &pairs).unwrap_err();
+        assert!(err.to_string().contains("Ghost"));
+    }
+
+    #[test]
+    fn accepts_known_target_columns() {
+        let draft = json!({ "target_columns": ["A", "B"] });
+        let pairs = vec![
+            ("A".into(), "id-a".into()),
+            ("B".into(), "id-b".into()),
+        ];
+        validate_plan_columns(&draft, &pairs).unwrap();
+    }
+}

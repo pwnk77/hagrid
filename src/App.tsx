@@ -1,11 +1,12 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { save } from "@tauri-apps/plugin-dialog";
 import { writeTextFile } from "@tauri-apps/plugin-fs";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { GenerateDialog } from "./components/CellEditor/GenerateDialog";
 import { ContextPanel } from "./components/ContextPanel";
 import { CostDialog } from "./components/CostDialog";
 import { DataGrid } from "./components/Grid/DataGrid";
+import { GridPromptBar } from "./components/PromptBar/GridPromptBar";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { WorkspaceToolbar } from "./components/WorkspaceToolbar";
 import { useCellUpdateEvents } from "./hooks/useCellUpdateEvents";
@@ -97,8 +98,40 @@ export default function App() {
 
   const gridQ = useGridMeta(gridId);
   const cellsQ = useGridCells(gridId);
-  useCellUpdateEvents(gridId);
+  const { batchProgress, resetBatchProgress } = useCellUpdateEvents(gridId);
   const saveMut = useSaveCellMutation(gridId);
+
+  const exportJson = useCallback(async () => {
+    if (!gridId) return;
+    const path = await save({
+      defaultPath: "grid-export.json",
+      filters: [{ name: "JSON", extensions: ["json"] }],
+    });
+    if (!path) return;
+    const json = await exportGridJson(gridId);
+    await writeTextFile(path, json);
+  }, [gridId]);
+
+  const exportXlsx = useCallback(async () => {
+    if (!gridId) return;
+    const path = await save({
+      defaultPath: "grid-export.xlsx",
+      filters: [{ name: "Excel", extensions: ["xlsx"] }],
+    });
+    if (!path) return;
+    await exportGridXlsx(gridId, path);
+  }, [gridId]);
+
+  const defaultModel = useMemo(() => {
+    const v = settingsQ.data?.find((s) => s.key === "default_model")?.value;
+    return typeof v === "string" ? v : "openai/gpt-4o-mini";
+  }, [settingsQ.data]);
+
+  const invalidateCells = useCallback(() => {
+    if (gridId) {
+      void qc.invalidateQueries({ queryKey: ["cells", gridId] });
+    }
+  }, [qc, gridId]);
 
   const onSave = useCallback(
     (rowIndex: number, columnId: string, value: string | null) => {
@@ -178,33 +211,7 @@ export default function App() {
     );
   }
 
-  const defaultModel =
-    (settingsQ.data?.find((s) => s.key === "default_model")?.value as
-      | string
-      | undefined) ?? "openai/gpt-4o-mini";
-
   const col = grid.columns.find((c) => c.id === gen?.columnId);
-
-  const exportJson = useCallback(async () => {
-    if (!gridId) return;
-    const path = await save({
-      defaultPath: "grid-export.json",
-      filters: [{ name: "JSON", extensions: ["json"] }],
-    });
-    if (!path) return;
-    const json = await exportGridJson(gridId);
-    await writeTextFile(path, json);
-  }, [gridId]);
-
-  const exportXlsx = useCallback(async () => {
-    if (!gridId) return;
-    const path = await save({
-      defaultPath: "grid-export.xlsx",
-      filters: [{ name: "Excel", extensions: ["xlsx"] }],
-    });
-    if (!path) return;
-    await exportGridXlsx(gridId, path);
-  }, [gridId]);
 
   const pipelineHint =
     pipelineQ.data && pipelineQ.data.phase !== "idle"
@@ -236,6 +243,14 @@ export default function App() {
           onExportXlsx={exportXlsx}
           pipelineHint={pipelineHint}
         />
+        <GridPromptBar
+          grid={grid}
+          gridId={gridId}
+          defaultModel={defaultModel}
+          invalidateCells={invalidateCells}
+          resetBatchProgress={resetBatchProgress}
+          batchProgress={batchProgress}
+        />
       </header>
       <div className="app-body">
         <main className="main">
@@ -261,11 +276,7 @@ export default function App() {
           columnId={gen.columnId}
           columnName={col.name}
           columnNames={grid.columns.map((c) => c.name)}
-          defaultModel={
-            typeof defaultModel === "string"
-              ? defaultModel
-              : "openai/gpt-4o-mini"
-          }
+          defaultModel={defaultModel}
           onDone={() =>
             void qc.invalidateQueries({ queryKey: ["cells", gridId] })
           }

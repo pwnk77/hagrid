@@ -1,4 +1,5 @@
 import { useEffect, useState, type KeyboardEvent } from "react";
+import { useColumnMentionMenu } from "../../hooks/useColumnMentionMenu";
 import {
   generateSingleCell,
   listPromptHistory,
@@ -39,9 +40,12 @@ export function GenerateDialog({
   const [useCtx, setUseCtx] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [mentionOpen, setMentionOpen] = useState(false);
-  const [mentionFilter, setMentionFilter] = useState("");
-  const [mentionAnchor, setMentionAnchor] = useState(0);
+  const {
+    mentionOpen,
+    mentionChoices,
+    onPromptChange: onPromptChangeMention,
+    insertMention,
+  } = useColumnMentionMenu(columnNames);
   const [history, setHistory] = useState<PromptHistoryRow[]>([]);
   const [histIdx, setHistIdx] = useState(-1);
 
@@ -50,46 +54,14 @@ export function GenerateDialog({
     setPrompt(`Fill the "${columnName}" cell for this row in one short phrase.`);
     setModel(defaultModel);
     setErr(null);
-    setMentionOpen(false);
     setHistIdx(-1);
     void listPromptHistory(gridId, 50).then(setHistory).catch(() => setHistory([]));
   }, [open, columnName, defaultModel, gridId]);
 
   function onPromptChange(text: string, caret: number) {
-    setPrompt(text);
     setHistIdx(-1);
-    const before = text.slice(0, caret);
-    const at = before.lastIndexOf("@");
-    if (at === -1) {
-      setMentionOpen(false);
-      return;
-    }
-    const frag = before.slice(at + 1);
-    if (frag.includes(" ") || frag.includes("\n")) {
-      setMentionOpen(false);
-      return;
-    }
-    if (at > 0 && before[at - 1] === "\\") {
-      setMentionOpen(false);
-      return;
-    }
-    setMentionAnchor(at);
-    setMentionFilter(frag.toLowerCase());
-    setMentionOpen(true);
+    onPromptChangeMention(text, caret, setPrompt);
   }
-
-  function insertMention(name: string) {
-    const at = mentionAnchor;
-    const before = prompt.slice(0, at);
-    const after = prompt.slice(at).replace(/^@[^\s]*/, "");
-    const next = `${before}@${name}${after}`;
-    setPrompt(next);
-    setMentionOpen(false);
-  }
-
-  const mentionChoices = columnNames.filter((n) =>
-    n.toLowerCase().includes(mentionFilter),
-  );
 
   function applyHistoryEntry(h: PromptHistoryRow) {
     setPrompt(h.promptText);
@@ -188,7 +160,7 @@ export function GenerateDialog({
             <ul className="mention-menu" role="listbox">
               {mentionChoices.map((n) => (
                 <li key={n}>
-                  <button type="button" onClick={() => insertMention(n)}>
+                  <button type="button" onClick={() => insertMention(prompt, setPrompt, n)}>
                     @{n}
                   </button>
                 </li>

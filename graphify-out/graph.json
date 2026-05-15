@@ -9,7 +9,7 @@
       "source_file": "vite.config.ts",
       "source_location": "L1",
       "id": "vite_config_ts",
-      "community": 30,
+      "community": 31,
       "norm_label": "vite.config.ts"
     },
     {
@@ -234,7 +234,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L1",
       "id": "research_code_worker_pool_rs",
-      "community": 10,
+      "community": 9,
       "norm_label": "worker-pool.rs"
     },
     {
@@ -243,7 +243,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L55",
       "id": "code_worker_pool_workerpoolerror",
-      "community": 10,
+      "community": 9,
       "norm_label": "workerpoolerror"
     },
     {
@@ -252,7 +252,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L97",
       "id": "code_worker_pool_batchworkerconfig",
-      "community": 10,
+      "community": 9,
       "norm_label": "batchworkerconfig"
     },
     {
@@ -261,7 +261,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L121",
       "id": "code_worker_pool_batchworkerconfig_default",
-      "community": 10,
+      "community": 9,
       "norm_label": ".default()"
     },
     {
@@ -270,7 +270,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L137",
       "id": "code_worker_pool_batchprogress",
-      "community": 10,
+      "community": 9,
       "norm_label": "batchprogress"
     },
     {
@@ -279,7 +279,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L195",
       "id": "code_worker_pool_batchsummary",
-      "community": 10,
+      "community": 9,
       "norm_label": "batchsummary"
     },
     {
@@ -288,7 +288,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L210",
       "id": "code_worker_pool_celljob",
-      "community": 10,
+      "community": 9,
       "norm_label": "celljob"
     },
     {
@@ -297,7 +297,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L219",
       "id": "code_worker_pool_batchplan",
-      "community": 10,
+      "community": 9,
       "norm_label": "batchplan"
     },
     {
@@ -306,7 +306,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L225",
       "id": "code_worker_pool_planrow",
-      "community": 10,
+      "community": 9,
       "norm_label": "planrow"
     },
     {
@@ -315,7 +315,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L234",
       "id": "code_worker_pool_ratelimiter",
-      "community": 10,
+      "community": 9,
       "norm_label": "ratelimiter"
     },
     {
@@ -324,7 +324,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L245",
       "id": "code_worker_pool_ratelimiter_new",
-      "community": 10,
+      "community": 9,
       "norm_label": ".new()"
     },
     {
@@ -333,7 +333,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L261",
       "id": "code_worker_pool_ratelimiter_acquire",
-      "community": 10,
+      "community": 9,
       "norm_label": ".acquire()"
     },
     {
@@ -342,7 +342,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L284",
       "id": "code_worker_pool_retry_backoff",
-      "community": 10,
+      "community": 9,
       "norm_label": "retry_backoff()"
     },
     {
@@ -351,7 +351,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L303",
       "id": "code_worker_pool_is_retryable",
-      "community": 10,
+      "community": 9,
       "norm_label": "is_retryable()"
     },
     {
@@ -360,7 +360,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L325",
       "id": "code_worker_pool_cellresult",
-      "community": 10,
+      "community": 9,
       "norm_label": "cellresult"
     },
     {
@@ -369,7 +369,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L363",
       "id": "code_worker_pool_batchworkerpool",
-      "community": 10,
+      "community": 9,
       "norm_label": "batchworkerpool"
     },
     {
@@ -378,7 +378,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L373",
       "id": "code_worker_pool_batchworkerpool_new",
-      "community": 10,
+      "community": 9,
       "norm_label": ".new()"
     },
     {
@@ -387,7 +387,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L383",
       "id": "code_worker_pool_batchworkerpool_new_with_cancel",
-      "community": 10,
+      "community": 9,
       "norm_label": ".new_with_cancel()"
     },
     {
@@ -396,7 +396,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L388",
       "id": "code_worker_pool_batchworkerpool_cancellation_token",
-      "community": 10,
+      "community": 9,
       "norm_label": ".cancellation_token()"
     },
     {
@@ -405,7 +405,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L396",
       "id": "code_worker_pool_batchworkerpool_cancel",
-      "community": 10,
+      "community": 9,
       "norm_label": ".cancel()"
     },
     {
@@ -414,7 +414,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L404",
       "id": "code_worker_pool_batchworkerpool_reset_cancel",
-      "community": 10,
+      "community": 9,
       "norm_label": ".reset_cancel()"
     },
     {
@@ -423,7 +423,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L413",
       "id": "code_worker_pool_batchworkerpool_submit_batch",
-      "community": 10,
+      "community": 9,
       "norm_label": ".submit_batch()"
     },
     {
@@ -432,7 +432,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L456",
       "id": "code_worker_pool_batchworkerpool_run_batch",
-      "community": 10,
+      "community": 9,
       "norm_label": ".run_batch()"
     },
     {
@@ -441,7 +441,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L638",
       "id": "code_worker_pool_batchworkerpool_process_cell_with_retry",
-      "community": 10,
+      "community": 9,
       "norm_label": ".process_cell_with_retry()"
     },
     {
@@ -450,7 +450,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L741",
       "id": "code_worker_pool_batchworkerpool_make_processor",
-      "community": 10,
+      "community": 9,
       "norm_label": ".make_processor()"
     },
     {
@@ -459,7 +459,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L759",
       "id": "code_worker_pool_test_basic_batch_execution",
-      "community": 10,
+      "community": 9,
       "norm_label": "test_basic_batch_execution()"
     },
     {
@@ -468,7 +468,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L816",
       "id": "code_worker_pool_test_cancellation",
-      "community": 10,
+      "community": 9,
       "norm_label": "test_cancellation()"
     },
     {
@@ -477,7 +477,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L874",
       "id": "code_worker_pool_test_rate_limiting",
-      "community": 10,
+      "community": 9,
       "norm_label": "test_rate_limiting()"
     },
     {
@@ -486,7 +486,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L928",
       "id": "code_worker_pool_test_retry_logic",
-      "community": 10,
+      "community": 9,
       "norm_label": "test_retry_logic()"
     },
     {
@@ -495,7 +495,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L985",
       "id": "code_worker_pool_test_error_collection",
-      "community": 10,
+      "community": 9,
       "norm_label": "test_error_collection()"
     },
     {
@@ -504,7 +504,7 @@
       "source_file": "research/code/worker-pool.rs",
       "source_location": "L1020",
       "id": "code_worker_pool_make_test_plan",
-      "community": 10,
+      "community": 9,
       "norm_label": "make_test_plan()"
     },
     {
@@ -513,7 +513,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L1",
       "id": "research_code_extractors_rs",
-      "community": 1,
+      "community": 2,
       "norm_label": "extractors.rs"
     },
     {
@@ -522,7 +522,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L38",
       "id": "code_extractors_contenttype",
-      "community": 1,
+      "community": 2,
       "norm_label": "contenttype"
     },
     {
@@ -531,7 +531,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L47",
       "id": "code_extractors_contenttype_fmt",
-      "community": 1,
+      "community": 2,
       "norm_label": ".fmt()"
     },
     {
@@ -540,7 +540,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L60",
       "id": "code_extractors_extractresult",
-      "community": 1,
+      "community": 2,
       "norm_label": "extractresult"
     },
     {
@@ -549,7 +549,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L79",
       "id": "code_extractors_extractionerror",
-      "community": 1,
+      "community": 2,
       "norm_label": "extractionerror"
     },
     {
@@ -558,7 +558,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L110",
       "id": "code_extractors_contentextractor",
-      "community": 1,
+      "community": 2,
       "norm_label": "contentextractor"
     },
     {
@@ -567,7 +567,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L171",
       "id": "code_extractors_pdfextractor",
-      "community": 1,
+      "community": 2,
       "norm_label": "pdfextractor"
     },
     {
@@ -576,7 +576,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L179",
       "id": "code_extractors_pdfextractor_default",
-      "community": 1,
+      "community": 2,
       "norm_label": ".default()"
     },
     {
@@ -585,7 +585,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L188",
       "id": "code_extractors_pdfextractor_new",
-      "community": 1,
+      "community": 2,
       "norm_label": ".new()"
     },
     {
@@ -594,7 +594,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L192",
       "id": "code_extractors_pdfextractor_with_password",
-      "community": 1,
+      "community": 2,
       "norm_label": ".with_password()"
     },
     {
@@ -603,7 +603,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L200",
       "id": "code_extractors_pdfextractor_extract_pages",
-      "community": 1,
+      "community": 2,
       "norm_label": ".extract_pages()"
     },
     {
@@ -612,7 +612,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L232",
       "id": "code_extractors_pdfextractor_extract_bytes",
-      "community": 1,
+      "community": 2,
       "norm_label": ".extract_bytes()"
     },
     {
@@ -621,7 +621,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L261",
       "id": "code_extractors_pdfextractor_extract_with_metadata",
-      "community": 1,
+      "community": 2,
       "norm_label": ".extract_with_metadata()"
     },
     {
@@ -630,7 +630,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L269",
       "id": "code_extractors_pdfextractor_content_type",
-      "community": 1,
+      "community": 2,
       "norm_label": ".content_type()"
     },
     {
@@ -639,7 +639,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L276",
       "id": "code_extractors_pdfextractor_extract_metadata",
-      "community": 1,
+      "community": 2,
       "norm_label": ".extract_metadata()"
     },
     {
@@ -648,7 +648,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L301",
       "id": "code_extractors_htmlextractor",
-      "community": 1,
+      "community": 2,
       "norm_label": "htmlextractor"
     },
     {
@@ -657,7 +657,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L321",
       "id": "code_extractors_htmlextractor_default",
-      "community": 1,
+      "community": 2,
       "norm_label": ".default()"
     },
     {
@@ -666,7 +666,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L333",
       "id": "code_extractors_htmlextractor_new",
-      "community": 1,
+      "community": 2,
       "norm_label": ".new()"
     },
     {
@@ -675,7 +675,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L338",
       "id": "code_extractors_htmlextractor_with_content_selector",
-      "community": 1,
+      "community": 2,
       "norm_label": ".with_content_selector()"
     },
     {
@@ -684,7 +684,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L344",
       "id": "code_extractors_htmlextractor_with_links",
-      "community": 1,
+      "community": 2,
       "norm_label": ".with_links()"
     },
     {
@@ -693,7 +693,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L352",
       "id": "code_extractors_htmlextractor_collect_text",
-      "community": 1,
+      "community": 2,
       "norm_label": ".collect_text()"
     },
     {
@@ -702,7 +702,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L456",
       "id": "code_extractors_htmlextractor_extract_bytes",
-      "community": 1,
+      "community": 2,
       "norm_label": ".extract_bytes()"
     },
     {
@@ -711,7 +711,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L509",
       "id": "code_extractors_htmlextractor_content_type",
-      "community": 1,
+      "community": 2,
       "norm_label": ".content_type()"
     },
     {
@@ -720,7 +720,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L523",
       "id": "code_extractors_html2textextractor",
-      "community": 1,
+      "community": 2,
       "norm_label": "html2textextractor"
     },
     {
@@ -729,7 +729,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L529",
       "id": "code_extractors_html2textextractor_default",
-      "community": 1,
+      "community": 2,
       "norm_label": ".default()"
     },
     {
@@ -738,7 +738,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L535",
       "id": "code_extractors_html2textextractor_new",
-      "community": 1,
+      "community": 2,
       "norm_label": ".new()"
     },
     {
@@ -747,7 +747,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L539",
       "id": "code_extractors_html2textextractor_with_line_width",
-      "community": 1,
+      "community": 2,
       "norm_label": ".with_line_width()"
     },
     {
@@ -756,7 +756,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L545",
       "id": "code_extractors_html2textextractor_extract_bytes",
-      "community": 1,
+      "community": 2,
       "norm_label": ".extract_bytes()"
     },
     {
@@ -765,7 +765,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L552",
       "id": "code_extractors_html2textextractor_content_type",
-      "community": 1,
+      "community": 2,
       "norm_label": ".content_type()"
     },
     {
@@ -774,7 +774,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L565",
       "id": "code_extractors_textextractor",
-      "community": 1,
+      "community": 2,
       "norm_label": "textextractor"
     },
     {
@@ -783,7 +783,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L575",
       "id": "code_extractors_textextractor_default",
-      "community": 1,
+      "community": 2,
       "norm_label": ".default()"
     },
     {
@@ -792,7 +792,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L585",
       "id": "code_extractors_textextractor_new",
-      "community": 1,
+      "community": 2,
       "norm_label": ".new()"
     },
     {
@@ -801,7 +801,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L591",
       "id": "code_extractors_textextractor_extract_bytes",
-      "community": 1,
+      "community": 2,
       "norm_label": ".extract_bytes()"
     },
     {
@@ -810,7 +810,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L612",
       "id": "code_extractors_textextractor_content_type",
-      "community": 1,
+      "community": 2,
       "norm_label": ".content_type()"
     },
     {
@@ -819,7 +819,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L626",
       "id": "code_extractors_filetyperouter",
-      "community": 1,
+      "community": 2,
       "norm_label": "filetyperouter"
     },
     {
@@ -828,7 +828,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L640",
       "id": "code_extractors_filetyperouter_default",
-      "community": 1,
+      "community": 2,
       "norm_label": ".default()"
     },
     {
@@ -837,7 +837,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L652",
       "id": "code_extractors_filetyperouter_new",
-      "community": 1,
+      "community": 2,
       "norm_label": ".new()"
     },
     {
@@ -846,7 +846,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L663",
       "id": "code_extractors_filetyperouter_detect_content_type",
-      "community": 1,
+      "community": 2,
       "norm_label": ".detect_content_type()"
     },
     {
@@ -855,7 +855,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L679",
       "id": "code_extractors_filetyperouter_detect_content_type_from_bytes",
-      "community": 1,
+      "community": 2,
       "norm_label": ".detect_content_type_from_bytes()"
     },
     {
@@ -864,7 +864,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L708",
       "id": "code_extractors_filetyperouter_extract_from_path",
-      "community": 1,
+      "community": 2,
       "norm_label": ".extract_from_path()"
     },
     {
@@ -873,7 +873,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L730",
       "id": "code_extractors_filetyperouter_extract_from_bytes",
-      "community": 1,
+      "community": 2,
       "norm_label": ".extract_from_bytes()"
     },
     {
@@ -882,7 +882,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L767",
       "id": "code_extractors_filetyperouter_extract_as_plain_text",
-      "community": 1,
+      "community": 2,
       "norm_label": ".extract_as_plain_text()"
     },
     {
@@ -891,7 +891,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L777",
       "id": "code_extractors_filetyperouter_with_pdf_password",
-      "community": 1,
+      "community": 2,
       "norm_label": ".with_pdf_password()"
     },
     {
@@ -900,7 +900,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L783",
       "id": "code_extractors_filetyperouter_with_content_selector",
-      "community": 1,
+      "community": 2,
       "norm_label": ".with_content_selector()"
     },
     {
@@ -909,7 +909,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L794",
       "id": "code_extractors_detect_from_magic",
-      "community": 7,
+      "community": 2,
       "norm_label": "detect_from_magic()"
     },
     {
@@ -918,7 +918,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L805",
       "id": "code_extractors_detect_from_extension",
-      "community": 1,
+      "community": 2,
       "norm_label": "detect_from_extension()"
     },
     {
@@ -927,7 +927,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L820",
       "id": "code_extractors_trim_text",
-      "community": 1,
+      "community": 2,
       "norm_label": "trim_text()"
     },
     {
@@ -936,7 +936,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L825",
       "id": "code_extractors_collapse_blank_lines",
-      "community": 1,
+      "community": 2,
       "norm_label": "collapse_blank_lines()"
     },
     {
@@ -945,7 +945,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L865",
       "id": "code_extractors_estimate_tokens",
-      "community": 1,
+      "community": 2,
       "norm_label": "estimate_tokens()"
     },
     {
@@ -954,7 +954,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L876",
       "id": "code_extractors_truncate_to_token_budget",
-      "community": 1,
+      "community": 2,
       "norm_label": "truncate_to_token_budget()"
     },
     {
@@ -963,7 +963,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L910",
       "id": "code_extractors_test_text_extractor_utf8",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_text_extractor_utf8()"
     },
     {
@@ -972,7 +972,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L918",
       "id": "code_extractors_test_text_extractor_bom",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_text_extractor_bom()"
     },
     {
@@ -981,7 +981,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L927",
       "id": "code_extractors_test_text_extractor_line_endings",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_text_extractor_line_endings()"
     },
     {
@@ -990,7 +990,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L935",
       "id": "code_extractors_test_pdf_extractor_too_large",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_pdf_extractor_too_large()"
     },
     {
@@ -999,7 +999,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L945",
       "id": "code_extractors_test_detect_from_extension",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_detect_from_extension()"
     },
     {
@@ -1008,7 +1008,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L971",
       "id": "code_extractors_test_estimate_tokens",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_estimate_tokens()"
     },
     {
@@ -1017,7 +1017,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L982",
       "id": "code_extractors_test_truncate_to_token_budget_small",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_truncate_to_token_budget_small()"
     },
     {
@@ -1026,7 +1026,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L989",
       "id": "code_extractors_test_truncate_to_token_budget_truncated",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_truncate_to_token_budget_truncated()"
     },
     {
@@ -1035,7 +1035,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L997",
       "id": "code_extractors_test_html_extractor_basic",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_html_extractor_basic()"
     },
     {
@@ -1044,7 +1044,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L1006",
       "id": "code_extractors_test_html_extractor_strips_scripts",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_html_extractor_strips_scripts()"
     },
     {
@@ -1053,7 +1053,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L1015",
       "id": "code_extractors_test_html_extractor_with_selector",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_html_extractor_with_selector()"
     },
     {
@@ -1062,7 +1062,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L1029",
       "id": "code_extractors_test_html_extractor_link_preservation",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_html_extractor_link_preservation()"
     },
     {
@@ -1071,7 +1071,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L1037",
       "id": "code_extractors_test_router_detection",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_router_detection()"
     },
     {
@@ -1080,7 +1080,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L1054",
       "id": "code_extractors_test_router_extract_text",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_router_extract_text()"
     },
     {
@@ -1089,7 +1089,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L1070",
       "id": "code_extractors_test_collapse_blank_lines",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_collapse_blank_lines()"
     },
     {
@@ -1098,7 +1098,7 @@
       "source_file": "research/code/extractors.rs",
       "source_location": "L1077",
       "id": "code_extractors_test_html2text_extractor_basic",
-      "community": 1,
+      "community": 2,
       "norm_label": "test_html2text_extractor_basic()"
     },
     {
@@ -1107,7 +1107,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1",
       "id": "research_code_ollama_client_rs",
-      "community": 0,
+      "community": 1,
       "norm_label": "ollama-client.rs"
     },
     {
@@ -1116,7 +1116,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L76",
       "id": "code_ollama_client_ollamaerror",
-      "community": 0,
+      "community": 1,
       "norm_label": "ollamaerror"
     },
     {
@@ -1125,7 +1125,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L147",
       "id": "code_ollama_client_ollamaconfig",
-      "community": 0,
+      "community": 1,
       "norm_label": "ollamaconfig"
     },
     {
@@ -1134,7 +1134,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L184",
       "id": "code_ollama_client_default_host",
-      "community": 0,
+      "community": 1,
       "norm_label": "default_host()"
     },
     {
@@ -1143,7 +1143,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L185",
       "id": "code_ollama_client_default_port",
-      "community": 0,
+      "community": 1,
       "norm_label": "default_port()"
     },
     {
@@ -1152,7 +1152,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L186",
       "id": "code_ollama_client_default_model",
-      "community": 0,
+      "community": 1,
       "norm_label": "default_model()"
     },
     {
@@ -1161,7 +1161,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L187",
       "id": "code_ollama_client_default_timeout",
-      "community": 0,
+      "community": 1,
       "norm_label": "default_timeout()"
     },
     {
@@ -1170,7 +1170,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L188",
       "id": "code_ollama_client_default_auto_pull",
-      "community": 0,
+      "community": 1,
       "norm_label": "default_auto_pull()"
     },
     {
@@ -1179,7 +1179,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L189",
       "id": "code_ollama_client_default_keep_alive",
-      "community": 0,
+      "community": 1,
       "norm_label": "default_keep_alive()"
     },
     {
@@ -1188,7 +1188,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L190",
       "id": "code_ollama_client_default_retries",
-      "community": 0,
+      "community": 1,
       "norm_label": "default_retries()"
     },
     {
@@ -1197,7 +1197,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L193",
       "id": "code_ollama_client_ollamaconfig_default",
-      "community": 0,
+      "community": 1,
       "norm_label": ".default()"
     },
     {
@@ -1206,7 +1206,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L210",
       "id": "code_ollama_client_ollamaconfig_base_url",
-      "community": 0,
+      "community": 1,
       "norm_label": ".base_url()"
     },
     {
@@ -1215,7 +1215,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L215",
       "id": "code_ollama_client_ollamaconfig_v1_url",
-      "community": 0,
+      "community": 1,
       "norm_label": ".v1_url()"
     },
     {
@@ -1224,7 +1224,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L220",
       "id": "code_ollama_client_ollamaconfig_api_url",
-      "community": 0,
+      "community": 1,
       "norm_label": ".api_url()"
     },
     {
@@ -1233,7 +1233,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L225",
       "id": "code_ollama_client_ollamaconfig_custom",
-      "community": 0,
+      "community": 1,
       "norm_label": ".custom()"
     },
     {
@@ -1242,7 +1242,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L239",
       "id": "code_ollama_client_tagsresponse",
-      "community": 0,
+      "community": 1,
       "norm_label": "tagsresponse"
     },
     {
@@ -1251,7 +1251,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L245",
       "id": "code_ollama_client_localmodelinfo",
-      "community": 0,
+      "community": 1,
       "norm_label": "localmodelinfo"
     },
     {
@@ -1260,7 +1260,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L255",
       "id": "code_ollama_client_modeldetails",
-      "community": 0,
+      "community": 1,
       "norm_label": "modeldetails"
     },
     {
@@ -1269,7 +1269,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L266",
       "id": "code_ollama_client_versionresponse",
-      "community": 0,
+      "community": 1,
       "norm_label": "versionresponse"
     },
     {
@@ -1278,7 +1278,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L273",
       "id": "code_ollama_client_pullevent",
-      "community": 0,
+      "community": 1,
       "norm_label": "pullevent"
     },
     {
@@ -1287,7 +1287,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L289",
       "id": "code_ollama_client_psresponse",
-      "community": 0,
+      "community": 1,
       "norm_label": "psresponse"
     },
     {
@@ -1296,7 +1296,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L294",
       "id": "code_ollama_client_runningmodelinfo",
-      "community": 0,
+      "community": 1,
       "norm_label": "runningmodelinfo"
     },
     {
@@ -1305,7 +1305,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L308",
       "id": "code_ollama_client_ollamastatus",
-      "community": 0,
+      "community": 1,
       "norm_label": "ollamastatus"
     },
     {
@@ -1314,7 +1314,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L322",
       "id": "code_ollama_client_ollamastatus_is_available",
-      "community": 0,
+      "community": 1,
       "norm_label": ".is_available()"
     },
     {
@@ -1323,7 +1323,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L338",
       "id": "code_ollama_client_ollamaprovider",
-      "community": 0,
+      "community": 1,
       "norm_label": "ollamaprovider"
     },
     {
@@ -1332,7 +1332,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L347",
       "id": "code_ollama_client_ollamaprovider_new",
-      "community": 0,
+      "community": 1,
       "norm_label": ".new()"
     },
     {
@@ -1341,7 +1341,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L358",
       "id": "code_ollama_client_ollamaprovider_default",
-      "community": 0,
+      "community": 1,
       "norm_label": ".default()"
     },
     {
@@ -1350,7 +1350,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L363",
       "id": "code_ollama_client_ollamaprovider_custom",
-      "community": 0,
+      "community": 1,
       "norm_label": ".custom()"
     },
     {
@@ -1359,7 +1359,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L374",
       "id": "code_ollama_client_ollamaprovider_api_url",
-      "community": 0,
+      "community": 1,
       "norm_label": ".api_url()"
     },
     {
@@ -1368,7 +1368,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L378",
       "id": "code_ollama_client_ollamaprovider_v1_url",
-      "community": 0,
+      "community": 1,
       "norm_label": ".v1_url()"
     },
     {
@@ -1377,7 +1377,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L388",
       "id": "code_ollama_client_ollamaprovider_is_running",
-      "community": 0,
+      "community": 1,
       "norm_label": ".is_running()"
     },
     {
@@ -1386,7 +1386,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L398",
       "id": "code_ollama_client_ollamaprovider_version",
-      "community": 0,
+      "community": 1,
       "norm_label": ".version()"
     },
     {
@@ -1395,7 +1395,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L408",
       "id": "code_ollama_client_ollamaprovider_detect_status",
-      "community": 0,
+      "community": 1,
       "norm_label": ".detect_status()"
     },
     {
@@ -1404,7 +1404,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L461",
       "id": "code_ollama_client_ollamaprovider_list_local_models",
-      "community": 0,
+      "community": 1,
       "norm_label": ".list_local_models()"
     },
     {
@@ -1413,7 +1413,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L493",
       "id": "code_ollama_client_ollamaprovider_model_available",
-      "community": 0,
+      "community": 1,
       "norm_label": ".model_available()"
     },
     {
@@ -1422,7 +1422,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L514",
       "id": "code_ollama_client_ollamaprovider_ensure_model",
-      "community": 0,
+      "community": 1,
       "norm_label": ".ensure_model()"
     },
     {
@@ -1431,7 +1431,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L534",
       "id": "code_ollama_client_ollamaprovider_pull_model",
-      "community": 0,
+      "community": 1,
       "norm_label": ".pull_model()"
     },
     {
@@ -1440,7 +1440,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L574",
       "id": "code_ollama_client_ollamaprovider_pull_model_streaming",
-      "community": 0,
+      "community": 1,
       "norm_label": ".pull_model_streaming()"
     },
     {
@@ -1449,7 +1449,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L631",
       "id": "code_ollama_client_ollamaprovider_list_running_models",
-      "community": 0,
+      "community": 1,
       "norm_label": ".list_running_models()"
     },
     {
@@ -1458,7 +1458,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L654",
       "id": "code_ollama_client_ollamaprovider_unload_model",
-      "community": 0,
+      "community": 1,
       "norm_label": ".unload_model()"
     },
     {
@@ -1467,7 +1467,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L676",
       "id": "code_ollama_client_ollamaprovider_show_model",
-      "community": 0,
+      "community": 1,
       "norm_label": ".show_model()"
     },
     {
@@ -1476,7 +1476,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L705",
       "id": "code_ollama_client_ollamaprovider_native_chat",
-      "community": 0,
+      "community": 1,
       "norm_label": ".native_chat()"
     },
     {
@@ -1485,7 +1485,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L752",
       "id": "code_ollama_client_nativechatresponse",
-      "community": 0,
+      "community": 1,
       "norm_label": "nativechatresponse"
     },
     {
@@ -1494,7 +1494,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L768",
       "id": "code_ollama_client_nativemessage",
-      "community": 0,
+      "community": 1,
       "norm_label": "nativemessage"
     },
     {
@@ -1503,7 +1503,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L777",
       "id": "code_ollama_client_ollamaprovider_name",
-      "community": 0,
+      "community": 1,
       "norm_label": ".name()"
     },
     {
@@ -1512,7 +1512,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L781",
       "id": "code_ollama_client_ollamaprovider_default_model",
-      "community": 0,
+      "community": 1,
       "norm_label": ".default_model()"
     },
     {
@@ -1521,7 +1521,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L789",
       "id": "code_ollama_client_ollamaprovider_chat",
-      "community": 0,
+      "community": 1,
       "norm_label": ".chat()"
     },
     {
@@ -1530,7 +1530,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L845",
       "id": "code_ollama_client_ollamaprovider_chat_stream",
-      "community": 0,
+      "community": 1,
       "norm_label": ".chat_stream()"
     },
     {
@@ -1539,7 +1539,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L966",
       "id": "code_ollama_client_ollamaprovider_list_models",
-      "community": 0,
+      "community": 1,
       "norm_label": ".list_models()"
     },
     {
@@ -1548,7 +1548,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1001",
       "id": "code_ollama_client_ollamaprovider_parse_api_error",
-      "community": 0,
+      "community": 1,
       "norm_label": ".parse_api_error()"
     },
     {
@@ -1557,7 +1557,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1007",
       "id": "code_ollama_client_parse_api_error_static",
-      "community": 0,
+      "community": 1,
       "norm_label": "parse_api_error_static()"
     },
     {
@@ -1584,7 +1584,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1108",
       "id": "code_ollama_client_test_default_config",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_default_config()"
     },
     {
@@ -1593,7 +1593,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1118",
       "id": "code_ollama_client_test_v1_url",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_v1_url()"
     },
     {
@@ -1602,7 +1602,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1124",
       "id": "code_ollama_client_test_api_url",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_api_url()"
     },
     {
@@ -1611,7 +1611,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1130",
       "id": "code_ollama_client_test_custom_config",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_custom_config()"
     },
     {
@@ -1620,7 +1620,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1138",
       "id": "code_ollama_client_test_deserialize_tags_response",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_deserialize_tags_response()"
     },
     {
@@ -1629,7 +1629,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1169",
       "id": "code_ollama_client_test_deserialize_version_response",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_deserialize_version_response()"
     },
     {
@@ -1638,7 +1638,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1176",
       "id": "code_ollama_client_test_deserialize_native_chat_response",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_deserialize_native_chat_response()"
     },
     {
@@ -1647,7 +1647,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1205",
       "id": "code_ollama_client_test_ollama_error_conversion",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_ollama_error_conversion()"
     },
     {
@@ -1656,7 +1656,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1218",
       "id": "code_ollama_client_test_ollama_status",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_ollama_status()"
     },
     {
@@ -1665,7 +1665,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1234",
       "id": "code_ollama_client_test_pull_event_deserialize_status",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_pull_event_deserialize_status()"
     },
     {
@@ -1674,7 +1674,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1244",
       "id": "code_ollama_client_test_pull_event_deserialize_progress",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_pull_event_deserialize_progress()"
     },
     {
@@ -1683,7 +1683,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1259",
       "id": "code_ollama_client_test_parse_openai_compatible_error",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_parse_openai_compatible_error()"
     },
     {
@@ -1692,7 +1692,7 @@
       "source_file": "research/code/ollama-client.rs",
       "source_location": "L1269",
       "id": "code_ollama_client_test_parse_rate_limit_error",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_parse_rate_limit_error()"
     },
     {
@@ -1737,7 +1737,7 @@
       "source_file": "research/code/openrouter-client.rs",
       "source_location": "L133",
       "id": "code_openrouter_client_agentkind_from_str",
-      "community": 0,
+      "community": 1,
       "norm_label": ".from_str()"
     },
     {
@@ -3024,7 +3024,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L912",
       "id": "code_opencode_client_test_parse_usage_usage",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_parse_usage_usage()"
     },
     {
@@ -3033,7 +3033,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L946",
       "id": "code_opencode_client_test_parse_streaming_chunk",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_parse_streaming_chunk()"
     },
     {
@@ -3042,7 +3042,7 @@
       "source_file": "research/code/opencode-client.rs",
       "source_location": "L972",
       "id": "code_opencode_client_test_parse_streaming_chunk_with_reasoning",
-      "community": 0,
+      "community": 1,
       "norm_label": "test_parse_streaming_chunk_with_reasoning()"
     },
     {
@@ -3069,7 +3069,7 @@
       "source_file": "research/code/cell-components.tsx",
       "source_location": "L1",
       "id": "research_code_cell_components_tsx",
-      "community": 17,
+      "community": 16,
       "norm_label": "cell-components.tsx"
     },
     {
@@ -3078,7 +3078,7 @@
       "source_file": "research/code/cell-components.tsx",
       "source_location": "L92",
       "id": "code_cell_components_usecelleditstate",
-      "community": 17,
+      "community": 16,
       "norm_label": "usecelleditstate()"
     },
     {
@@ -3087,7 +3087,7 @@
       "source_file": "research/code/cell-components.tsx",
       "source_location": "L147",
       "id": "code_cell_components_usegridkeyboardnavigation",
-      "community": 17,
+      "community": 16,
       "norm_label": "usegridkeyboardnavigation()"
     },
     {
@@ -3096,7 +3096,7 @@
       "source_file": "research/code/cell-components.tsx",
       "source_location": "L551",
       "id": "code_cell_components_animate",
-      "community": 17,
+      "community": 16,
       "norm_label": "animate()"
     },
     {
@@ -3105,7 +3105,7 @@
       "source_file": "research/code/cell-components.tsx",
       "source_location": "L1579",
       "id": "code_cell_components_handler",
-      "community": 17,
+      "community": 16,
       "norm_label": "handler()"
     },
     {
@@ -3114,7 +3114,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L1",
       "id": "research_code_libsql_queries_rs",
-      "community": 7,
+      "community": 0,
       "norm_label": "libsql-queries.rs"
     },
     {
@@ -3123,7 +3123,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L46",
       "id": "code_libsql_queries_project",
-      "community": 7,
+      "community": 0,
       "norm_label": "project"
     },
     {
@@ -3132,7 +3132,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L56",
       "id": "code_libsql_queries_grid",
-      "community": 7,
+      "community": 0,
       "norm_label": "grid"
     },
     {
@@ -3141,7 +3141,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L67",
       "id": "code_libsql_queries_columndef",
-      "community": 7,
+      "community": 0,
       "norm_label": "columndef"
     },
     {
@@ -3150,7 +3150,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L80",
       "id": "code_libsql_queries_cell",
-      "community": 7,
+      "community": 0,
       "norm_label": "cell"
     },
     {
@@ -3159,7 +3159,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L92",
       "id": "code_libsql_queries_contextsource",
-      "community": 7,
+      "community": 0,
       "norm_label": "contextsource"
     },
     {
@@ -3168,7 +3168,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L105",
       "id": "code_libsql_queries_cellembedding",
-      "community": 7,
+      "community": 0,
       "norm_label": "cellembedding"
     },
     {
@@ -3177,7 +3177,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L115",
       "id": "code_libsql_queries_generationlog",
-      "community": 7,
+      "community": 0,
       "norm_label": "generationlog"
     },
     {
@@ -3186,7 +3186,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L131",
       "id": "code_libsql_queries_vectorsearchresult",
-      "community": 7,
+      "community": 0,
       "norm_label": "vectorsearchresult"
     },
     {
@@ -3195,7 +3195,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L142",
       "id": "code_libsql_queries_ftssearchresult",
-      "community": 7,
+      "community": 0,
       "norm_label": "ftssearchresult"
     },
     {
@@ -3204,7 +3204,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L160",
       "id": "code_libsql_queries_database",
-      "community": 7,
+      "community": 0,
       "norm_label": "database"
     },
     {
@@ -3213,7 +3213,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L168",
       "id": "code_libsql_queries_database_open",
-      "community": 7,
+      "community": 2,
       "norm_label": ".open()"
     },
     {
@@ -3222,7 +3222,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L184",
       "id": "code_libsql_queries_database_open_in_memory",
-      "community": 7,
+      "community": 0,
       "norm_label": ".open_in_memory()"
     },
     {
@@ -3231,7 +3231,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L199",
       "id": "code_libsql_queries_database_connection",
-      "community": 0,
+      "community": 1,
       "norm_label": ".connection()"
     },
     {
@@ -3240,7 +3240,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L208",
       "id": "code_libsql_queries_database_run_migrations",
-      "community": 7,
+      "community": 2,
       "norm_label": ".run_migrations()"
     },
     {
@@ -3249,7 +3249,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L417",
       "id": "code_libsql_queries_database_create_project",
-      "community": 7,
+      "community": 0,
       "norm_label": ".create_project()"
     },
     {
@@ -3258,7 +3258,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L437",
       "id": "code_libsql_queries_database_get_project",
-      "community": 7,
+      "community": 0,
       "norm_label": ".get_project()"
     },
     {
@@ -3267,7 +3267,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L460",
       "id": "code_libsql_queries_database_list_projects",
-      "community": 2,
+      "community": 0,
       "norm_label": ".list_projects()"
     },
     {
@@ -3276,7 +3276,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L483",
       "id": "code_libsql_queries_database_update_project",
-      "community": 7,
+      "community": 0,
       "norm_label": ".update_project()"
     },
     {
@@ -3285,7 +3285,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L494",
       "id": "code_libsql_queries_database_delete_project",
-      "community": 7,
+      "community": 0,
       "norm_label": ".delete_project()"
     },
     {
@@ -3294,7 +3294,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L506",
       "id": "code_libsql_queries_database_create_grid",
-      "community": 7,
+      "community": 0,
       "norm_label": ".create_grid()"
     },
     {
@@ -3303,7 +3303,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L526",
       "id": "code_libsql_queries_database_get_project_grids",
-      "community": 2,
+      "community": 0,
       "norm_label": ".get_project_grids()"
     },
     {
@@ -3312,7 +3312,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L551",
       "id": "code_libsql_queries_database_delete_grid",
-      "community": 7,
+      "community": 0,
       "norm_label": ".delete_grid()"
     },
     {
@@ -3321,7 +3321,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L563",
       "id": "code_libsql_queries_database_create_column",
-      "community": 7,
+      "community": 0,
       "norm_label": ".create_column()"
     },
     {
@@ -3330,7 +3330,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L594",
       "id": "code_libsql_queries_database_get_grid_columns",
-      "community": 2,
+      "community": 0,
       "norm_label": ".get_grid_columns()"
     },
     {
@@ -3339,7 +3339,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L625",
       "id": "code_libsql_queries_database_set_cell",
-      "community": 7,
+      "community": 0,
       "norm_label": ".set_cell()"
     },
     {
@@ -3348,7 +3348,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L648",
       "id": "code_libsql_queries_database_get_grid_cells",
-      "community": 2,
+      "community": 0,
       "norm_label": ".get_grid_cells()"
     },
     {
@@ -3357,7 +3357,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L674",
       "id": "code_libsql_queries_database_get_grid_row",
-      "community": 2,
+      "community": 0,
       "norm_label": ".get_grid_row()"
     },
     {
@@ -3366,7 +3366,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L703",
       "id": "code_libsql_queries_database_batch_save_cells",
-      "community": 7,
+      "community": 0,
       "norm_label": ".batch_save_cells()"
     },
     {
@@ -3375,7 +3375,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L751",
       "id": "code_libsql_queries_database_create_context_source",
-      "community": 7,
+      "community": 0,
       "norm_label": ".create_context_source()"
     },
     {
@@ -3384,7 +3384,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L782",
       "id": "code_libsql_queries_database_get_project_context_sources",
-      "community": 2,
+      "community": 0,
       "norm_label": ".get_project_context_sources()"
     },
     {
@@ -3393,7 +3393,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L816",
       "id": "code_libsql_queries_database_store_embedding",
-      "community": 7,
+      "community": 0,
       "norm_label": ".store_embedding()"
     },
     {
@@ -3402,7 +3402,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L842",
       "id": "code_libsql_queries_database_vector_search",
-      "community": 2,
+      "community": 0,
       "norm_label": ".vector_search()"
     },
     {
@@ -3411,7 +3411,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L881",
       "id": "code_libsql_queries_database_vector_search_l2",
-      "community": 2,
+      "community": 0,
       "norm_label": ".vector_search_l2()"
     },
     {
@@ -3420,7 +3420,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L920",
       "id": "code_libsql_queries_database_blob_to_embedding",
-      "community": 7,
+      "community": 0,
       "norm_label": ".blob_to_embedding()"
     },
     {
@@ -3429,7 +3429,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L927",
       "id": "code_libsql_queries_database_embedding_to_blob",
-      "community": 7,
+      "community": 0,
       "norm_label": ".embedding_to_blob()"
     },
     {
@@ -3438,7 +3438,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L949",
       "id": "code_libsql_queries_database_search_cells",
-      "community": 2,
+      "community": 0,
       "norm_label": ".search_cells()"
     },
     {
@@ -3447,7 +3447,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L987",
       "id": "code_libsql_queries_database_rebuild_fts_index",
-      "community": 7,
+      "community": 0,
       "norm_label": ".rebuild_fts_index()"
     },
     {
@@ -3456,7 +3456,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L1009",
       "id": "code_libsql_queries_database_optimize_fts_index",
-      "community": 7,
+      "community": 0,
       "norm_label": ".optimize_fts_index()"
     },
     {
@@ -3465,7 +3465,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L1021",
       "id": "code_libsql_queries_database_log_generation",
-      "community": 7,
+      "community": 0,
       "norm_label": ".log_generation()"
     },
     {
@@ -3474,7 +3474,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L1068",
       "id": "code_libsql_queries_database_get_generation_logs",
-      "community": 2,
+      "community": 0,
       "norm_label": ".get_generation_logs()"
     },
     {
@@ -3483,7 +3483,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L1107",
       "id": "code_libsql_queries_database_clean_old_generation_logs",
-      "community": 7,
+      "community": 0,
       "norm_label": ".clean_old_generation_logs()"
     },
     {
@@ -3492,7 +3492,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L1128",
       "id": "code_libsql_queries_test_create_and_get_project",
-      "community": 7,
+      "community": 0,
       "norm_label": "test_create_and_get_project()"
     },
     {
@@ -3501,7 +3501,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L1142",
       "id": "code_libsql_queries_test_batch_save_cells",
-      "community": 7,
+      "community": 0,
       "norm_label": "test_batch_save_cells()"
     },
     {
@@ -3510,7 +3510,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L1193",
       "id": "code_libsql_queries_test_vector_search",
-      "community": 2,
+      "community": 0,
       "norm_label": "test_vector_search()"
     },
     {
@@ -3519,7 +3519,7 @@
       "source_file": "research/code/libsql-queries.rs",
       "source_location": "L1233",
       "id": "code_libsql_queries_test_generation_log",
-      "community": 7,
+      "community": 0,
       "norm_label": "test_generation_log()"
     },
     {
@@ -3528,7 +3528,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L1",
       "id": "research_code_tauri_commands_rs",
-      "community": 8,
+      "community": 7,
       "norm_label": "tauri-commands.rs"
     },
     {
@@ -3537,7 +3537,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L38",
       "id": "code_tauri_commands_griderror",
-      "community": 8,
+      "community": 7,
       "norm_label": "griderror"
     },
     {
@@ -3546,7 +3546,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L70",
       "id": "code_tauri_commands_griderror_serialize",
-      "community": 8,
+      "community": 7,
       "norm_label": ".serialize()"
     },
     {
@@ -3555,7 +3555,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L101",
       "id": "code_tauri_commands_griderror_kind",
-      "community": 8,
+      "community": 7,
       "norm_label": ".kind()"
     },
     {
@@ -3564,7 +3564,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L121",
       "id": "code_tauri_commands_appstate",
-      "community": 8,
+      "community": 7,
       "norm_label": "appstate"
     },
     {
@@ -3573,7 +3573,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L134",
       "id": "code_tauri_commands_mockdb",
-      "community": 8,
+      "community": 7,
       "norm_label": "mockdb"
     },
     {
@@ -3582,7 +3582,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L140",
       "id": "code_tauri_commands_mockdb_new",
-      "community": 8,
+      "community": 7,
       "norm_label": ".new()"
     },
     {
@@ -3591,7 +3591,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L150",
       "id": "code_tauri_commands_appconfig",
-      "community": 8,
+      "community": 7,
       "norm_label": "appconfig"
     },
     {
@@ -3600,7 +3600,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L159",
       "id": "code_tauri_commands_appconfig_default",
-      "community": 8,
+      "community": 7,
       "norm_label": ".default()"
     },
     {
@@ -3609,7 +3609,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L175",
       "id": "code_tauri_commands_gridmeta",
-      "community": 8,
+      "community": 7,
       "norm_label": "gridmeta"
     },
     {
@@ -3618,7 +3618,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L183",
       "id": "code_tauri_commands_columndef",
-      "community": 8,
+      "community": 7,
       "norm_label": "columndef"
     },
     {
@@ -3627,7 +3627,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L191",
       "id": "code_tauri_commands_columnkind",
-      "community": 8,
+      "community": 7,
       "norm_label": "columnkind"
     },
     {
@@ -3636,7 +3636,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L200",
       "id": "code_tauri_commands_cellrow",
-      "community": 8,
+      "community": 7,
       "norm_label": "cellrow"
     },
     {
@@ -3645,7 +3645,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L211",
       "id": "code_tauri_commands_cellstatus",
-      "community": 8,
+      "community": 7,
       "norm_label": "cellstatus"
     },
     {
@@ -3654,7 +3654,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L220",
       "id": "code_tauri_commands_generationtask",
-      "community": 8,
+      "community": 7,
       "norm_label": "generationtask"
     },
     {
@@ -3663,7 +3663,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L235",
       "id": "code_tauri_commands_griddata",
-      "community": 8,
+      "community": 7,
       "norm_label": "griddata"
     },
     {
@@ -3672,7 +3672,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L244",
       "id": "code_tauri_commands_gridrow",
-      "community": 8,
+      "community": 7,
       "norm_label": "gridrow"
     },
     {
@@ -3681,7 +3681,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L250",
       "id": "code_tauri_commands_cellvalue",
-      "community": 8,
+      "community": 7,
       "norm_label": "cellvalue"
     },
     {
@@ -3690,7 +3690,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L257",
       "id": "code_tauri_commands_generationstatus",
-      "community": 8,
+      "community": 7,
       "norm_label": "generationstatus"
     },
     {
@@ -3699,7 +3699,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L270",
       "id": "code_tauri_commands_cellupdatedpayload",
-      "community": 8,
+      "community": 7,
       "norm_label": "cellupdatedpayload"
     },
     {
@@ -3708,7 +3708,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L279",
       "id": "code_tauri_commands_generationprogresspayload",
-      "community": 8,
+      "community": 7,
       "norm_label": "generationprogresspayload"
     },
     {
@@ -3717,7 +3717,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L294",
       "id": "code_tauri_commands_generationstreamevent",
-      "community": 8,
+      "community": 7,
       "norm_label": "generationstreamevent"
     },
     {
@@ -3726,7 +3726,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L322",
       "id": "code_tauri_commands_load_grid",
-      "community": 8,
+      "community": 7,
       "norm_label": "load_grid()"
     },
     {
@@ -3735,7 +3735,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L386",
       "id": "code_tauri_commands_save_cell",
-      "community": 8,
+      "community": 7,
       "norm_label": "save_cell()"
     },
     {
@@ -3744,7 +3744,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L448",
       "id": "code_tauri_commands_create_grid",
-      "community": 8,
+      "community": 7,
       "norm_label": "create_grid()"
     },
     {
@@ -3753,7 +3753,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L496",
       "id": "code_tauri_commands_generate_cells",
-      "community": 8,
+      "community": 7,
       "norm_label": "generate_cells()"
     },
     {
@@ -3762,7 +3762,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L677",
       "id": "code_tauri_commands_cancel_generation",
-      "community": 8,
+      "community": 7,
       "norm_label": "cancel_generation()"
     },
     {
@@ -3771,7 +3771,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L696",
       "id": "code_tauri_commands_get_generation_status",
-      "community": 8,
+      "community": 7,
       "norm_label": "get_generation_status()"
     },
     {
@@ -3780,7 +3780,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L728",
       "id": "code_tauri_commands_simulate_llm_call",
-      "community": 8,
+      "community": 7,
       "norm_label": "simulate_llm_call()"
     },
     {
@@ -3789,7 +3789,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L747",
       "id": "code_tauri_commands_make_test_state",
-      "community": 8,
+      "community": 7,
       "norm_label": "make_test_state()"
     },
     {
@@ -3798,7 +3798,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L790",
       "id": "code_tauri_commands_test_load_grid_not_found",
-      "community": 8,
+      "community": 7,
       "norm_label": "test_load_grid_not_found()"
     },
     {
@@ -3807,7 +3807,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L807",
       "id": "code_tauri_commands_test_create_grid",
-      "community": 8,
+      "community": 7,
       "norm_label": "test_create_grid()"
     },
     {
@@ -3816,7 +3816,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L827",
       "id": "code_tauri_commands_test_create_grid_empty_name",
-      "community": 8,
+      "community": 7,
       "norm_label": "test_create_grid_empty_name()"
     },
     {
@@ -3825,7 +3825,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L848",
       "id": "code_tauri_commands_test_create_grid_no_columns",
-      "community": 8,
+      "community": 7,
       "norm_label": "test_create_grid_no_columns()"
     },
     {
@@ -3834,7 +3834,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L866",
       "id": "code_tauri_commands_test_save_and_load_cell",
-      "community": 8,
+      "community": 7,
       "norm_label": "test_save_and_load_cell()"
     },
     {
@@ -3843,7 +3843,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L897",
       "id": "code_tauri_commands_test_generate_and_cancel",
-      "community": 8,
+      "community": 7,
       "norm_label": "test_generate_and_cancel()"
     },
     {
@@ -3852,7 +3852,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L936",
       "id": "code_tauri_commands_test_cancel_nonexistent_task",
-      "community": 8,
+      "community": 7,
       "norm_label": "test_cancel_nonexistent_task()"
     },
     {
@@ -3861,7 +3861,7 @@
       "source_file": "research/code/tauri-commands.rs",
       "source_location": "L951",
       "id": "code_tauri_commands_test_generate_with_invalid_grid",
-      "community": 8,
+      "community": 7,
       "norm_label": "test_generate_with_invalid_grid()"
     },
     {
@@ -3888,7 +3888,7 @@
       "source_file": "src-tauri/src/cell_status.rs",
       "source_location": "L1",
       "id": "src_tauri_src_cell_status_rs",
-      "community": 18,
+      "community": 10,
       "norm_label": "cell_status.rs"
     },
     {
@@ -3897,7 +3897,7 @@
       "source_file": "src-tauri/src/cell_status.rs",
       "source_location": "L7",
       "id": "src_cell_status_cellstatus",
-      "community": 18,
+      "community": 10,
       "norm_label": "cellstatus"
     },
     {
@@ -3906,7 +3906,7 @@
       "source_file": "src-tauri/src/cell_status.rs",
       "source_location": "L17",
       "id": "src_cell_status_cellstatus_as_db_str",
-      "community": 18,
+      "community": 10,
       "norm_label": ".as_db_str()"
     },
     {
@@ -3915,7 +3915,7 @@
       "source_file": "src-tauri/src/cell_status.rs",
       "source_location": "L28",
       "id": "src_cell_status_cellstatus_from_db_str",
-      "community": 18,
+      "community": 10,
       "norm_label": ".from_db_str()"
     },
     {
@@ -3924,7 +3924,7 @@
       "source_file": "src-tauri/src/cell_status.rs",
       "source_location": "L42",
       "id": "src_cell_status_cellstatus_fmt",
-      "community": 18,
+      "community": 10,
       "norm_label": ".fmt()"
     },
     {
@@ -3978,7 +3978,7 @@
       "source_file": "src-tauri/src/lib.rs",
       "source_location": "L1",
       "id": "src_tauri_src_lib_rs",
-      "community": 2,
+      "community": 0,
       "norm_label": "lib.rs"
     },
     {
@@ -3987,7 +3987,7 @@
       "source_file": "src-tauri/src/lib.rs",
       "source_location": "L31",
       "id": "src_lib_run",
-      "community": 2,
+      "community": 0,
       "norm_label": "run()"
     },
     {
@@ -4059,7 +4059,7 @@
       "source_file": "src-tauri/src/db.rs",
       "source_location": "L1",
       "id": "src_tauri_src_db_rs",
-      "community": 7,
+      "community": 0,
       "norm_label": "db.rs"
     },
     {
@@ -4068,7 +4068,7 @@
       "source_file": "src-tauri/src/db.rs",
       "source_location": "L10",
       "id": "src_db_db_path",
-      "community": 7,
+      "community": 0,
       "norm_label": "db_path()"
     },
     {
@@ -4077,7 +4077,7 @@
       "source_file": "src-tauri/src/db.rs",
       "source_location": "L18",
       "id": "src_db_ensure_db_dir",
-      "community": 7,
+      "community": 0,
       "norm_label": "ensure_db_dir()"
     },
     {
@@ -4086,7 +4086,7 @@
       "source_file": "src-tauri/src/db.rs",
       "source_location": "L29",
       "id": "src_db_init_db",
-      "community": 7,
+      "community": 0,
       "norm_label": "init_db()"
     },
     {
@@ -4095,7 +4095,7 @@
       "source_file": "src-tauri/src/db.rs",
       "source_location": "L41",
       "id": "src_db_run_migrations",
-      "community": 7,
+      "community": 0,
       "norm_label": "run_migrations()"
     },
     {
@@ -4104,7 +4104,7 @@
       "source_file": "src-tauri/src/db.rs",
       "source_location": "L57",
       "id": "src_db_health_check",
-      "community": 7,
+      "community": 0,
       "norm_label": "health_check()"
     },
     {
@@ -4113,7 +4113,7 @@
       "source_file": "src-tauri/src/db.rs",
       "source_location": "L141",
       "id": "src_db_init_and_verify",
-      "community": 7,
+      "community": 0,
       "norm_label": "init_and_verify()"
     },
     {
@@ -4122,7 +4122,7 @@
       "source_file": "src-tauri/src/planner.rs",
       "source_location": "L1",
       "id": "src_tauri_src_planner_rs",
-      "community": 9,
+      "community": 8,
       "norm_label": "planner.rs"
     },
     {
@@ -4131,7 +4131,7 @@
       "source_file": "src-tauri/src/planner.rs",
       "source_location": "L6",
       "id": "src_planner_planner_user_message",
-      "community": 9,
+      "community": 8,
       "norm_label": "planner_user_message()"
     },
     {
@@ -4140,7 +4140,7 @@
       "source_file": "src-tauri/src/planner.rs",
       "source_location": "L18",
       "id": "src_planner_planner_system_prompt",
-      "community": 9,
+      "community": 8,
       "norm_label": "planner_system_prompt()"
     },
     {
@@ -4149,7 +4149,7 @@
       "source_file": "src-tauri/src/graph_sync.rs",
       "source_location": "L1",
       "id": "src_tauri_src_graph_sync_rs",
-      "community": 2,
+      "community": 10,
       "norm_label": "graph_sync.rs"
     },
     {
@@ -4158,7 +4158,7 @@
       "source_file": "src-tauri/src/graph_sync.rs",
       "source_location": "L13",
       "id": "src_graph_sync_mark_dependents_stale",
-      "community": 2,
+      "community": 0,
       "norm_label": "mark_dependents_stale()"
     },
     {
@@ -4167,7 +4167,7 @@
       "source_file": "src-tauri/src/graph_sync.rs",
       "source_location": "L53",
       "id": "src_graph_sync_sync_graph_edges",
-      "community": 2,
+      "community": 10,
       "norm_label": "sync_graph_edges()"
     },
     {
@@ -4176,7 +4176,7 @@
       "source_file": "src-tauri/src/graph_sync.rs",
       "source_location": "L91",
       "id": "src_graph_sync_grid_has_dependency_cycle",
-      "community": 2,
+      "community": 10,
       "norm_label": "grid_has_dependency_cycle()"
     },
     {
@@ -4185,7 +4185,7 @@
       "source_file": "src-tauri/src/graph_sync.rs",
       "source_location": "L118",
       "id": "src_graph_sync_ensure_grid_acyclic",
-      "community": 2,
+      "community": 10,
       "norm_label": "ensure_grid_acyclic()"
     },
     {
@@ -4194,7 +4194,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L1",
       "id": "src_tauri_src_status_rs",
-      "community": 16,
+      "community": 10,
       "norm_label": "status.rs"
     },
     {
@@ -4203,7 +4203,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L6",
       "id": "src_status_statustransitionerror",
-      "community": 16,
+      "community": 10,
       "norm_label": "statustransitionerror"
     },
     {
@@ -4212,7 +4212,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L11",
       "id": "src_status_statustransitionerror_fmt",
-      "community": 16,
+      "community": 10,
       "norm_label": ".fmt()"
     },
     {
@@ -4221,7 +4221,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L20",
       "id": "src_status_can_transition",
-      "community": 2,
+      "community": 10,
       "norm_label": "can_transition()"
     },
     {
@@ -4230,7 +4230,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L52",
       "id": "src_status_empty_to_generating_ok",
-      "community": 16,
+      "community": 10,
       "norm_label": "empty_to_generating_ok()"
     },
     {
@@ -4239,7 +4239,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L57",
       "id": "src_status_ai_done_to_generating_ok",
-      "community": 16,
+      "community": 10,
       "norm_label": "ai_done_to_generating_ok()"
     },
     {
@@ -4248,7 +4248,7 @@
       "source_file": "src-tauri/src/status.rs",
       "source_location": "L62",
       "id": "src_status_empty_to_ai_done_invalid",
-      "community": 16,
+      "community": 10,
       "norm_label": "empty_to_ai_done_invalid()"
     },
     {
@@ -4275,7 +4275,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L1",
       "id": "src_tauri_src_mentions_rs",
-      "community": 2,
+      "community": 0,
       "norm_label": "mentions.rs"
     },
     {
@@ -4284,7 +4284,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L6",
       "id": "src_mentions_extract_mentions",
-      "community": 2,
+      "community": 0,
       "norm_label": "extract_mentions()"
     },
     {
@@ -4293,7 +4293,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L40",
       "id": "src_mentions_interpolate_row_mentions",
-      "community": 2,
+      "community": 0,
       "norm_label": "interpolate_row_mentions()"
     },
     {
@@ -4302,7 +4302,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L81",
       "id": "src_mentions_to_double_brace_planner",
-      "community": 2,
+      "community": 0,
       "norm_label": "to_double_brace_planner()"
     },
     {
@@ -4311,7 +4311,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L123",
       "id": "src_mentions_extracts_unique_mentions",
-      "community": 2,
+      "community": 0,
       "norm_label": "extracts_unique_mentions()"
     },
     {
@@ -4320,7 +4320,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L129",
       "id": "src_mentions_skips_escaped",
-      "community": 2,
+      "community": 0,
       "norm_label": "skips_escaped()"
     },
     {
@@ -4329,7 +4329,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L135",
       "id": "src_mentions_double_brace_planner",
-      "community": 2,
+      "community": 0,
       "norm_label": "double_brace_planner()"
     },
     {
@@ -4338,7 +4338,7 @@
       "source_file": "src-tauri/src/mentions.rs",
       "source_location": "L144",
       "id": "src_mentions_interpolates",
-      "community": 2,
+      "community": 0,
       "norm_label": "interpolates()"
     },
     {
@@ -4347,7 +4347,7 @@
       "source_file": "src-tauri/src/main.rs",
       "source_location": "L1",
       "id": "src_tauri_src_main_rs",
-      "community": 2,
+      "community": 0,
       "norm_label": "main.rs"
     },
     {
@@ -4356,7 +4356,7 @@
       "source_file": "src-tauri/src/main.rs",
       "source_location": "L3",
       "id": "src_main_main",
-      "community": 2,
+      "community": 0,
       "norm_label": "main()"
     },
     {
@@ -4365,7 +4365,7 @@
       "source_file": "src-tauri/src/pipeline.rs",
       "source_location": "L1",
       "id": "src_tauri_src_pipeline_rs",
-      "community": 9,
+      "community": 8,
       "norm_label": "pipeline.rs"
     },
     {
@@ -4374,7 +4374,7 @@
       "source_file": "src-tauri/src/pipeline.rs",
       "source_location": "L8",
       "id": "src_pipeline_upsert_pipeline",
-      "community": 9,
+      "community": 8,
       "norm_label": "upsert_pipeline()"
     },
     {
@@ -4383,7 +4383,7 @@
       "source_file": "src-tauri/src/pipeline.rs",
       "source_location": "L31",
       "id": "src_pipeline_read_pipeline",
-      "community": 9,
+      "community": 8,
       "norm_label": "read_pipeline()"
     },
     {
@@ -4392,7 +4392,7 @@
       "source_file": "src-tauri/src/orchestrator.rs",
       "source_location": "L1",
       "id": "src_tauri_src_orchestrator_rs",
-      "community": 19,
+      "community": 17,
       "norm_label": "orchestrator.rs"
     },
     {
@@ -4401,7 +4401,7 @@
       "source_file": "src-tauri/src/orchestrator.rs",
       "source_location": "L6",
       "id": "src_orchestrator_orchestrator",
-      "community": 19,
+      "community": 17,
       "norm_label": "orchestrator"
     },
     {
@@ -4410,7 +4410,7 @@
       "source_file": "src-tauri/src/orchestrator.rs",
       "source_location": "L11",
       "id": "src_orchestrator_orchestrator_new",
-      "community": 2,
+      "community": 0,
       "norm_label": ".new()"
     },
     {
@@ -4419,7 +4419,7 @@
       "source_file": "src-tauri/src/orchestrator.rs",
       "source_location": "L15",
       "id": "src_orchestrator_orchestrator_generate_single",
-      "community": 19,
+      "community": 17,
       "norm_label": ".generate_single()"
     },
     {
@@ -4428,7 +4428,7 @@
       "source_file": "src-tauri/src/orchestrator.rs",
       "source_location": "L36",
       "id": "src_orchestrator_orchestrator_build_single_cell_system_prompt",
-      "community": 19,
+      "community": 17,
       "norm_label": ".build_single_cell_system_prompt()"
     },
     {
@@ -4437,7 +4437,7 @@
       "source_file": "src-tauri/src/orchestrator.rs",
       "source_location": "L53",
       "id": "src_orchestrator_orchestrator_build_single_cell_user_prompt",
-      "community": 19,
+      "community": 17,
       "norm_label": ".build_single_cell_user_prompt()"
     },
     {
@@ -4446,7 +4446,7 @@
       "source_file": "src-tauri/src/schema_resolver.rs",
       "source_location": "L1",
       "id": "src_tauri_src_schema_resolver_rs",
-      "community": 9,
+      "community": 8,
       "norm_label": "schema_resolver.rs"
     },
     {
@@ -4455,7 +4455,7 @@
       "source_file": "src-tauri/src/schema_resolver.rs",
       "source_location": "L8",
       "id": "src_schema_resolver_validate_plan_columns",
-      "community": 9,
+      "community": 8,
       "norm_label": "validate_plan_columns()"
     },
     {
@@ -4464,8 +4464,26 @@
       "source_file": "src-tauri/src/schema_resolver.rs",
       "source_location": "L27",
       "id": "src_schema_resolver_attach_resolution_meta",
-      "community": 9,
+      "community": 8,
       "norm_label": "attach_resolution_meta()"
+    },
+    {
+      "label": "rejects_unknown_target_column()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/schema_resolver.rs",
+      "source_location": "L40",
+      "id": "src_schema_resolver_rejects_unknown_target_column",
+      "community": 8,
+      "norm_label": "rejects_unknown_target_column()"
+    },
+    {
+      "label": "accepts_known_target_columns()",
+      "file_type": "code",
+      "source_file": "src-tauri/src/schema_resolver.rs",
+      "source_location": "L48",
+      "id": "src_schema_resolver_accepts_known_target_columns",
+      "community": 8,
+      "norm_label": "accepts_known_target_columns()"
     },
     {
       "label": "embeddings.rs",
@@ -4473,7 +4491,7 @@
       "source_file": "src-tauri/src/embeddings.rs",
       "source_location": "L1",
       "id": "src_tauri_src_embeddings_rs",
-      "community": 2,
+      "community": 10,
       "norm_label": "embeddings.rs"
     },
     {
@@ -4482,7 +4500,7 @@
       "source_file": "src-tauri/src/embeddings.rs",
       "source_location": "L11",
       "id": "src_embeddings_project_context_digest",
-      "community": 2,
+      "community": 10,
       "norm_label": "project_context_digest()"
     },
     {
@@ -4491,7 +4509,7 @@
       "source_file": "src-tauri/src/llm/ollama_chat.rs",
       "source_location": "L1",
       "id": "src_tauri_src_llm_ollama_chat_rs",
-      "community": 20,
+      "community": 18,
       "norm_label": "ollama_chat.rs"
     },
     {
@@ -4500,7 +4518,7 @@
       "source_file": "src-tauri/src/llm/ollama_chat.rs",
       "source_location": "L7",
       "id": "llm_ollama_chat_chatresponse",
-      "community": 20,
+      "community": 18,
       "norm_label": "chatresponse"
     },
     {
@@ -4509,7 +4527,7 @@
       "source_file": "src-tauri/src/llm/ollama_chat.rs",
       "source_location": "L13",
       "id": "llm_ollama_chat_choice",
-      "community": 20,
+      "community": 18,
       "norm_label": "choice"
     },
     {
@@ -4518,7 +4536,7 @@
       "source_file": "src-tauri/src/llm/ollama_chat.rs",
       "source_location": "L18",
       "id": "llm_ollama_chat_msg",
-      "community": 20,
+      "community": 18,
       "norm_label": "msg"
     },
     {
@@ -4527,7 +4545,7 @@
       "source_file": "src-tauri/src/llm/ollama_chat.rs",
       "source_location": "L22",
       "id": "llm_ollama_chat_chat",
-      "community": 20,
+      "community": 18,
       "norm_label": "chat()"
     },
     {
@@ -4590,7 +4608,7 @@
       "source_file": "src-tauri/src/llm/mod.rs",
       "source_location": "L1",
       "id": "src_tauri_src_llm_mod_rs",
-      "community": 31,
+      "community": 32,
       "norm_label": "mod.rs"
     },
     {
@@ -4617,7 +4635,7 @@
       "source_file": "src-tauri/src/llm/router.rs",
       "source_location": "L19",
       "id": "llm_router_llmrouter_new",
-      "community": 2,
+      "community": 0,
       "norm_label": ".new()"
     },
     {
@@ -4635,7 +4653,7 @@
       "source_file": "src-tauri/src/context/fetch.rs",
       "source_location": "L1",
       "id": "src_tauri_src_context_fetch_rs",
-      "community": 9,
+      "community": 8,
       "norm_label": "fetch.rs"
     },
     {
@@ -4644,7 +4662,7 @@
       "source_file": "src-tauri/src/context/fetch.rs",
       "source_location": "L10",
       "id": "context_fetch_fetch_url_text",
-      "community": 9,
+      "community": 8,
       "norm_label": "fetch_url_text()"
     },
     {
@@ -4653,7 +4671,7 @@
       "source_file": "src-tauri/src/context/mod.rs",
       "source_location": "L1",
       "id": "src_tauri_src_context_mod_rs",
-      "community": 32,
+      "community": 33,
       "norm_label": "mod.rs"
     },
     {
@@ -4743,7 +4761,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_extend_rs",
-      "community": 9,
+      "community": 8,
       "norm_label": "extend.rs"
     },
     {
@@ -4752,7 +4770,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L23",
       "id": "commands_extend_addcontextsourceinput",
-      "community": 9,
+      "community": 8,
       "norm_label": "addcontextsourceinput"
     },
     {
@@ -4761,7 +4779,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L31",
       "id": "commands_extend_add_context_source",
-      "community": 9,
+      "community": 8,
       "norm_label": "add_context_source()"
     },
     {
@@ -4770,7 +4788,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L65",
       "id": "commands_extend_contextsourcerow",
-      "community": 9,
+      "community": 8,
       "norm_label": "contextsourcerow"
     },
     {
@@ -4779,7 +4797,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L75",
       "id": "commands_extend_list_context_sources",
-      "community": 2,
+      "community": 0,
       "norm_label": "list_context_sources()"
     },
     {
@@ -4788,7 +4806,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L102",
       "id": "commands_extend_remove_context_source",
-      "community": 9,
+      "community": 8,
       "norm_label": "remove_context_source()"
     },
     {
@@ -4797,7 +4815,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L116",
       "id": "commands_extend_search_context",
-      "community": 2,
+      "community": 0,
       "norm_label": "search_context()"
     },
     {
@@ -4806,7 +4824,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L145",
       "id": "commands_extend_export_grid_csv",
-      "community": 9,
+      "community": 8,
       "norm_label": "export_grid_csv()"
     },
     {
@@ -4815,7 +4833,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L197",
       "id": "commands_extend_escape_csv",
-      "community": 9,
+      "community": 8,
       "norm_label": "escape_csv()"
     },
     {
@@ -4824,7 +4842,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L206",
       "id": "commands_extend_run_planner_draft",
-      "community": 9,
+      "community": 8,
       "norm_label": "run_planner_draft()"
     },
     {
@@ -4833,7 +4851,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L238",
       "id": "commands_extend_resolve_planner_json",
-      "community": 0,
+      "community": 1,
       "norm_label": "resolve_planner_json()"
     },
     {
@@ -4842,7 +4860,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L243",
       "id": "commands_extend_resolve_schema_plan",
-      "community": 9,
+      "community": 8,
       "norm_label": "resolve_schema_plan()"
     },
     {
@@ -4851,7 +4869,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L254",
       "id": "commands_extend_record_prompt",
-      "community": 9,
+      "community": 8,
       "norm_label": "record_prompt()"
     },
     {
@@ -4860,7 +4878,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L283",
       "id": "commands_extend_prompthistoryrow",
-      "community": 9,
+      "community": 8,
       "norm_label": "prompthistoryrow"
     },
     {
@@ -4869,7 +4887,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L291",
       "id": "commands_extend_list_prompt_history",
-      "community": 2,
+      "community": 0,
       "norm_label": "list_prompt_history()"
     },
     {
@@ -4878,7 +4896,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L317",
       "id": "commands_extend_sync_graph_edges_cmd",
-      "community": 9,
+      "community": 8,
       "norm_label": "sync_graph_edges_cmd()"
     },
     {
@@ -4887,7 +4905,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L327",
       "id": "commands_extend_generationstatrow",
-      "community": 9,
+      "community": 8,
       "norm_label": "generationstatrow"
     },
     {
@@ -4896,7 +4914,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L334",
       "id": "commands_extend_get_generation_stats",
-      "community": 9,
+      "community": 8,
       "norm_label": "get_generation_stats()"
     },
     {
@@ -4905,7 +4923,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L358",
       "id": "commands_extend_enrichmentpipelinestate",
-      "community": 9,
+      "community": 8,
       "norm_label": "enrichmentpipelinestate"
     },
     {
@@ -4914,7 +4932,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L364",
       "id": "commands_extend_get_enrichment_pipeline_state",
-      "community": 9,
+      "community": 8,
       "norm_label": "get_enrichment_pipeline_state()"
     },
     {
@@ -4923,7 +4941,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L374",
       "id": "commands_extend_start_enrichment_pipeline",
-      "community": 9,
+      "community": 8,
       "norm_label": "start_enrichment_pipeline()"
     },
     {
@@ -4932,7 +4950,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L383",
       "id": "commands_extend_pause_enrichment_pipeline",
-      "community": 9,
+      "community": 8,
       "norm_label": "pause_enrichment_pipeline()"
     },
     {
@@ -4941,7 +4959,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L392",
       "id": "commands_extend_resume_enrichment_pipeline",
-      "community": 9,
+      "community": 8,
       "norm_label": "resume_enrichment_pipeline()"
     },
     {
@@ -4950,7 +4968,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L401",
       "id": "commands_extend_stop_enrichment_pipeline",
-      "community": 9,
+      "community": 8,
       "norm_label": "stop_enrichment_pipeline()"
     },
     {
@@ -4959,7 +4977,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L410",
       "id": "commands_extend_export_grid_json",
-      "community": 9,
+      "community": 8,
       "norm_label": "export_grid_json()"
     },
     {
@@ -4968,7 +4986,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L462",
       "id": "commands_extend_export_grid_xlsx",
-      "community": 9,
+      "community": 8,
       "norm_label": "export_grid_xlsx()"
     },
     {
@@ -4977,7 +4995,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L525",
       "id": "commands_extend_search_prompt_history",
-      "community": 9,
+      "community": 8,
       "norm_label": "search_prompt_history()"
     },
     {
@@ -4986,7 +5004,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L553",
       "id": "commands_extend_ollamatagsresponse",
-      "community": 9,
+      "community": 8,
       "norm_label": "ollamatagsresponse"
     },
     {
@@ -4995,7 +5013,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L558",
       "id": "commands_extend_ollamamodel",
-      "community": 9,
+      "community": 8,
       "norm_label": "ollamamodel"
     },
     {
@@ -5004,7 +5022,7 @@
       "source_file": "src-tauri/src/commands/extend.rs",
       "source_location": "L563",
       "id": "commands_extend_list_ollama_models",
-      "community": 9,
+      "community": 8,
       "norm_label": "list_ollama_models()"
     },
     {
@@ -5013,7 +5031,7 @@
       "source_file": "src-tauri/src/commands/mentions_cmd.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_mentions_cmd_rs",
-      "community": 2,
+      "community": 0,
       "norm_label": "mentions_cmd.rs"
     },
     {
@@ -5022,7 +5040,7 @@
       "source_file": "src-tauri/src/commands/mentions_cmd.rs",
       "source_location": "L4",
       "id": "commands_mentions_cmd_parse_prompt_mentions",
-      "community": 2,
+      "community": 0,
       "norm_label": "parse_prompt_mentions()"
     },
     {
@@ -5031,7 +5049,7 @@
       "source_file": "src-tauri/src/commands/batch_cells.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_batch_cells_rs",
-      "community": 2,
+      "community": 10,
       "norm_label": "batch_cells.rs"
     },
     {
@@ -5040,7 +5058,7 @@
       "source_file": "src-tauri/src/commands/batch_cells.rs",
       "source_location": "L19",
       "id": "commands_batch_cells_generatecellsrequest",
-      "community": 2,
+      "community": 10,
       "norm_label": "generatecellsrequest"
     },
     {
@@ -5049,7 +5067,7 @@
       "source_file": "src-tauri/src/commands/batch_cells.rs",
       "source_location": "L31",
       "id": "commands_batch_cells_generate_cells",
-      "community": 2,
+      "community": 10,
       "norm_label": "generate_cells()"
     },
     {
@@ -5058,7 +5076,7 @@
       "source_file": "src-tauri/src/commands/batch_cells.rs",
       "source_location": "L122",
       "id": "commands_batch_cells_cancel_generation",
-      "community": 2,
+      "community": 10,
       "norm_label": "cancel_generation()"
     },
     {
@@ -5067,7 +5085,7 @@
       "source_file": "src-tauri/src/commands/grid.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_grid_rs",
-      "community": 2,
+      "community": 0,
       "norm_label": "grid.rs"
     },
     {
@@ -5076,7 +5094,7 @@
       "source_file": "src-tauri/src/commands/grid.rs",
       "source_location": "L15",
       "id": "commands_grid_list_grids",
-      "community": 2,
+      "community": 0,
       "norm_label": "list_grids()"
     },
     {
@@ -5085,7 +5103,7 @@
       "source_file": "src-tauri/src/commands/grid.rs",
       "source_location": "L47",
       "id": "commands_grid_load_grid",
-      "community": 2,
+      "community": 0,
       "norm_label": "load_grid()"
     },
     {
@@ -5094,7 +5112,7 @@
       "source_file": "src-tauri/src/commands/grid.rs",
       "source_location": "L131",
       "id": "commands_grid_create_grid",
-      "community": 8,
+      "community": 7,
       "norm_label": "create_grid()"
     },
     {
@@ -5103,7 +5121,7 @@
       "source_file": "src-tauri/src/commands/grid.rs",
       "source_location": "L227",
       "id": "commands_grid_delete_grid",
-      "community": 2,
+      "community": 0,
       "norm_label": "delete_grid()"
     },
     {
@@ -5112,7 +5130,7 @@
       "source_file": "src-tauri/src/commands/grid.rs",
       "source_location": "L252",
       "id": "commands_grid_save_cell",
-      "community": 2,
+      "community": 0,
       "norm_label": "save_cell()"
     },
     {
@@ -5121,7 +5139,7 @@
       "source_file": "src-tauri/src/commands/grid.rs",
       "source_location": "L362",
       "id": "commands_grid_row_to_cell_state",
-      "community": 2,
+      "community": 0,
       "norm_label": "row_to_cell_state()"
     },
     {
@@ -5130,7 +5148,7 @@
       "source_file": "src-tauri/src/commands/grid.rs",
       "source_location": "L388",
       "id": "commands_grid_load_cells",
-      "community": 2,
+      "community": 0,
       "norm_label": "load_cells()"
     },
     {
@@ -5139,7 +5157,7 @@
       "source_file": "src-tauri/src/commands/single_cell.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_single_cell_rs",
-      "community": 2,
+      "community": 10,
       "norm_label": "single_cell.rs"
     },
     {
@@ -5148,7 +5166,7 @@
       "source_file": "src-tauri/src/commands/single_cell.rs",
       "source_location": "L19",
       "id": "commands_single_cell_generate_single_cell",
-      "community": 2,
+      "community": 10,
       "norm_label": "generate_single_cell()"
     },
     {
@@ -5157,7 +5175,7 @@
       "source_file": "src-tauri/src/commands/single_cell.rs",
       "source_location": "L32",
       "id": "commands_single_cell_run_single_cell_generation",
-      "community": 2,
+      "community": 10,
       "norm_label": "run_single_cell_generation()"
     },
     {
@@ -5166,7 +5184,7 @@
       "source_file": "src-tauri/src/commands/single_cell.rs",
       "source_location": "L360",
       "id": "commands_single_cell_fetch_cell_state",
-      "community": 2,
+      "community": 10,
       "norm_label": "fetch_cell_state()"
     },
     {
@@ -5175,7 +5193,7 @@
       "source_file": "src-tauri/src/commands/mod.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_mod_rs",
-      "community": 33,
+      "community": 34,
       "norm_label": "mod.rs"
     },
     {
@@ -5184,7 +5202,7 @@
       "source_file": "src-tauri/src/commands/project.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_project_rs",
-      "community": 2,
+      "community": 0,
       "norm_label": "project.rs"
     },
     {
@@ -5193,7 +5211,7 @@
       "source_file": "src-tauri/src/commands/project.rs",
       "source_location": "L14",
       "id": "commands_project_createprojectinput",
-      "community": 2,
+      "community": 0,
       "norm_label": "createprojectinput"
     },
     {
@@ -5202,7 +5220,7 @@
       "source_file": "src-tauri/src/commands/project.rs",
       "source_location": "L20",
       "id": "commands_project_list_projects",
-      "community": 2,
+      "community": 0,
       "norm_label": "list_projects()"
     },
     {
@@ -5211,7 +5229,7 @@
       "source_file": "src-tauri/src/commands/project.rs",
       "source_location": "L44",
       "id": "commands_project_create_project",
-      "community": 2,
+      "community": 0,
       "norm_label": "create_project()"
     },
     {
@@ -5220,7 +5238,7 @@
       "source_file": "src-tauri/src/commands/project.rs",
       "source_location": "L80",
       "id": "commands_project_delete_project",
-      "community": 2,
+      "community": 0,
       "norm_label": "delete_project()"
     },
     {
@@ -5229,7 +5247,7 @@
       "source_file": "src-tauri/src/commands/settings.rs",
       "source_location": "L1",
       "id": "src_tauri_src_commands_settings_rs",
-      "community": 2,
+      "community": 10,
       "norm_label": "settings.rs"
     },
     {
@@ -5238,7 +5256,7 @@
       "source_file": "src-tauri/src/commands/settings.rs",
       "source_location": "L12",
       "id": "commands_settings_settingresponse",
-      "community": 2,
+      "community": 10,
       "norm_label": "settingresponse"
     },
     {
@@ -5247,7 +5265,7 @@
       "source_file": "src-tauri/src/commands/settings.rs",
       "source_location": "L21",
       "id": "commands_settings_get_settings",
-      "community": 2,
+      "community": 0,
       "norm_label": "get_settings()"
     },
     {
@@ -5256,7 +5274,7 @@
       "source_file": "src-tauri/src/commands/settings.rs",
       "source_location": "L51",
       "id": "commands_settings_update_setting",
-      "community": 2,
+      "community": 10,
       "norm_label": "update_setting()"
     },
     {
@@ -5265,7 +5283,7 @@
       "source_file": "src-tauri/src/commands/settings.rs",
       "source_location": "L67",
       "id": "commands_settings_read_setting_display",
-      "community": 2,
+      "community": 10,
       "norm_label": "read_setting_display()"
     },
     {
@@ -5274,7 +5292,7 @@
       "source_file": "src-tauri/src/commands/settings.rs",
       "source_location": "L94",
       "id": "commands_settings_read_json_string_setting",
-      "community": 2,
+      "community": 10,
       "norm_label": "read_json_string_setting()"
     },
     {
@@ -5283,7 +5301,7 @@
       "source_file": "src-tauri/src/events/mod.rs",
       "source_location": "L1",
       "id": "src_tauri_src_events_mod_rs",
-      "community": 34,
+      "community": 35,
       "norm_label": "mod.rs"
     },
     {
@@ -5292,7 +5310,7 @@
       "source_file": "src/App.tsx",
       "source_location": "L1",
       "id": "src_app_tsx",
-      "community": 35,
+      "community": 36,
       "norm_label": "app.tsx"
     },
     {
@@ -5301,7 +5319,7 @@
       "source_file": "src/main.tsx",
       "source_location": "L1",
       "id": "src_main_tsx",
-      "community": 36,
+      "community": 37,
       "norm_label": "main.tsx"
     },
     {
@@ -5310,7 +5328,7 @@
       "source_file": "src/vite-env.d.ts",
       "source_location": "L1",
       "id": "src_vite_env_d_ts",
-      "community": 37,
+      "community": 38,
       "norm_label": "vite-env.d.ts"
     },
     {
@@ -5319,7 +5337,7 @@
       "source_file": "src/stores/ui-store.ts",
       "source_location": "L1",
       "id": "src_stores_ui_store_ts",
-      "community": 38,
+      "community": 39,
       "norm_label": "ui-store.ts"
     },
     {
@@ -5328,7 +5346,7 @@
       "source_file": "src/stores/grid-ui-store.ts",
       "source_location": "L1",
       "id": "src_stores_grid_ui_store_ts",
-      "community": 39,
+      "community": 40,
       "norm_label": "grid-ui-store.ts"
     },
     {
@@ -5337,7 +5355,7 @@
       "source_file": "src/components/CostDialog.tsx",
       "source_location": "L1",
       "id": "src_components_costdialog_tsx",
-      "community": 40,
+      "community": 41,
       "norm_label": "costdialog.tsx"
     },
     {
@@ -5346,7 +5364,7 @@
       "source_file": "src/components/ContextPanel.tsx",
       "source_location": "L1",
       "id": "src_components_contextpanel_tsx",
-      "community": 41,
+      "community": 42,
       "norm_label": "contextpanel.tsx"
     },
     {
@@ -5391,7 +5409,7 @@
       "source_file": "src/components/SettingsDialog.tsx",
       "source_location": "L1",
       "id": "src_components_settingsdialog_tsx",
-      "community": 21,
+      "community": 19,
       "norm_label": "settingsdialog.tsx"
     },
     {
@@ -5400,7 +5418,7 @@
       "source_file": "src/components/SettingsDialog.tsx",
       "source_location": "L23",
       "id": "components_settingsdialog_displayvalue",
-      "community": 21,
+      "community": 19,
       "norm_label": "displayvalue()"
     },
     {
@@ -5409,7 +5427,7 @@
       "source_file": "src/components/SettingsDialog.tsx",
       "source_location": "L34",
       "id": "components_settingsdialog_tostoredvalue",
-      "community": 21,
+      "community": 19,
       "norm_label": "tostoredvalue()"
     },
     {
@@ -5418,8 +5436,35 @@
       "source_file": "src/components/SettingsDialog.tsx",
       "source_location": "L56",
       "id": "components_settingsdialog_settingsdialog",
-      "community": 21,
+      "community": 19,
       "norm_label": "settingsdialog()"
+    },
+    {
+      "label": "GridPromptBar.tsx",
+      "file_type": "code",
+      "source_file": "src/components/PromptBar/GridPromptBar.tsx",
+      "source_location": "L1",
+      "id": "src_components_promptbar_gridpromptbar_tsx",
+      "community": 21,
+      "norm_label": "gridpromptbar.tsx"
+    },
+    {
+      "label": "onPromptChange()",
+      "file_type": "code",
+      "source_file": "src/components/PromptBar/GridPromptBar.tsx",
+      "source_location": "L44",
+      "id": "promptbar_gridpromptbar_onpromptchange",
+      "community": 21,
+      "norm_label": "onpromptchange()"
+    },
+    {
+      "label": "onPromptKeyDown()",
+      "file_type": "code",
+      "source_file": "src/components/PromptBar/GridPromptBar.tsx",
+      "source_location": "L49",
+      "id": "promptbar_gridpromptbar_onpromptkeydown",
+      "community": 21,
+      "norm_label": "onpromptkeydown()"
     },
     {
       "label": "GenerateDialog.tsx",
@@ -5434,25 +5479,16 @@
       "label": "onPromptChange()",
       "file_type": "code",
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
-      "source_location": "L58",
+      "source_location": "L61",
       "id": "celleditor_generatedialog_onpromptchange",
       "community": 6,
       "norm_label": "onpromptchange()"
     },
     {
-      "label": "insertMention()",
-      "file_type": "code",
-      "source_file": "src/components/CellEditor/GenerateDialog.tsx",
-      "source_location": "L81",
-      "id": "celleditor_generatedialog_insertmention",
-      "community": 6,
-      "norm_label": "insertmention()"
-    },
-    {
       "label": "applyHistoryEntry()",
       "file_type": "code",
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
-      "source_location": "L94",
+      "source_location": "L66",
       "id": "celleditor_generatedialog_applyhistoryentry",
       "community": 6,
       "norm_label": "applyhistoryentry()"
@@ -5461,7 +5497,7 @@
       "label": "onPromptKeyDown()",
       "file_type": "code",
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
-      "source_location": "L99",
+      "source_location": "L71",
       "id": "celleditor_generatedialog_onpromptkeydown",
       "community": 6,
       "norm_label": "onpromptkeydown()"
@@ -5470,7 +5506,7 @@
       "label": "submit()",
       "file_type": "code",
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
-      "source_location": "L121",
+      "source_location": "L93",
       "id": "celleditor_generatedialog_submit",
       "community": 6,
       "norm_label": "submit()"
@@ -5512,12 +5548,39 @@
       "norm_label": "usecellupdateevents()"
     },
     {
+      "label": "useGridPromptExecution.ts",
+      "file_type": "code",
+      "source_file": "src/hooks/useGridPromptExecution.ts",
+      "source_location": "L1",
+      "id": "src_hooks_usegridpromptexecution_ts",
+      "community": 22,
+      "norm_label": "usegridpromptexecution.ts"
+    },
+    {
+      "label": "readTargetColumnNames()",
+      "file_type": "code",
+      "source_file": "src/hooks/useGridPromptExecution.ts",
+      "source_location": "L33",
+      "id": "hooks_usegridpromptexecution_readtargetcolumnnames",
+      "community": 22,
+      "norm_label": "readtargetcolumnnames()"
+    },
+    {
+      "label": "useGridPromptExecution()",
+      "file_type": "code",
+      "source_file": "src/hooks/useGridPromptExecution.ts",
+      "source_location": "L40",
+      "id": "hooks_usegridpromptexecution_usegridpromptexecution",
+      "community": 22,
+      "norm_label": "usegridpromptexecution()"
+    },
+    {
       "label": "useGridData.ts",
       "file_type": "code",
       "source_file": "src/hooks/useGridData.ts",
       "source_location": "L1",
       "id": "src_hooks_usegriddata_ts",
-      "community": 22,
+      "community": 20,
       "norm_label": "usegriddata.ts"
     },
     {
@@ -5526,7 +5589,7 @@
       "source_file": "src/hooks/useGridData.ts",
       "source_location": "L15",
       "id": "hooks_usegriddata_usegridmeta",
-      "community": 22,
+      "community": 20,
       "norm_label": "usegridmeta()"
     },
     {
@@ -5535,7 +5598,7 @@
       "source_file": "src/hooks/useGridData.ts",
       "source_location": "L25",
       "id": "hooks_usegriddata_usegridcells",
-      "community": 22,
+      "community": 20,
       "norm_label": "usegridcells()"
     },
     {
@@ -5544,8 +5607,26 @@
       "source_file": "src/hooks/useGridData.ts",
       "source_location": "L35",
       "id": "hooks_usegriddata_usesavecellmutation",
-      "community": 22,
+      "community": 20,
       "norm_label": "usesavecellmutation()"
+    },
+    {
+      "label": "useColumnMentionMenu.ts",
+      "file_type": "code",
+      "source_file": "src/hooks/useColumnMentionMenu.ts",
+      "source_location": "L1",
+      "id": "src_hooks_usecolumnmentionmenu_ts",
+      "community": 30,
+      "norm_label": "usecolumnmentionmenu.ts"
+    },
+    {
+      "label": "useColumnMentionMenu()",
+      "file_type": "code",
+      "source_file": "src/hooks/useColumnMentionMenu.ts",
+      "source_location": "L4",
+      "id": "hooks_usecolumnmentionmenu_usecolumnmentionmenu",
+      "community": 30,
+      "norm_label": "usecolumnmentionmenu()"
     },
     {
       "label": "tauri.ts",
@@ -15954,6 +16035,54 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/schema_resolver.rs",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_src": "src_tauri_src_schema_resolver_rs",
+      "_tgt": "src_schema_resolver_rejects_unknown_target_column",
+      "source": "src_tauri_src_schema_resolver_rs",
+      "target": "src_schema_resolver_rejects_unknown_target_column",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/schema_resolver.rs",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_src": "src_tauri_src_schema_resolver_rs",
+      "_tgt": "src_schema_resolver_accepts_known_target_columns",
+      "source": "src_tauri_src_schema_resolver_rs",
+      "target": "src_schema_resolver_accepts_known_target_columns",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/schema_resolver.rs",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_src": "src_schema_resolver_rejects_unknown_target_column",
+      "_tgt": "src_schema_resolver_validate_plan_columns",
+      "source": "src_schema_resolver_validate_plan_columns",
+      "target": "src_schema_resolver_rejects_unknown_target_column",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "src-tauri/src/schema_resolver.rs",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_src": "src_schema_resolver_accepts_known_target_columns",
+      "_tgt": "src_schema_resolver_validate_plan_columns",
+      "source": "src_schema_resolver_validate_plan_columns",
+      "target": "src_schema_resolver_accepts_known_target_columns",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
@@ -17324,8 +17453,32 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "src/components/PromptBar/GridPromptBar.tsx",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_src": "src_components_promptbar_gridpromptbar_tsx",
+      "_tgt": "promptbar_gridpromptbar_onpromptchange",
+      "source": "src_components_promptbar_gridpromptbar_tsx",
+      "target": "promptbar_gridpromptbar_onpromptchange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/PromptBar/GridPromptBar.tsx",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_src": "src_components_promptbar_gridpromptbar_tsx",
+      "_tgt": "promptbar_gridpromptbar_onpromptkeydown",
+      "source": "src_components_promptbar_gridpromptbar_tsx",
+      "target": "promptbar_gridpromptbar_onpromptkeydown",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
-      "source_location": "L58",
+      "source_location": "L61",
       "weight": 1.0,
       "_src": "src_components_celleditor_generatedialog_tsx",
       "_tgt": "celleditor_generatedialog_onpromptchange",
@@ -17337,19 +17490,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
-      "source_location": "L81",
-      "weight": 1.0,
-      "_src": "src_components_celleditor_generatedialog_tsx",
-      "_tgt": "celleditor_generatedialog_insertmention",
-      "source": "src_components_celleditor_generatedialog_tsx",
-      "target": "celleditor_generatedialog_insertmention",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/CellEditor/GenerateDialog.tsx",
-      "source_location": "L94",
+      "source_location": "L66",
       "weight": 1.0,
       "_src": "src_components_celleditor_generatedialog_tsx",
       "_tgt": "celleditor_generatedialog_applyhistoryentry",
@@ -17361,7 +17502,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
-      "source_location": "L99",
+      "source_location": "L71",
       "weight": 1.0,
       "_src": "src_components_celleditor_generatedialog_tsx",
       "_tgt": "celleditor_generatedialog_onpromptkeydown",
@@ -17373,7 +17514,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
-      "source_location": "L121",
+      "source_location": "L93",
       "weight": 1.0,
       "_src": "src_components_celleditor_generatedialog_tsx",
       "_tgt": "celleditor_generatedialog_submit",
@@ -17385,7 +17526,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "src/components/CellEditor/GenerateDialog.tsx",
-      "source_location": "L104",
+      "source_location": "L76",
       "weight": 1.0,
       "_src": "celleditor_generatedialog_onpromptkeydown",
       "_tgt": "celleditor_generatedialog_applyhistoryentry",
@@ -17444,6 +17585,30 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useGridPromptExecution.ts",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_src": "src_hooks_usegridpromptexecution_ts",
+      "_tgt": "hooks_usegridpromptexecution_readtargetcolumnnames",
+      "source": "src_hooks_usegridpromptexecution_ts",
+      "target": "hooks_usegridpromptexecution_readtargetcolumnnames",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useGridPromptExecution.ts",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_src": "src_hooks_usegridpromptexecution_ts",
+      "_tgt": "hooks_usegridpromptexecution_usegridpromptexecution",
+      "source": "src_hooks_usegridpromptexecution_ts",
+      "target": "hooks_usegridpromptexecution_usegridpromptexecution",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "src/hooks/useGridData.ts",
       "source_location": "L15",
       "weight": 1.0,
@@ -17475,6 +17640,18 @@
       "_tgt": "hooks_usegriddata_usesavecellmutation",
       "source": "src_hooks_usegriddata_ts",
       "target": "hooks_usegriddata_usesavecellmutation",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useColumnMentionMenu.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_src": "src_hooks_usecolumnmentionmenu_ts",
+      "_tgt": "hooks_usecolumnmentionmenu_usecolumnmentionmenu",
+      "source": "src_hooks_usecolumnmentionmenu_ts",
+      "target": "hooks_usecolumnmentionmenu_usecolumnmentionmenu",
       "confidence_score": 1.0
     },
     {
