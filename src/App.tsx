@@ -1,7 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { save } from "@tauri-apps/plugin-dialog";
+import { writeTextFile } from "@tauri-apps/plugin-fs";
 import { useCallback, useEffect, useState } from "react";
-import { ContextPanel } from "./components/ContextPanel";
 import { GenerateDialog } from "./components/CellEditor/GenerateDialog";
+import { ContextPanel } from "./components/ContextPanel";
+import { CostDialog } from "./components/CostDialog";
 import { DataGrid } from "./components/Grid/DataGrid";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { WorkspaceToolbar } from "./components/WorkspaceToolbar";
@@ -10,6 +13,9 @@ import { useGridCells, useGridMeta, useSaveCellMutation } from "./hooks/useGridD
 import {
   createGrid,
   createProject,
+  exportGridJson,
+  exportGridXlsx,
+  getEnrichmentPipelineState,
   getSettings,
   listGrids,
   listProjects,
@@ -25,6 +31,7 @@ export default function App() {
     null,
   );
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [costOpen, setCostOpen] = useState(false);
   const qc = useQueryClient();
   const sidebarOpen = useUiStore((s) => s.sidebarOpen);
   const toggleSidebar = useUiStore((s) => s.toggleSidebar);
@@ -72,6 +79,13 @@ export default function App() {
     queryKey: ["settings"],
     queryFn: () => getSettings(),
     staleTime: 60_000,
+  });
+
+  const pipelineQ = useQuery({
+    queryKey: ["enrichmentPipeline", gridId],
+    queryFn: () => getEnrichmentPipelineState(gridId!),
+    enabled: !!gridId,
+    refetchInterval: 10_000,
   });
 
   useEffect(() => {
@@ -171,6 +185,32 @@ export default function App() {
 
   const col = grid.columns.find((c) => c.id === gen?.columnId);
 
+  const exportJson = useCallback(async () => {
+    if (!gridId) return;
+    const path = await save({
+      defaultPath: "grid-export.json",
+      filters: [{ name: "JSON", extensions: ["json"] }],
+    });
+    if (!path) return;
+    const json = await exportGridJson(gridId);
+    await writeTextFile(path, json);
+  }, [gridId]);
+
+  const exportXlsx = useCallback(async () => {
+    if (!gridId) return;
+    const path = await save({
+      defaultPath: "grid-export.xlsx",
+      filters: [{ name: "Excel", extensions: ["xlsx"] }],
+    });
+    if (!path) return;
+    await exportGridXlsx(gridId, path);
+  }, [gridId]);
+
+  const pipelineHint =
+    pipelineQ.data && pipelineQ.data.phase !== "idle"
+      ? `${pipelineQ.data.phase}`
+      : null;
+
   return (
     <div className="app">
       <header className="topbar">
@@ -191,6 +231,10 @@ export default function App() {
           onGridIdChange={setGridId}
           onOpenSettings={() => setSettingsOpen(true)}
           onToggleContext={toggleSidebar}
+          onShowCosts={() => setCostOpen(true)}
+          onExportJson={exportJson}
+          onExportXlsx={exportXlsx}
+          pipelineHint={pipelineHint}
         />
       </header>
       <div className="app-body">
@@ -233,6 +277,11 @@ export default function App() {
           setSettingsOpen(false);
           void qc.invalidateQueries({ queryKey: ["settings"] });
         }}
+      />
+      <CostDialog
+        gridId={gridId}
+        open={costOpen}
+        onClose={() => setCostOpen(false)}
       />
     </div>
   );

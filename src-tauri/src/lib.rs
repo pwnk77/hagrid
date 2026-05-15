@@ -1,7 +1,10 @@
 //! Hagrid application entry.
 
+mod cell_status;
 mod commands;
+mod context;
 mod db;
+mod embeddings;
 mod error;
 mod events;
 mod graph_sync;
@@ -9,6 +12,9 @@ mod llm;
 mod mentions;
 mod models;
 mod orchestrator;
+mod pipeline;
+mod planner;
+mod schema_resolver;
 mod state;
 mod status;
 
@@ -31,13 +37,13 @@ pub fn run() {
         });
         let conn = db.connect().expect("Failed to connect to database");
 
-        let orchestrator = match LlmRouter::from_env() {
+        let orchestrator = match LlmRouter::new() {
             Ok(llm) => {
-                info!("OpenRouter client configured from environment.");
+                info!("LlmRouter ready (OpenRouter and/or Ollama).");
                 Some(Arc::new(Orchestrator::new(Arc::new(llm))))
             }
             Err(e) => {
-                log::warn!("LLM disabled: {}", e);
+                log::warn!("LlmRouter init failed: {}", e);
                 None
             }
         };
@@ -113,6 +119,14 @@ pub fn run() {
             commands::sync_graph_edges_cmd,
             commands::get_generation_stats,
             commands::get_enrichment_pipeline_state,
+            commands::start_enrichment_pipeline,
+            commands::pause_enrichment_pipeline,
+            commands::resume_enrichment_pipeline,
+            commands::stop_enrichment_pipeline,
+            commands::export_grid_json,
+            commands::export_grid_xlsx,
+            commands::search_prompt_history,
+            commands::resolve_schema_plan,
             commands::list_ollama_models,
         ])
         .on_window_event(|window, event| {

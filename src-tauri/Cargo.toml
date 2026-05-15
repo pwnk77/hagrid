@@ -40,6 +40,8 @@ reqwest = { version = "0.12", default-features = false, features = [
 ] }
 futures-util = "0.3"
 dirs = "6"
+petgraph = "0.6"
+rust_xlsxwriter = "0.72"
 
 [profile.release]
 codegen-units = 1

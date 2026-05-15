@@ -22,6 +22,10 @@ interface Props {
   onGridIdChange: (id: string) => void;
   onOpenSettings: () => void;
   onToggleContext: () => void;
+  onShowCosts?: () => void;
+  onExportJson?: () => void;
+  onExportXlsx?: () => void;
+  pipelineHint?: string | null;
 }
 
 export function WorkspaceToolbar({
@@ -33,6 +37,10 @@ export function WorkspaceToolbar({
   onGridIdChange,
   onOpenSettings,
   onToggleContext,
+  onShowCosts,
+  onExportJson,
+  onExportXlsx,
+  pipelineHint,
 }: Props) {
   const qc = useQueryClient();
 
@@ -153,6 +161,26 @@ export function WorkspaceToolbar({
         <button type="button" className="btn-ghost" onClick={onToggleContext}>
           Context
         </button>
+        {onShowCosts ? (
+          <button type="button" className="btn-ghost" onClick={onShowCosts}>
+            Costs
+          </button>
+        ) : null}
+        {onExportJson ? (
+          <button type="button" className="btn-ghost" onClick={() => void onExportJson()}>
+            Export JSON
+          </button>
+        ) : null}
+        {onExportXlsx ? (
+          <button type="button" className="btn-ghost" onClick={() => void onExportXlsx()}>
+            Export Excel
+          </button>
+        ) : null}
+        {pipelineHint ? (
+          <span className="muted pipeline-hint" title={pipelineHint}>
+            Pipeline: {pipelineHint}
+          </span>
+        ) : null}
         <button type="button" className="btn-ghost" onClick={onOpenSettings}>
           Settings
         </button>

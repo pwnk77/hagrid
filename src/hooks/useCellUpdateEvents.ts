@@ -6,6 +6,12 @@ interface CellUpdatePayload {
   gridId: string;
 }
 
+interface BatchProgressPayload {
+  gridId: string;
+  completed: number;
+  total: number;
+}
+
 export function useCellUpdateEvents(gridId: string | null) {
   const qc = useQueryClient();
   const unlisten = useRef<UnlistenFn[]>([]);
@@ -31,6 +37,12 @@ export function useCellUpdateEvents(gridId: string | null) {
         scheduleInvalidate();
       });
       if (!cancelled) unlisten.current.push(u);
+      const u2 = await listen<BatchProgressPayload>("hagrid:batch-progress", (ev) => {
+        const p = ev.payload;
+        if (p.gridId !== gridId) return;
+        scheduleInvalidate();
+      });
+      if (!cancelled) unlisten.current.push(u2);
     })();
 
     return () => {

@@ -1,7 +1,11 @@
-//! Column dependency stale propagation (P5-1 subset).
+//! Column dependency stale propagation + cycle detection (P5-1).
+
+use std::collections::HashMap;
 
 use libsql::params;
 use libsql::Connection;
+use petgraph::algo::is_cyclic_directed;
+use petgraph::graph::DiGraph;
 
 use crate::error::AppError;
 
@@ -80,5 +84,42 @@ pub async fn sync_graph_edges(conn: &Connection, grid_id: &str) -> Result<(), Ap
         }
     }
 
+    Ok(())
+}
+
+/// True if `graph_edges` for this grid contains a directed cycle (P5-1).
+pub async fn grid_has_dependency_cycle(conn: &Connection, grid_id: &str) -> Result<bool, AppError> {
+    let mut rows = conn
+        .query(
+            "SELECT from_column_id, to_column_id FROM graph_edges WHERE grid_id = ?1",
+            params![grid_id.to_string()],
+        )
+        .await?;
+
+    let mut g = DiGraph::<(), ()>::new();
+    let mut idx: HashMap<String, petgraph::graph::NodeIndex> = HashMap::new();
+
+    while let Some(r) = rows.next().await? {
+        let dependent: String = r.get(0)?;
+        let prereq: String = r.get(1)?;
+        let a = *idx
+            .entry(prereq.clone())
+            .or_insert_with(|| g.add_node(()));
+        let b = *idx
+            .entry(dependent.clone())
+            .or_insert_with(|| g.add_node(()));
+        let _ = g.add_edge(a, b, ());
+    }
+
+    Ok(is_cyclic_directed(&g))
+}
+
+/// Returns an error if the dependency graph has a cycle.
+pub async fn ensure_grid_acyclic(conn: &Connection, grid_id: &str) -> Result<(), AppError> {
+    if grid_has_dependency_cycle(conn, grid_id).await? {
+        return Err(AppError::Validation(
+            "Column dependency graph contains a cycle. Adjust depends_on / @ references.".into(),
+        ));
+    }
     Ok(())
 }

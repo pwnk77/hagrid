@@ -4,9 +4,11 @@ import {
   useReactTable,
   type ColumnDef,
 } from "@tanstack/react-table";
+import { useVirtualizer } from "@tanstack/react-virtual";
 import {
   useCallback,
   useMemo,
+  useRef,
   useState,
   type KeyboardEvent,
 } from "react";
@@ -17,6 +19,8 @@ import { useGridUiStore } from "../../stores/grid-ui-store";
 
 type RowModel = Record<string, string>;
 
+const ROW_HEIGHT = 34;
+
 interface Props {
   grid: GridState;
   cells: CellState[];
@@ -26,6 +30,7 @@ interface Props {
 
 export function DataGrid({ grid, cells, onSave, onRequestGenerate }: Props) {
   const setSelection = useGridUiStore((s) => s.setCellSelection);
+  const parentRef = useRef<HTMLDivElement>(null);
   const [editing, setEditing] = useState<{
     row: number;
     columnId: string;
@@ -137,6 +142,14 @@ export function DataGrid({ grid, cells, onSave, onRequestGenerate }: Props) {
     getCoreRowModel: getCoreRowModel(),
   });
 
+  const rows = table.getRowModel().rows;
+  const rowVirtualizer = useVirtualizer({
+    count: rows.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: () => ROW_HEIGHT,
+    overscan: 12,
+  });
+
   const onKeyNav = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === "g" && e.metaKey) {
@@ -150,32 +163,62 @@ export function DataGrid({ grid, cells, onSave, onRequestGenerate }: Props) {
     [onRequestGenerate],
   );
 
+  const vItems = rowVirtualizer.getVirtualItems();
+  const padTop = vItems.length ? vItems[0].start : 0;
+  const padBottom =
+    vItems.length > 0
+      ? rowVirtualizer.getTotalSize() - vItems[vItems.length - 1].end
+      : 0;
+
   return (
     <div className="data-grid" tabIndex={0} onKeyDown={onKeyNav}>
-      <table>
-        <thead>
-          {table.getHeaderGroups().map((hg) => (
-            <tr key={hg.id}>
-              <th className="row-head">#</th>
-              {hg.headers.map((h) => (
-                <th key={h.id}>{flexRender(h.column.columnDef.header, h.getContext())}</th>
-              ))}
-            </tr>
-          ))}
-        </thead>
-        <tbody>
-          {table.getRowModel().rows.map((row) => (
-            <tr key={row.id}>
-              <td className="row-head">{row.index + 1}</td>
-              {row.getVisibleCells().map((cell) => (
-                <td key={cell.id}>
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="data-grid-scroll" ref={parentRef}>
+        <table>
+          <thead>
+            {table.getHeaderGroups().map((hg) => (
+              <tr key={hg.id}>
+                <th className="row-head">#</th>
+                {hg.headers.map((h) => (
+                  <th key={h.id}>
+                    {flexRender(h.column.columnDef.header, h.getContext())}
+                  </th>
+                ))}
+              </tr>
+            ))}
+          </thead>
+          <tbody>
+            {padTop > 0 ? (
+              <tr className="v-pad" aria-hidden>
+                <td
+                  colSpan={grid.columns.length + 1}
+                  style={{ height: padTop, padding: 0, border: "none" }}
+                />
+              </tr>
+            ) : null}
+            {vItems.map((vr) => {
+              const row = rows[vr.index];
+              return (
+                <tr key={row.id} style={{ height: vr.size }}>
+                  <td className="row-head">{row.index + 1}</td>
+                  {row.getVisibleCells().map((cell) => (
+                    <td key={cell.id}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+            {padBottom > 0 ? (
+              <tr className="v-pad" aria-hidden>
+                <td
+                  colSpan={grid.columns.length + 1}
+                  style={{ height: padBottom, padding: 0, border: "none" }}
+                />
+              </tr>
+            ) : null}
+          </tbody>
+        </table>
+      </div>
       <p className="hint muted">
         Right-click a cell to generate with AI. ⌘G when a cell is selected.
       </p>

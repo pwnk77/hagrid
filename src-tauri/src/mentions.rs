@@ -77,6 +77,44 @@ pub fn interpolate_row_mentions(prompt: &str, columns: &[(String, String)]) -> S
     buf
 }
 
+/// Planner-friendly `{{Column}}` template (P2-1); names must match `known` column names.
+pub fn to_double_brace_planner(prompt: &str, known: &[String]) -> String {
+    let set: HashSet<&str> = known.iter().map(|s| s.as_str()).collect();
+    let mut i = 0;
+    let chars: Vec<char> = prompt.chars().collect();
+    let mut buf = String::new();
+    while i < chars.len() {
+        if chars[i] == '@' && (i == 0 || chars[i - 1] != '\\') {
+            let start = i + 1;
+            let mut j = start;
+            while j < chars.len() {
+                let c = chars[j];
+                if c.is_whitespace() || c == '@' {
+                    break;
+                }
+                if c.is_alphanumeric() || c == '_' {
+                    j += 1;
+                } else {
+                    break;
+                }
+            }
+            if j > start {
+                let name: String = chars[start..j].iter().collect();
+                if set.contains(name.as_str()) {
+                    buf.push_str("{{");
+                    buf.push_str(&name);
+                    buf.push_str("}}");
+                    i = j;
+                    continue;
+                }
+            }
+        }
+        buf.push(chars[i]);
+        i += 1;
+    }
+    buf
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -91,6 +129,15 @@ mod tests {
     fn skips_escaped() {
         let m = extract_mentions(r"email \@foo @bar");
         assert_eq!(m, vec!["bar".to_string()]);
+    }
+
+    #[test]
+    fn double_brace_planner() {
+        let s = to_double_brace_planner(
+            "Fill @Topic for @Notes",
+            &["Topic".into(), "Notes".into()],
+        );
+        assert_eq!(s, "Fill {{Topic}} for {{Notes}}");
     }
 
     #[test]

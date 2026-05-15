@@ -24,6 +24,7 @@ export function ContextPanel({ projectId, open, onClose }: Props) {
     enabled: open && !!projectId,
   });
   const [name, setName] = useState("Snippet");
+  const [sourceType, setSourceType] = useState<"paste" | "url">("paste");
   const [content, setContent] = useState("");
   const mut = useMutation({
     mutationFn: (input: AddContextSourceInput) => addContextSource(input),
@@ -50,12 +51,22 @@ export function ContextPanel({ projectId, open, onClose }: Props) {
           if (!content.trim()) return;
           void mut.mutateAsync({
             projectId,
-            name: name.trim() || "Snippet",
-            sourceType: "paste",
+            name: name.trim() || (sourceType === "url" ? "URL" : "Snippet"),
+            sourceType,
             content: content.trim(),
           });
         }}
       >
+        <label>
+          Source type
+          <select
+            value={sourceType}
+            onChange={(e) => setSourceType(e.target.value as "paste" | "url")}
+          >
+            <option value="paste">Paste / file text</option>
+            <option value="url">URL (fetch HTML/text)</option>
+          </select>
+        </label>
         <label>
           Name
           <input
@@ -65,7 +76,7 @@ export function ContextPanel({ projectId, open, onClose }: Props) {
           />
         </label>
         <label>
-          Text
+          {sourceType === "url" ? "URL" : "Text"}
           <textarea
             rows={4}
             value={content}

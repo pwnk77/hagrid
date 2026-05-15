@@ -1,8 +1,7 @@
-//! Cell status enum (P1-3) and event helpers.
+//! Cell lifecycle status — single source of truth for DB `cells.status` (P1-3).
 
 use serde::{Deserialize, Serialize};
 
-/// Maps to `cells.status` in libSQL.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]
 pub enum CellStatus {

@@ -106,6 +106,12 @@ export function SettingsDialog({ open, onClose }: Props) {
         onClick={(ev) => ev.stopPropagation()}
       >
         <h2 id="settings-title">Settings</h2>
+        <p className="hint muted" style={{ marginTop: 0 }}>
+          <strong>provider</strong>: use <code>openrouter</code> (needs{" "}
+          <code>OPENROUTER_API_KEY</code>) or <code>ollama</code> for local models.
+          Set <strong>default_model</strong> to an Ollama tag (e.g.{" "}
+          <code>llama3.2</code>) when using Ollama.
+        </p>
         {q.isLoading ? (
           <p className="muted">Loading…</p>
         ) : q.isError ? (

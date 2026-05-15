@@ -23,6 +23,7 @@ impl Orchestrator {
         let max_tok = config.max_tokens.unwrap_or(2048);
         self.llm
             .chat_completion(
+                &config.llm_provider,
                 &config.model,
                 &system,
                 &user,
@@ -65,7 +66,12 @@ impl Orchestrator {
             )
         };
         if config.use_context {
-            body.push_str("\n\n(External context / RAG is requested but not wired in this MVP build.)");
+            if let Some(ref rag) = config.rag_snippet {
+                if !rag.trim().is_empty() {
+                    body.push_str("\n\nExternal context (RAG):\n");
+                    body.push_str(rag);
+                }
+            }
         }
         body
     }

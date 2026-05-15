@@ -175,3 +175,11 @@ CREATE TABLE IF NOT EXISTS prompt_history (
 
 CREATE INDEX IF NOT EXISTS idx_prompt_history_grid ON prompt_history(grid_id);
 CREATE INDEX IF NOT EXISTS idx_prompt_history_ts ON prompt_history(grid_id, updated_at DESC);
+
+CREATE TABLE IF NOT EXISTS pipeline_state (
+    grid_id TEXT PRIMARY KEY REFERENCES grids(id) ON DELETE CASCADE,
+    phase TEXT NOT NULL DEFAULT 'idle',
+    detail TEXT NOT NULL DEFAULT '',
+    checkpoint_json TEXT NOT NULL DEFAULT '{}',
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

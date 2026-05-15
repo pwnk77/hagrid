@@ -260,11 +260,55 @@ export async function getGenerationStats(
   return invoke("get_generation_stats", { grid_id });
 }
 
-export async function getEnrichmentPipelineState(): Promise<{
+export async function getEnrichmentPipelineState(
+  grid_id: string,
+): Promise<{
   phase: string;
   detail: string;
 }> {
-  return invoke("get_enrichment_pipeline_state");
+  return invoke("get_enrichment_pipeline_state", { grid_id });
+}
+
+export async function startEnrichmentPipeline(grid_id: string): Promise<void> {
+  return invoke("start_enrichment_pipeline", { grid_id });
+}
+
+export async function pauseEnrichmentPipeline(grid_id: string): Promise<void> {
+  return invoke("pause_enrichment_pipeline", { grid_id });
+}
+
+export async function resumeEnrichmentPipeline(grid_id: string): Promise<void> {
+  return invoke("resume_enrichment_pipeline", { grid_id });
+}
+
+export async function stopEnrichmentPipeline(grid_id: string): Promise<void> {
+  return invoke("stop_enrichment_pipeline", { grid_id });
+}
+
+export async function exportGridJson(grid_id: string): Promise<string> {
+  return invoke("export_grid_json", { grid_id });
+}
+
+export async function exportGridXlsx(
+  grid_id: string,
+  path: string,
+): Promise<void> {
+  return invoke("export_grid_xlsx", { grid_id, path });
+}
+
+export async function searchPromptHistory(
+  grid_id: string,
+  query: string,
+  limit: number,
+): Promise<PromptHistoryRow[]> {
+  return invoke("search_prompt_history", { grid_id, query, limit });
+}
+
+export async function resolveSchemaPlan(
+  columns: string[],
+  draft_json: string,
+): Promise<unknown> {
+  return invoke("resolve_schema_plan", { columns, draft_json });
 }
 
 export async function listOllamaModels(host?: string): Promise<string[]> {

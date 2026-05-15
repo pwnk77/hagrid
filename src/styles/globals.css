@@ -199,6 +199,20 @@ button {
   font-size: 12px;
 }
 
+.data-grid {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.data-grid-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  max-height: calc(100vh - 200px);
+}
+
 .data-grid table {
   width: 100%;
   border-collapse: collapse;
@@ -379,4 +393,21 @@ button {
   font-size: 10px;
   color: var(--accent);
   font-weight: 600;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 13px;
+}
+
+.cost-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }

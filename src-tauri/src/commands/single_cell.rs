@@ -7,8 +7,10 @@ use uuid::Uuid;
 use crate::commands::types::{
     AgentConfig, AgentType, CellState, CellUpdateEvent, SingleCellGenerationRequest,
 };
+use crate::cell_status::CellStatus;
+use crate::embeddings;
 use crate::error::AppError;
-use crate::events::streaming_events::CellStatus;
+use crate::graph_sync;
 use crate::orchestrator::Orchestrator;
 use crate::state::AppState;
 use crate::status::can_transition;
@@ -22,7 +24,7 @@ pub async fn generate_single_cell(
     let orch = state
         .orchestrator
         .as_ref()
-        .ok_or_else(|| AppError::Config("OPENROUTER_API_KEY not set — AI generation disabled.".into()))?;
+        .ok_or_else(|| AppError::Config("AI router unavailable.".into()))?;
     run_single_cell_generation(orch.as_ref(), &state, &app, request).await
 }
 
@@ -56,6 +58,8 @@ pub(crate) async fn run_single_cell_generation(
         });
     }
 
+    graph_sync::sync_graph_edges(&db_lock, &gid).await?;
+    graph_sync::ensure_grid_acyclic(&db_lock, &gid).await?;
     let mut col_rows = db_lock
         .query(
             "SELECT id, col_type, generation_prompt FROM columns \
@@ -112,6 +116,29 @@ pub(crate) async fn run_single_cell_generation(
         AppError::Validation(format!("Invalid status transition: {e}"))
     })?;
 
+    let cost_limit: f64 = {
+        let v = crate::commands::settings::read_setting_display(&db_lock, "cost_limit_usd")
+            .await?;
+        v.and_then(|s| s.parse().ok()).unwrap_or(10.0)
+    };
+    let mut rows_cost = db_lock
+        .query(
+            "SELECT COALESCE(SUM(cost_usd), 0.0) FROM generation_log WHERE grid_id = ?1",
+            params![gid.clone()],
+        )
+        .await?;
+    let spent: f64 = if let Some(r) = rows_cost.next().await? {
+        r.get(0)?
+    } else {
+        0.0
+    };
+    if spent >= cost_limit {
+        return Err(AppError::Validation(format!(
+            "Cost limit {:.2} USD reached (spent {:.2}). Raise cost_limit_usd in Settings.",
+            cost_limit, spent
+        )));
+    }
+
     db_lock
         .execute(
             "UPDATE cells SET status = 'generating', updated_at = datetime('now') WHERE id = ?1",
@@ -133,6 +160,15 @@ pub(crate) async fn run_single_cell_generation(
         },
     );
 
+    let temperature = request.temperature.unwrap_or(0.7);
+    let use_context = request.use_context.unwrap_or(false);
+
+    let conn = state.db.lock().await;
+    let llm_provider =
+        crate::commands::settings::read_json_string_setting(&conn, "provider", "openrouter")
+            .await?;
+    drop(conn);
+
     let model = if let Some(ref m) = request.model {
         m.clone()
     } else {
@@ -144,8 +180,30 @@ pub(crate) async fn run_single_cell_generation(
         )
         .await?
     };
-    let temperature = request.temperature.unwrap_or(0.7);
-    let use_context = request.use_context.unwrap_or(false);
+
+    let rag_snippet = if use_context {
+        let conn = state.db.lock().await;
+        let mut pr = conn
+            .query(
+                "SELECT project_id FROM grids WHERE id = ?1",
+                params![gid.clone()],
+            )
+            .await?;
+        let pid: Option<String> = if let Some(r) = pr.next().await? {
+            Some(r.get(0)?)
+        } else {
+            None
+        };
+        let digest = if let Some(ref p) = pid {
+            Some(embeddings::project_context_digest(&conn, p).await?)
+        } else {
+            None
+        };
+        drop(conn);
+        digest.filter(|s| !s.is_empty())
+    } else {
+        None
+    };
 
     let agent_config = AgentConfig {
         agent_type: if previous_value.is_some() {
@@ -158,6 +216,8 @@ pub(crate) async fn run_single_cell_generation(
         max_tokens: Some(2048),
         use_context,
         column_type: Some(column_type.clone()),
+        llm_provider,
+        rag_snippet,
     };
 
     let db_lock = state.db.lock().await;
@@ -188,10 +248,6 @@ pub(crate) async fn run_single_cell_generation(
     }
     drop(db_lock);
 
-    if use_context {
-        row_context.push("(RAG context not wired in MVP)".into());
-    }
-
     let prompt_for_llm =
         crate::mentions::interpolate_row_mentions(&request.prompt, &pairs);
 
@@ -210,15 +266,15 @@ pub(crate) async fn run_single_cell_generation(
                     token_count = ?4, cost_usd = ?5, \
                     generated_at = ?6, updated_at = datetime('now'), error_message = NULL \
                  WHERE id = ?7",
-                params![
-                    value.clone(),
-                    request.prompt.clone(),
-                    model_used,
-                    token_count,
-                    cost_usd,
-                    now,
-                    cell_id.clone(),
-                ],
+                    params![
+                        value.clone(),
+                        request.prompt.clone(),
+                        model_used.clone(),
+                        token_count,
+                        cost_usd,
+                        now,
+                        cell_id.clone(),
+                    ],
             )
             .await?;
 
@@ -231,6 +287,23 @@ pub(crate) async fn run_single_cell_generation(
                     cell_id.clone(),
                     previous_value,
                     value.clone()
+                ],
+            )
+            .await?;
+
+            let log_id = Uuid::new_v4().to_string();
+            db.execute(
+                "INSERT INTO generation_log (id, grid_id, operation, prompt_used, model_used, \
+                     provider, rows_affected, cells_affected, tokens_total, cost_usd, status, metadata, created_at) \
+                     VALUES (?1, ?2, 'single_cell', ?3, ?4, ?5, 1, 1, ?6, ?7, 'success', '{}', datetime('now'))",
+                params![
+                    log_id,
+                    gid.clone(),
+                    request.prompt.clone(),
+                    model_used.clone(),
+                    agent_config.llm_provider.clone(),
+                    token_count,
+                    cost_usd,
                 ],
             )
             .await?;

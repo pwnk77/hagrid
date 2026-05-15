@@ -16,6 +16,10 @@ pub struct AgentConfig {
     pub max_tokens: Option<i32>,
     pub use_context: bool,
     pub column_type: Option<String>,
+    /// `"openrouter"` or `"ollama"` from settings.
+    pub llm_provider: String,
+    /// Injected RAG / context digest when `use_context` is true.
+    pub rag_snippet: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]

@@ -1,5 +1,10 @@
-import { useEffect, useState } from "react";
-import { generateSingleCell, recordPrompt } from "../../lib/tauri";
+import { useEffect, useState, type KeyboardEvent } from "react";
+import {
+  generateSingleCell,
+  listPromptHistory,
+  recordPrompt,
+  type PromptHistoryRow,
+} from "../../lib/tauri";
 import type { SingleCellGenerationRequest } from "../../lib/tauri";
 
 interface Props {
@@ -31,11 +36,14 @@ export function GenerateDialog({
   );
   const [model, setModel] = useState(defaultModel);
   const [temperature, setTemperature] = useState(0.7);
+  const [useCtx, setUseCtx] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [mentionOpen, setMentionOpen] = useState(false);
   const [mentionFilter, setMentionFilter] = useState("");
   const [mentionAnchor, setMentionAnchor] = useState(0);
+  const [history, setHistory] = useState<PromptHistoryRow[]>([]);
+  const [histIdx, setHistIdx] = useState(-1);
 
   useEffect(() => {
     if (!open) return;
@@ -43,10 +51,13 @@ export function GenerateDialog({
     setModel(defaultModel);
     setErr(null);
     setMentionOpen(false);
-  }, [open, columnName, defaultModel]);
+    setHistIdx(-1);
+    void listPromptHistory(gridId, 50).then(setHistory).catch(() => setHistory([]));
+  }, [open, columnName, defaultModel, gridId]);
 
   function onPromptChange(text: string, caret: number) {
     setPrompt(text);
+    setHistIdx(-1);
     const before = text.slice(0, caret);
     const at = before.lastIndexOf("@");
     if (at === -1) {
@@ -80,6 +91,33 @@ export function GenerateDialog({
     n.toLowerCase().includes(mentionFilter),
   );
 
+  function applyHistoryEntry(h: PromptHistoryRow) {
+    setPrompt(h.promptText);
+    setHistIdx(-1);
+  }
+
+  function onPromptKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key === "ArrowUp" && history.length > 0) {
+      e.preventDefault();
+      const next = Math.min(histIdx + 1, history.length - 1);
+      setHistIdx(next);
+      applyHistoryEntry(history[next]!);
+    }
+    if (e.key === "ArrowDown" && history.length > 0 && histIdx >= 0) {
+      e.preventDefault();
+      const next = histIdx - 1;
+      if (next < 0) {
+        setHistIdx(-1);
+        setPrompt(
+          `Fill the "${columnName}" cell for this row in one short phrase.`,
+        );
+      } else {
+        setHistIdx(next);
+        applyHistoryEntry(history[next]!);
+      }
+    }
+  }
+
   async function submit() {
     setBusy(true);
     setErr(null);
@@ -90,15 +128,15 @@ export function GenerateDialog({
       prompt,
       model,
       temperature,
-      useContext: false,
+      useContext: useCtx,
     };
     try {
       await generateSingleCell(req);
       void recordPrompt(gridId, columnId, prompt);
       onDone();
       onClose();
-    } catch (e) {
-      setErr(e instanceof Error ? e.message : String(e));
+    } catch (errSubmit) {
+      setErr(errSubmit instanceof Error ? errSubmit.message : String(errSubmit));
     } finally {
       setBusy(false);
     }
@@ -116,8 +154,16 @@ export function GenerateDialog({
         <p className="muted">
           Row {rowIndex + 1} · {columnName}
         </p>
+        <label className="check-row">
+          <input
+            type="checkbox"
+            checked={useCtx}
+            onChange={(e) => setUseCtx(e.target.checked)}
+          />
+          Include project context (RAG digest)
+        </label>
         <label className="mention-wrap">
-          Prompt (@ for columns)
+          Prompt (@ columns · ↑↓ history)
           <textarea
             rows={4}
             value={prompt}
@@ -136,6 +182,7 @@ export function GenerateDialog({
                 (e.target as HTMLTextAreaElement).selectionStart ?? 0,
               )
             }
+            onKeyDown={onPromptKeyDown}
           />
           {mentionOpen && mentionChoices.length > 0 ? (
             <ul className="mention-menu" role="listbox">

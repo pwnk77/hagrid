@@ -1,6 +1,6 @@
 //! Validates cell status transitions (P1-3 subset for MVP).
 
-use crate::events::streaming_events::CellStatus;
+use crate::cell_status::CellStatus;
 
 #[derive(Debug, Clone)]
 pub enum StatusTransitionError {
