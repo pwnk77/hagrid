@@ -81,6 +81,15 @@ export interface SingleCellGenerationRequest {
   useContext?: boolean;
 }
 
+/** Matches Rust `SettingResponse` (camelCase). */
+export interface SettingEntry {
+  key: string;
+  value: unknown;
+  scope: string;
+  scopeId: string | null;
+  updatedAt: string;
+}
+
 export async function listProjects(): Promise<Project[]> {
   return invoke("list_projects");
 }
@@ -139,4 +148,150 @@ export async function generateSingleCell(
   request: SingleCellGenerationRequest,
 ): Promise<CellState> {
   return invoke("generate_single_cell", { request });
+}
+
+export async function getSettings(): Promise<SettingEntry[]> {
+  return invoke("get_settings");
+}
+
+export async function updateSetting(key: string, value: string): Promise<void> {
+  return invoke("update_setting", { key, value });
+}
+
+export async function deleteProject(project_id: string): Promise<void> {
+  return invoke("delete_project", { project_id });
+}
+
+export async function deleteGrid(grid_id: string): Promise<void> {
+  return invoke("delete_grid", { grid_id });
+}
+
+export interface AddContextSourceInput {
+  projectId: string;
+  name: string;
+  sourceType: string;
+  content: string;
+}
+
+export interface ContextSourceRow {
+  id: string;
+  projectId: string;
+  name: string;
+  sourceType: string;
+  preview: string;
+  createdAt: string;
+}
+
+export async function addContextSource(
+  input: AddContextSourceInput,
+): Promise<string> {
+  return invoke("add_context_source", { input });
+}
+
+export async function listContextSources(
+  project_id: string,
+): Promise<ContextSourceRow[]> {
+  return invoke("list_context_sources", { project_id });
+}
+
+export async function removeContextSource(source_id: string): Promise<void> {
+  return invoke("remove_context_source", { source_id });
+}
+
+export async function searchContext(
+  project_id: string,
+  query: string,
+): Promise<ContextSourceRow[]> {
+  return invoke("search_context", { project_id, query });
+}
+
+export async function exportGridCsv(grid_id: string): Promise<string> {
+  return invoke("export_grid_csv", { grid_id });
+}
+
+export async function runPlannerDraft(
+  columns: string[],
+  goal: string,
+): Promise<string> {
+  return invoke("run_planner_draft", { columns, goal });
+}
+
+export async function resolvePlannerJson(
+  payload: string,
+): Promise<unknown> {
+  return invoke("resolve_planner_json", { payload });
+}
+
+export async function recordPrompt(
+  grid_id: string,
+  column_id: string | null,
+  prompt_text: string,
+): Promise<void> {
+  return invoke("record_prompt", { grid_id, column_id, prompt_text });
+}
+
+export interface PromptHistoryRow {
+  id: string;
+  promptText: string;
+  usageCount: number;
+  updatedAt: string;
+}
+
+export async function listPromptHistory(
+  grid_id: string,
+  limit: number,
+): Promise<PromptHistoryRow[]> {
+  return invoke("list_prompt_history", { grid_id, limit });
+}
+
+export async function syncGraphEdges(grid_id: string): Promise<void> {
+  return invoke("sync_graph_edges_cmd", { grid_id });
+}
+
+export interface GenerationStatRow {
+  gridId: string;
+  operations: number;
+  totalCost: number;
+}
+
+export async function getGenerationStats(
+  grid_id: string,
+): Promise<GenerationStatRow> {
+  return invoke("get_generation_stats", { grid_id });
+}
+
+export async function getEnrichmentPipelineState(): Promise<{
+  phase: string;
+  detail: string;
+}> {
+  return invoke("get_enrichment_pipeline_state");
+}
+
+export async function listOllamaModels(host?: string): Promise<string[]> {
+  return invoke("list_ollama_models", { host });
+}
+
+export interface GenerateCellsRequest {
+  gridId: string;
+  columnId: string;
+  rowStart: number;
+  rowEnd: number;
+  prompt: string;
+  model?: string;
+  temperature?: number;
+  useContext?: boolean;
+}
+
+export async function generateCells(
+  request: GenerateCellsRequest,
+): Promise<number> {
+  return invoke("generate_cells", { request });
+}
+
+export async function cancelGeneration(): Promise<void> {
+  return invoke("cancel_generation");
+}
+
+export async function parsePromptMentions(prompt: string): Promise<string[]> {
+  return invoke("parse_prompt_mentions", { prompt });
 }

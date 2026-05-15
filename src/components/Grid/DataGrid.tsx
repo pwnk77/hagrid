@@ -56,7 +56,20 @@ export function DataGrid({ grid, cells, onSave, onRequestGenerate }: Props) {
     return grid.columns.map((col) => ({
       id: col.id,
       accessorKey: col.id,
-      header: col.name,
+      header: () => (
+        <span className="col-head">
+          {col.name}
+          {col.dependsOn?.length ? (
+            <span
+              className="col-dep"
+              title={`Depends on: ${col.dependsOn.join(", ")}`}
+            >
+              {" "}
+              {col.dependsOn.length}↧
+            </span>
+          ) : null}
+        </span>
+      ),
       cell: (info) => {
         const rowIndex = info.row.index;
         const st = (

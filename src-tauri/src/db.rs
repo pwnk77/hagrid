@@ -68,6 +68,8 @@ pub async fn health_check(db: &libsql::Database) -> Result<DbHealth, AppError> {
         "generation_log",
         "cell_history",
         "settings",
+        "graph_edges",
+        "prompt_history",
     ];
 
     let mut rows = conn

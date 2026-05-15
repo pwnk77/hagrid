@@ -57,15 +57,137 @@ button {
 }
 
 .topbar {
-  padding: 0.75rem 1rem;
+  padding: 0.5rem 1rem 0.75rem;
   border-bottom: 1px solid var(--border);
   background: var(--card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.topbar-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+.toolbar-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 12px;
+}
+
+.toolbar-field select {
+  min-width: 10rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.btn-ghost {
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
+  font-size: 12px;
+}
+
+.btn-ghost:hover {
+  background: var(--background);
+}
+
+.btn-danger {
+  color: var(--destructive);
+  border-color: color-mix(in srgb, var(--destructive) 35%, var(--border));
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
 .main {
   flex: 1;
   overflow: auto;
   padding: 1rem;
+  min-width: 0;
+}
+
+.context-drawer {
+  width: min(360px, 100vw);
+  border-left: 1px solid var(--border);
+  background: var(--card);
+  padding: 0.75rem 1rem;
+  overflow: auto;
+  flex-shrink: 0;
+}
+
+.context-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.context-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.context-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.context-form input,
+.context-form textarea {
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.context-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.context-item-title {
+  font-weight: 600;
+}
+
+.context-preview {
+  font-size: 12px;
+  margin: 0.15rem 0 0.35rem;
 }
 
 .muted {
@@ -139,6 +261,77 @@ button {
   gap: 0.75rem;
 }
 
+.modal-wide {
+  width: min(720px, 94vw);
+  max-height: 85vh;
+  overflow: auto;
+}
+
+.settings-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 50vh;
+  overflow: auto;
+}
+
+.settings-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 12px;
+}
+
+.settings-key {
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.settings-row input {
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.mention-wrap {
+  position: relative;
+}
+
+.mention-menu {
+  position: absolute;
+  z-index: 60;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin: 0.15rem 0 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  max-height: 10rem;
+  overflow: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.mention-menu li button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.35rem 0.65rem;
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 13px;
+}
+
+.mention-menu li button:hover {
+  background: var(--background);
+}
+
 .modal h2 {
   margin: 0;
   font-size: 1.1rem;
@@ -182,8 +375,8 @@ button {
   border-color: transparent;
 }
 
-.err {
-  color: var(--destructive);
-  margin: 0;
-  font-size: 13px;
+.col-dep {
+  font-size: 10px;
+  color: var(--accent);
+  font-weight: 600;
 }

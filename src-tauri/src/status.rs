@@ -43,3 +43,23 @@ pub fn can_transition(from: &CellStatus, to: &CellStatus) -> Result<(), StatusTr
         })
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn empty_to_generating_ok() {
+        assert!(can_transition(&CellStatus::Empty, &CellStatus::Generating).is_ok());
+    }
+
+    #[test]
+    fn ai_done_to_generating_ok() {
+        assert!(can_transition(&CellStatus::AiDone, &CellStatus::Generating).is_ok());
+    }
+
+    #[test]
+    fn empty_to_ai_done_invalid() {
+        assert!(can_transition(&CellStatus::Empty, &CellStatus::AiDone).is_err());
+    }
+}

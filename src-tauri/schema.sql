@@ -151,3 +151,27 @@ INSERT OR IGNORE INTO settings (key, value, scope) VALUES
     ('stream_cells', 'true', 'global'),
     ('provider', '"openrouter"', 'global'),
     ('embedding_dim', '768', 'global');
+
+CREATE TABLE IF NOT EXISTS graph_edges (
+    id TEXT PRIMARY KEY,
+    grid_id TEXT NOT NULL REFERENCES grids(id) ON DELETE CASCADE,
+    from_column_id TEXT NOT NULL REFERENCES columns(id) ON DELETE CASCADE,
+    to_column_id TEXT NOT NULL REFERENCES columns(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(grid_id, from_column_id, to_column_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_graph_edges_grid ON graph_edges(grid_id);
+
+CREATE TABLE IF NOT EXISTS prompt_history (
+    id TEXT PRIMARY KEY,
+    grid_id TEXT NOT NULL REFERENCES grids(id) ON DELETE CASCADE,
+    column_id TEXT,
+    prompt_text TEXT NOT NULL,
+    usage_count INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_prompt_history_grid ON prompt_history(grid_id);
+CREATE INDEX IF NOT EXISTS idx_prompt_history_ts ON prompt_history(grid_id, updated_at DESC);

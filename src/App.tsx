@@ -1,23 +1,34 @@
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
+import { ContextPanel } from "./components/ContextPanel";
 import { GenerateDialog } from "./components/CellEditor/GenerateDialog";
 import { DataGrid } from "./components/Grid/DataGrid";
+import { SettingsDialog } from "./components/SettingsDialog";
+import { WorkspaceToolbar } from "./components/WorkspaceToolbar";
 import { useCellUpdateEvents } from "./hooks/useCellUpdateEvents";
 import { useGridCells, useGridMeta, useSaveCellMutation } from "./hooks/useGridData";
 import {
   createGrid,
   createProject,
+  getSettings,
   listGrids,
   listProjects,
+  syncGraphEdges,
 } from "./lib/tauri";
+import { useUiStore } from "./stores/ui-store";
 
 export default function App() {
+  const [projectId, setProjectId] = useState<string | null>(null);
   const [gridId, setGridId] = useState<string | null>(null);
   const [bootErr, setBootErr] = useState<string | null>(null);
   const [gen, setGen] = useState<{ row: number; columnId: string } | null>(
     null,
   );
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const qc = useQueryClient();
+  const sidebarOpen = useUiStore((s) => s.sidebarOpen);
+  const toggleSidebar = useUiStore((s) => s.toggleSidebar);
+  const setSidebarOpen = useUiStore((s) => s.setSidebarOpen);
 
   useEffect(() => {
     void (async () => {
@@ -36,12 +47,39 @@ export default function App() {
             ]),
           ];
         }
+        setProjectId(pid);
         setGridId(grids[0].id);
+        void qc.invalidateQueries({ queryKey: ["projects"] });
+        void qc.invalidateQueries({ queryKey: ["grids", pid] });
       } catch (e) {
         setBootErr(e instanceof Error ? e.message : String(e));
       }
     })();
-  }, []);
+  }, [qc]);
+
+  const projectsQ = useQuery({
+    queryKey: ["projects"],
+    queryFn: () => listProjects(),
+  });
+
+  const gridsQ = useQuery({
+    queryKey: ["grids", projectId],
+    queryFn: () => listGrids(projectId!),
+    enabled: !!projectId,
+  });
+
+  const settingsQ = useQuery({
+    queryKey: ["settings"],
+    queryFn: () => getSettings(),
+    staleTime: 60_000,
+  });
+
+  useEffect(() => {
+    if (!projectId || !gridsQ.data?.length) return;
+    if (!gridId || !gridsQ.data.some((g) => g.id === gridId)) {
+      setGridId(gridsQ.data[0].id);
+    }
+  }, [projectId, gridId, gridsQ.data]);
 
   const gridQ = useGridMeta(gridId);
   const cellsQ = useGridCells(gridId);
@@ -62,6 +100,17 @@ export default function App() {
     [],
   );
 
+  useEffect(() => {
+    if (!gridId) return;
+    void (async () => {
+      try {
+        await syncGraphEdges(gridId);
+      } catch {
+        /* non-fatal */
+      }
+    })();
+  }, [gridId]);
+
   if (bootErr) {
     return (
       <div className="center">
@@ -70,7 +119,15 @@ export default function App() {
     );
   }
 
-  if (!gridId || gridQ.isLoading) {
+  if (!projectId || !gridId || !projectsQ.data || !gridsQ.data) {
+    return (
+      <div className="center">
+        <p>Loading…</p>
+      </div>
+    );
+  }
+
+  if (gridQ.isLoading) {
     return (
       <div className="center">
         <p>Loading…</p>
@@ -107,22 +164,50 @@ export default function App() {
     );
   }
 
+  const defaultModel =
+    (settingsQ.data?.find((s) => s.key === "default_model")?.value as
+      | string
+      | undefined) ?? "openai/gpt-4o-mini";
+
   const col = grid.columns.find((c) => c.id === gen?.columnId);
 
   return (
     <div className="app">
       <header className="topbar">
-        <strong>Hagrid</strong>
-        <span className="muted"> · {grid.name}</span>
-      </header>
-      <main className="main">
-        <DataGrid
-          grid={grid}
-          cells={cellsQ.data ?? []}
-          onSave={onSave}
-          onRequestGenerate={onRequestGenerate}
+        <div className="topbar-row">
+          <strong>Hagrid</strong>
+          <span className="muted"> · {grid.name}</span>
+        </div>
+        <WorkspaceToolbar
+          projects={projectsQ.data}
+          grids={gridsQ.data}
+          projectId={projectId}
+          gridId={gridId}
+          onProjectIdChange={(id) => {
+            setProjectId(id);
+            setGridId(null);
+            void qc.invalidateQueries({ queryKey: ["grids", id] });
+          }}
+          onGridIdChange={setGridId}
+          onOpenSettings={() => setSettingsOpen(true)}
+          onToggleContext={toggleSidebar}
         />
-      </main>
+      </header>
+      <div className="app-body">
+        <main className="main">
+          <DataGrid
+            grid={grid}
+            cells={cellsQ.data ?? []}
+            onSave={onSave}
+            onRequestGenerate={onRequestGenerate}
+          />
+        </main>
+        <ContextPanel
+          projectId={grid.projectId}
+          open={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+        />
+      </div>
       {gen && col ? (
         <GenerateDialog
           open
@@ -131,11 +216,24 @@ export default function App() {
           rowIndex={gen.row}
           columnId={gen.columnId}
           columnName={col.name}
+          columnNames={grid.columns.map((c) => c.name)}
+          defaultModel={
+            typeof defaultModel === "string"
+              ? defaultModel
+              : "openai/gpt-4o-mini"
+          }
           onDone={() =>
             void qc.invalidateQueries({ queryKey: ["cells", gridId] })
           }
         />
       ) : null}
+      <SettingsDialog
+        open={settingsOpen}
+        onClose={() => {
+          setSettingsOpen(false);
+          void qc.invalidateQueries({ queryKey: ["settings"] });
+        }}
+      />
     </div>
   );
 }

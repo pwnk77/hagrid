@@ -1,4 +1,4 @@
-//! Single-cell LLM generation (P1-2).
+//! Single-cell LLM generation (P1-2) + shared runner for batch (P2-4).
 
 use libsql::params;
 use tauri::{AppHandle, Emitter, State};
@@ -9,6 +9,7 @@ use crate::commands::types::{
 };
 use crate::error::AppError;
 use crate::events::streaming_events::CellStatus;
+use crate::orchestrator::Orchestrator;
 use crate::state::AppState;
 use crate::status::can_transition;
 
@@ -22,7 +23,16 @@ pub async fn generate_single_cell(
         .orchestrator
         .as_ref()
         .ok_or_else(|| AppError::Config("OPENROUTER_API_KEY not set — AI generation disabled.".into()))?;
+    run_single_cell_generation(orch.as_ref(), &state, &app, request).await
+}
 
+/// Shared by single-cell command and [`super::batch_cells::generate_cells`].
+pub(crate) async fn run_single_cell_generation(
+    orch: &Orchestrator,
+    state: &AppState,
+    app: &AppHandle,
+    request: SingleCellGenerationRequest,
+) -> Result<CellState, AppError> {
     if request.prompt.trim().is_empty() {
         return Err(AppError::Validation("Prompt cannot be empty".into()));
     }
@@ -123,10 +133,17 @@ pub async fn generate_single_cell(
         },
     );
 
-    let model = request
-        .model
-        .clone()
-        .unwrap_or_else(|| "openai/gpt-4o-mini".into());
+    let model = if let Some(ref m) = request.model {
+        m.clone()
+    } else {
+        let conn = state.db.lock().await;
+        crate::commands::settings::read_json_string_setting(
+            &conn,
+            "default_model",
+            "openai/gpt-4o-mini",
+        )
+        .await?
+    };
     let temperature = request.temperature.unwrap_or(0.7);
     let use_context = request.use_context.unwrap_or(false);
 
@@ -146,25 +163,27 @@ pub async fn generate_single_cell(
     let db_lock = state.db.lock().await;
     let mut context_rows = db_lock
         .query(
-            "SELECT c.name, cel.value \
+            "SELECT c.id, c.name, cel.value \
              FROM columns c \
              LEFT JOIN cells cel ON cel.column_id = c.id \
                  AND cel.grid_id = c.grid_id \
                  AND cel.row_index = ?1 \
-             WHERE c.grid_id = ?2 AND c.id != ?3 \
+             WHERE c.grid_id = ?2 \
              ORDER BY c.display_order",
-            params![request.row_index, gid.clone(), cid.clone()],
+            params![request.row_index, gid.clone()],
         )
         .await?;
 
+    let mut pairs: Vec<(String, String)> = Vec::new();
     let mut row_context = Vec::new();
     while let Some(crow) = context_rows.next().await? {
-        let col_name: String = crow.get(0)?;
-        let col_val: Option<String> = crow.get(1)?;
-        if let Some(val) = col_val {
-            if !val.is_empty() {
-                row_context.push(format!("{}: {}", col_name, val));
-            }
+        let col_id: String = crow.get(0)?;
+        let col_name: String = crow.get(1)?;
+        let col_val: Option<String> = crow.get(2)?;
+        let v = col_val.unwrap_or_default();
+        pairs.push((col_name.clone(), v.clone()));
+        if col_id != cid && !v.is_empty() {
+            row_context.push(format!("{}: {}", col_name, v));
         }
     }
     drop(db_lock);
@@ -173,7 +192,12 @@ pub async fn generate_single_cell(
         row_context.push("(RAG context not wired in MVP)".into());
     }
 
-    let result = orch.generate_single(&request.prompt, &agent_config, &row_context).await;
+    let prompt_for_llm =
+        crate::mentions::interpolate_row_mentions(&request.prompt, &pairs);
+
+    let result = orch
+        .generate_single(&prompt_for_llm, &agent_config, &row_context)
+        .await;
     let now = chrono::Utc::now().to_rfc3339();
 
     match result {
@@ -210,6 +234,8 @@ pub async fn generate_single_cell(
                 ],
             )
             .await?;
+
+            crate::graph_sync::mark_dependents_stale(&db, &gid, request.row_index, &cid).await?;
 
             let _ = app.emit(
                 "hagrid:cell-updated",

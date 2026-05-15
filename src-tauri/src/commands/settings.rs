@@ -62,3 +62,40 @@ pub async fn update_setting(
     .await?;
     Ok(())
 }
+
+/// Read a settings row value and interpret common JSON encodings (string, number, bool).
+pub async fn read_setting_display(
+    conn: &libsql::Connection,
+    key: &str,
+) -> Result<Option<String>, AppError> {
+    let mut rows = conn
+        .query(
+            "SELECT value FROM settings WHERE key = ?1",
+            params![key.to_string()],
+        )
+        .await?;
+    let Some(row) = rows.next().await? else {
+        return Ok(None);
+    };
+    let raw: String = row.get(0)?;
+    if let Ok(v) = serde_json::from_str::<serde_json::Value>(&raw) {
+        match v {
+            serde_json::Value::String(s) => Ok(Some(s)),
+            serde_json::Value::Number(n) => Ok(Some(n.to_string())),
+            serde_json::Value::Bool(b) => Ok(Some(b.to_string())),
+            _ => Ok(Some(raw)),
+        }
+    } else {
+        Ok(Some(raw))
+    }
+}
+
+/// Model id stored as JSON string in `default_model`, etc.
+pub async fn read_json_string_setting(
+    conn: &libsql::Connection,
+    key: &str,
+    fallback: &str,
+) -> Result<String, AppError> {
+    let v = read_setting_display(conn, key).await?;
+    Ok(v.unwrap_or_else(|| fallback.to_string()))
+}

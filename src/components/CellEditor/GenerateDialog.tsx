@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { generateSingleCell } from "../../lib/tauri";
+import { useEffect, useState } from "react";
+import { generateSingleCell, recordPrompt } from "../../lib/tauri";
 import type { SingleCellGenerationRequest } from "../../lib/tauri";
 
 interface Props {
@@ -9,6 +9,9 @@ interface Props {
   rowIndex: number;
   columnId: string;
   columnName: string;
+  /** Column names for @ autocomplete */
+  columnNames: string[];
+  defaultModel?: string;
   onDone: () => void;
 }
 
@@ -19,17 +22,63 @@ export function GenerateDialog({
   rowIndex,
   columnId,
   columnName,
+  columnNames,
+  defaultModel = "openai/gpt-4o-mini",
   onDone,
 }: Props) {
   const [prompt, setPrompt] = useState(
     `Fill the "${columnName}" cell for this row in one short phrase.`,
   );
-  const [model, setModel] = useState("openai/gpt-4o-mini");
+  const [model, setModel] = useState(defaultModel);
   const [temperature, setTemperature] = useState(0.7);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [mentionOpen, setMentionOpen] = useState(false);
+  const [mentionFilter, setMentionFilter] = useState("");
+  const [mentionAnchor, setMentionAnchor] = useState(0);
 
-  if (!open) return null;
+  useEffect(() => {
+    if (!open) return;
+    setPrompt(`Fill the "${columnName}" cell for this row in one short phrase.`);
+    setModel(defaultModel);
+    setErr(null);
+    setMentionOpen(false);
+  }, [open, columnName, defaultModel]);
+
+  function onPromptChange(text: string, caret: number) {
+    setPrompt(text);
+    const before = text.slice(0, caret);
+    const at = before.lastIndexOf("@");
+    if (at === -1) {
+      setMentionOpen(false);
+      return;
+    }
+    const frag = before.slice(at + 1);
+    if (frag.includes(" ") || frag.includes("\n")) {
+      setMentionOpen(false);
+      return;
+    }
+    if (at > 0 && before[at - 1] === "\\") {
+      setMentionOpen(false);
+      return;
+    }
+    setMentionAnchor(at);
+    setMentionFilter(frag.toLowerCase());
+    setMentionOpen(true);
+  }
+
+  function insertMention(name: string) {
+    const at = mentionAnchor;
+    const before = prompt.slice(0, at);
+    const after = prompt.slice(at).replace(/^@[^\s]*/, "");
+    const next = `${before}@${name}${after}`;
+    setPrompt(next);
+    setMentionOpen(false);
+  }
+
+  const mentionChoices = columnNames.filter((n) =>
+    n.toLowerCase().includes(mentionFilter),
+  );
 
   async function submit() {
     setBusy(true);
@@ -45,6 +94,7 @@ export function GenerateDialog({
     };
     try {
       await generateSingleCell(req);
+      void recordPrompt(gridId, columnId, prompt);
       onDone();
       onClose();
     } catch (e) {
@@ -66,13 +116,38 @@ export function GenerateDialog({
         <p className="muted">
           Row {rowIndex + 1} · {columnName}
         </p>
-        <label>
-          Prompt
+        <label className="mention-wrap">
+          Prompt (@ for columns)
           <textarea
             rows={4}
             value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
+            onChange={(e) =>
+              onPromptChange(e.target.value, e.target.selectionStart ?? 0)
+            }
+            onSelect={(e) =>
+              onPromptChange(
+                (e.target as HTMLTextAreaElement).value,
+                (e.target as HTMLTextAreaElement).selectionStart ?? 0,
+              )
+            }
+            onKeyUp={(e) =>
+              onPromptChange(
+                (e.target as HTMLTextAreaElement).value,
+                (e.target as HTMLTextAreaElement).selectionStart ?? 0,
+              )
+            }
           />
+          {mentionOpen && mentionChoices.length > 0 ? (
+            <ul className="mention-menu" role="listbox">
+              {mentionChoices.map((n) => (
+                <li key={n}>
+                  <button type="button" onClick={() => insertMention(n)}>
+                    @{n}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </label>
         <label>
           Model

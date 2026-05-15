@@ -4,7 +4,9 @@ mod commands;
 mod db;
 mod error;
 mod events;
+mod graph_sync;
 mod llm;
+mod mentions;
 mod models;
 mod orchestrator;
 mod state;
@@ -73,6 +75,7 @@ pub fn run() {
         .manage(AppState {
             db: Arc::new(tokio::sync::Mutex::new(db)),
             orchestrator,
+            cancel_generation: Arc::new(std::sync::atomic::AtomicBool::new(false)),
         })
         .setup(move |app| {
             info!("Hagrid setup complete.");
@@ -95,6 +98,22 @@ pub fn run() {
             commands::get_settings,
             commands::update_setting,
             commands::generate_single_cell,
+            commands::parse_prompt_mentions,
+            commands::generate_cells,
+            commands::cancel_generation,
+            commands::add_context_source,
+            commands::list_context_sources,
+            commands::remove_context_source,
+            commands::search_context,
+            commands::export_grid_csv,
+            commands::run_planner_draft,
+            commands::resolve_planner_json,
+            commands::record_prompt,
+            commands::list_prompt_history,
+            commands::sync_graph_edges_cmd,
+            commands::get_generation_stats,
+            commands::get_enrichment_pipeline_state,
+            commands::list_ollama_models,
         ])
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { .. } = event {

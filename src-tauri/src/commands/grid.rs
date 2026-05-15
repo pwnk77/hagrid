@@ -328,6 +328,8 @@ pub async fn save_cell(
         .await?;
     }
 
+    crate::graph_sync::mark_dependents_stale(&conn, &gid, row_index, &cid).await?;
+
     let final_row = conn
         .query(
             "SELECT id, grid_id, row_index, column_id, value, status,
