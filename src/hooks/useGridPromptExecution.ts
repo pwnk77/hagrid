@@ -35,10 +35,6 @@ export interface UseGridPromptExecutionArgs {
   resetBatchProgress: () => void;
 }
 
-function hasBlockingWarnings(plan: ExecutablePlan | null): boolean {
-  return Boolean(plan?.warnings.some((w) => w.blocking));
-}
-
 export function useGridPromptExecution({
   grid,
   gridId,
@@ -119,7 +115,7 @@ export function useGridPromptExecution({
     }
   }, [activeRunId]);
 
-  const execute = useCallback(async (confirmedTarget = false) => {
+  const execute = useCallback(async (confirmedTarget = false, overrideTargetId?: string) => {
     const fail = (msg: string) => {
       setError(msg);
       setStatus("error");
@@ -147,6 +143,8 @@ export function useGridPromptExecution({
     setStatus("planning");
     useGenUiStore.getState().setBatchBusy(true);
 
+    const effectiveTargetId = overrideTargetId ?? (confirmedTarget ? targetColumnId : null);
+
     try {
       setStatus("resolving");
       const plan = await previewGridPromptPlan({
@@ -154,7 +152,7 @@ export function useGridPromptExecution({
         prompt: text,
         rowStart,
         rowEnd,
-        targetColumnId: confirmedTarget ? targetColumnId : null,
+        targetColumnId: effectiveTargetId,
         allowNewColumns: false,
         useContext,
       });
@@ -167,17 +165,28 @@ export function useGridPromptExecution({
             w.code === "no_target_resolved",
         ),
       );
-      setNeedsColumnCreation(
+      const columnCreationNeeded =
         plan.proposedColumns.length > 0 &&
-          !plan.targetColumns.length &&
-          !confirmedTarget,
+        !plan.targetColumns.length &&
+        !confirmedTarget;
+      setNeedsColumnCreation(columnCreationNeeded);
+
+      // Filter out confirmation_required_new_column if we're handling it via needsColumnCreation
+      const blockersToCheck = plan.warnings.filter(
+        (w) =>
+          w.blocking &&
+          !(columnCreationNeeded && w.code === "confirmation_required_new_column"),
       );
-      if (hasBlockingWarnings(plan)) {
-        const msg = plan.warnings
-          .filter((w) => w.blocking)
-          .map((w) => w.message)
-          .join(" ");
+      if (blockersToCheck.length > 0) {
+        const msg = blockersToCheck.map((w) => w.message).join(" ");
         fail(msg);
+        return;
+      }
+
+      // If column creation is needed, pause here and let user confirm
+      if (columnCreationNeeded) {
+        setStatus("idle");
+        useGenUiStore.getState().setBatchBusy(false);
         return;
       }
 
@@ -222,9 +231,9 @@ export function useGridPromptExecution({
     grid,
   ]);
 
-  const createProposedColumn = useCallback(async () => {
+  const createProposedColumn = useCallback(async (): Promise<string | null> => {
     if (!grid || !gridId || !resolvedPlan || resolvedPlan.proposedColumns.length === 0) {
-      return;
+      return null;
     }
     const proposed = resolvedPlan.proposedColumns[0]!;
     try {
@@ -239,10 +248,11 @@ export function useGridPromptExecution({
       setTargetColumnId(created.column.id);
       setNeedsColumnCreation(false);
       setError(null);
-      setStatus("idle");
+      return created.column.id;
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
       setStatus("error");
+      return null;
     }
   }, [grid, gridId, resolvedPlan]);
 

@@ -3,6 +3,8 @@
 //! Owns DB access, LLM router, and a typed tool registry for planning,
 //! retrieval, and cell operations.
 
+#![allow(dead_code)]
+
 use std::sync::Arc;
 
 use libsql::Connection;
@@ -125,6 +127,7 @@ impl HagridAgent {
         let mut rows = conn
             .query(
                 "SELECT id, run_id, tool_name, tool_kind, status, input_json, output_json, error_message,
+                        duration_ms, retry_count, input_summary, output_summary,
                         started_at, completed_at, created_at, updated_at
                  FROM agent_tool_calls WHERE run_id = ?1 ORDER BY created_at ASC",
                 libsql::params![run_id.to_string()],
@@ -152,13 +155,102 @@ impl HagridAgent {
                 input_json: serde_json::from_str(&input_str).unwrap_or(serde_json::json!({})),
                 output_json: output_str.and_then(|s| serde_json::from_str(&s).ok()),
                 error_message: row.get(7)?,
-                started_at: row.get(8)?,
-                completed_at: row.get(9)?,
-                created_at: row.get(10)?,
-                updated_at: row.get(11)?,
+                duration_ms: row.get(8)?,
+                retry_count: row.get::<i64>(9).unwrap_or(0) as i32,
+                input_summary: row.get(10)?,
+                output_summary: row.get(11)?,
+                started_at: row.get(12)?,
+                completed_at: row.get(13)?,
+                created_at: row.get(14)?,
+                updated_at: row.get(15)?,
             });
         }
         Ok(calls)
+    }
+
+    /// Mark a tool call as completed with output and duration.
+    pub async fn complete_tool_call_with_summary(
+        &self,
+        tool_call_id: &str,
+        output: &serde_json::Value,
+        duration_ms: i64,
+        output_summary: Option<&str>,
+    ) -> Result<(), AppError> {
+        let conn = self.db.lock().await;
+        conn.execute(
+            "UPDATE agent_tool_calls SET 
+                status = 'completed', 
+                output_json = ?1, 
+                duration_ms = ?2,
+                output_summary = ?3,
+                completed_at = datetime('now'), 
+                updated_at = datetime('now')
+             WHERE id = ?4",
+            libsql::params![
+                output.to_string(),
+                duration_ms,
+                output_summary.map(|s| s.to_string()),
+                tool_call_id.to_string()
+            ],
+        )
+        .await?;
+        Ok(())
+    }
+
+    /// Mark a tool call as failed with error and duration.
+    pub async fn fail_tool_call_with_duration(
+        &self,
+        tool_call_id: &str,
+        error: &str,
+        duration_ms: i64,
+        retry_count: i32,
+    ) -> Result<(), AppError> {
+        let conn = self.db.lock().await;
+        conn.execute(
+            "UPDATE agent_tool_calls SET 
+                status = 'failed', 
+                error_message = ?1, 
+                duration_ms = ?2,
+                retry_count = ?3,
+                completed_at = datetime('now'), 
+                updated_at = datetime('now')
+             WHERE id = ?4",
+            libsql::params![
+                error.to_string(),
+                duration_ms,
+                retry_count as i64,
+                tool_call_id.to_string()
+            ],
+        )
+        .await?;
+        Ok(())
+    }
+
+    /// Record a tool call with input summary.
+    pub async fn record_tool_call_with_summary(
+        &self,
+        run_id: &str,
+        tool_name: &str,
+        tool_kind: AgentToolKind,
+        input: &serde_json::Value,
+        input_summary: Option<&str>,
+    ) -> Result<String, AppError> {
+        let id = Uuid::new_v4().to_string();
+        let conn = self.db.lock().await;
+        conn.execute(
+            "INSERT INTO agent_tool_calls (id, run_id, tool_name, tool_kind, status, input_json, input_summary, created_at, updated_at)
+             VALUES (?1, ?2, ?3, ?4, 'queued', ?5, ?6, datetime('now'), datetime('now'))",
+            libsql::params![
+                id.clone(),
+                run_id.to_string(),
+                tool_name.to_string(),
+                tool_kind.as_str().to_string(),
+                input.to_string(),
+                input_summary.map(|s| s.to_string())
+            ],
+        )
+        .await?;
+        Ok(id)
     }
 }
 

@@ -2,14 +2,22 @@
 //!
 //! Wraps existing single_cell.rs and plan_runs.rs behavior as typed tool operations.
 //! Supports structured JSON output with validation and coercion.
+//! Implements the Tool trait for registry integration.
+
+#![allow(dead_code)]
 
 use std::sync::Arc;
 
+use async_trait::async_trait;
 use libsql::{params, Connection};
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use tokio::sync::Mutex;
 use uuid::Uuid;
 
-use crate::agent::types::{CellTask, CellWriteResult};
+use crate::agent::harness::{Tool, ToolContext, ToolDefinition, ToolError, ToolOutput};
+use crate::agent::types::{AgentToolKind, CellTask, CellWriteResult};
 use crate::cell_status::CellStatus;
 use crate::commands::types::{AgentConfig, AgentType};
 use crate::error::AppError;
@@ -22,6 +30,50 @@ use crate::structured_output::{
     CellOutputSchema, ValidationStatus,
 };
 
+/// Input for the generate_cell tool.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct GenerateCellInput {
+    pub row_index: i64,
+    pub column_id: String,
+    pub column_name: String,
+    pub column_type: String,
+    pub prompt_template: String,
+    pub source_column_ids: Vec<String>,
+    pub rag_snippet: Option<String>,
+}
+
+/// Output from the generate_cell tool.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct GenerateCellOutput {
+    pub cell_id: String,
+    pub row_index: i64,
+    pub column_id: String,
+    pub value: Option<String>,
+    pub status: String,
+    pub validation_status: Option<String>,
+    pub confidence: Option<f64>,
+    pub token_count: Option<i64>,
+    pub cost_usd: Option<f64>,
+}
+
+impl From<CellWriteResult> for GenerateCellOutput {
+    fn from(r: CellWriteResult) -> Self {
+        Self {
+            cell_id: r.cell_id,
+            row_index: r.row_index,
+            column_id: r.column_id,
+            value: r.value,
+            status: r.status,
+            validation_status: r.validation_status,
+            confidence: r.confidence,
+            token_count: r.token_count,
+            cost_usd: r.cost_usd,
+        }
+    }
+}
+
 /// Cell operations tool for column creation, cell status management, and generation.
 pub struct CellOpsTool {
     db: Arc<Mutex<Connection>>,
@@ -31,6 +83,15 @@ pub struct CellOpsTool {
 impl CellOpsTool {
     pub fn new(db: Arc<Mutex<Connection>>, orchestrator: Arc<Orchestrator>) -> Self {
         Self { db, orchestrator }
+    }
+
+    /// Get the tool definition for generate_cell.
+    pub fn generate_cell_definition() -> ToolDefinition {
+        ToolDefinition::new::<GenerateCellInput, GenerateCellOutput>(
+            "generate_cell",
+            "Generates a cell value using LLM with structured output validation",
+            AgentToolKind::CellOps,
+        )
     }
 
     /// Ensure a column exists, creating it if needed. Returns the column ID.
@@ -462,6 +523,67 @@ impl CellOpsTool {
     }
 }
 
+/// Wrapper to implement Tool trait for CellOpsTool cell generation.
+pub struct GenerateCellTool {
+    inner: Arc<CellOpsTool>,
+}
+
+impl GenerateCellTool {
+    pub fn new(cell_ops_tool: Arc<CellOpsTool>) -> Self {
+        Self { inner: cell_ops_tool }
+    }
+}
+
+#[async_trait]
+impl Tool for GenerateCellTool {
+    fn definition(&self) -> ToolDefinition {
+        CellOpsTool::generate_cell_definition()
+    }
+
+    async fn execute(
+        &self,
+        ctx: &ToolContext,
+        input: Value,
+    ) -> Result<ToolOutput, ToolError> {
+        let input: GenerateCellInput = serde_json::from_value(input)
+            .map_err(|e| ToolError::InvalidInput(e.to_string()))?;
+
+        let task = CellTask {
+            row_index: input.row_index,
+            column_id: input.column_id.clone(),
+            column_name: input.column_name.clone(),
+            column_type: input.column_type.clone(),
+            prompt_template: input.prompt_template.clone(),
+            source_column_ids: input.source_column_ids.clone(),
+        };
+
+        let result = self
+            .inner
+            .generate_cell_structured(
+                &task,
+                &ctx.grid_id,
+                &ctx.model,
+                &ctx.provider,
+                ctx.temperature,
+                input.rag_snippet.as_deref(),
+                Some(&ctx.run_id),
+            )
+            .await
+            .map_err(|e| ToolError::ExecutionFailed(e.to_string()))?;
+
+        let output: GenerateCellOutput = result.into();
+        let summary = format!(
+            "Cell ({},{}) -> {} [{}]",
+            output.row_index,
+            output.column_id,
+            output.value.as_deref().unwrap_or("null").chars().take(30).collect::<String>(),
+            output.status
+        );
+
+        ToolOutput::from_value_with_summary(&output, summary)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -483,5 +605,39 @@ mod tests {
         let json = serde_json::to_string(&result).unwrap();
         assert!(json.contains("ai_done"));
         assert!(json.contains("valid"));
+    }
+
+    #[test]
+    fn tool_definition_has_valid_schema() {
+        let def = CellOpsTool::generate_cell_definition();
+        assert_eq!(def.name, "generate_cell");
+        assert_eq!(def.kind, AgentToolKind::CellOps);
+        assert!(def.input_schema.is_object());
+    }
+
+    #[test]
+    fn generate_cell_input_derives_schema() {
+        let schema = schemars::schema_for!(GenerateCellInput);
+        let json = serde_json::to_value(&schema).unwrap();
+        assert!(json.get("properties").is_some());
+    }
+
+    #[test]
+    fn generate_cell_output_from_write_result() {
+        let result = CellWriteResult {
+            cell_id: "c1".into(),
+            row_index: 0,
+            column_id: "col1".into(),
+            value: Some("test".into()),
+            status: "ai_done".into(),
+            token_count: Some(100),
+            cost_usd: Some(0.001),
+            error_message: None,
+            validation_status: Some("valid".into()),
+            confidence: Some(0.95),
+        };
+        let output: GenerateCellOutput = result.into();
+        assert_eq!(output.status, "ai_done");
+        assert_eq!(output.confidence, Some(0.95));
     }
 }

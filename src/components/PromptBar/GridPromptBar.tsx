@@ -350,7 +350,17 @@ export function GridPromptBar({
       {exec.needsColumnCreation && (
         <div className="prompt-hint">
           <span>New column proposed.</span>
-          <button type="button" onClick={() => void exec.createProposedColumn()}>Create</button>
+          <button
+            type="button"
+            onClick={async () => {
+              const createdId = await exec.createProposedColumn();
+              if (createdId) {
+                void exec.execute(true, createdId);
+              }
+            }}
+          >
+            Create
+          </button>
         </div>
       )}
       {exec.error && (

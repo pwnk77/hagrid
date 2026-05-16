@@ -3,10 +3,12 @@
 //! HagridAgent uses typed tools for planning, retrieval, and cell operations.
 //! This module defines the core types shared across the agent system.
 
+#![allow(dead_code)]
+
 use serde::{Deserialize, Serialize};
 
 /// Tool category: planning, retrieval, or cell operations.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum AgentToolKind {
     Planning,
@@ -70,6 +72,10 @@ pub struct AgentToolCall {
     pub input_json: serde_json::Value,
     pub output_json: Option<serde_json::Value>,
     pub error_message: Option<String>,
+    pub duration_ms: Option<i64>,
+    pub retry_count: i32,
+    pub input_summary: Option<String>,
+    pub output_summary: Option<String>,
     pub started_at: Option<String>,
     pub completed_at: Option<String>,
     pub created_at: String,

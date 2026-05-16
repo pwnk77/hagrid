@@ -1,10 +1,11 @@
 //! HagridAgent run commands: preview and execute grid operations.
 //!
-//! These commands use the single-agent tool runtime to plan and execute
-//! grid operations, replacing the previous multi-agent architecture.
+//! These commands use the single-agent tool runtime with harness integration
+//! for typed tools, schema-derived contracts, and proper status tracking.
 
 use std::sync::atomic::{AtomicI64, Ordering};
 use std::sync::Arc;
+use std::time::Instant;
 
 use libsql::params;
 use serde::{Deserialize, Serialize};
@@ -13,13 +14,14 @@ use tokio::sync::Semaphore;
 use uuid::Uuid;
 
 use crate::agent::types::{AgentToolKind, CellTask, HagridRunPlan, HagridRunProgress, HagridRunStatus};
-use crate::agent::HagridAgent;
+use crate::agent::{HagridAgent, summarize_json};
 use crate::error::AppError;
+use crate::events::{BatchedEventEmitter, CellUpdate};
 use crate::graph_sync;
 use crate::pipeline::{
     insert_plan_run, insert_plan_run_step, set_plan_run_status, set_plan_step_status,
     sync_pipeline_state_from_run, update_plan_run_counts, update_plan_step_counts,
-    get_plan_run as db_get_plan_run, PlanRunRow,
+    get_plan_run as db_get_plan_run,
 };
 use crate::plan::ExecutablePlan;
 use crate::state::AppState;
@@ -237,12 +239,33 @@ pub async fn execute_hagrid_run(
         cancel_set.remove(&run_id);
     }
 
-    agent
-        .record_tool_call(
+    let planning_input = serde_json::json!({ "prompt": plan.prompt, "rows": total_rows });
+    let planning_summary = format!("Plan {} rows for grid {}", total_rows, plan.grid_id);
+    let planning_tool_id = agent
+        .record_tool_call_with_summary(
             &run_id,
             "plan_grid_run",
             AgentToolKind::Planning,
-            &serde_json::json!({ "prompt": plan.prompt, "rows": total_rows }),
+            &planning_input,
+            Some(&planning_summary),
+        )
+        .await?;
+    agent.start_tool_call(&planning_tool_id).await?;
+    let planning_start = Instant::now();
+    
+    let planning_output = serde_json::json!({
+        "steps": plan.steps.len(),
+        "estimatedCells": estimated_total_cells,
+        "targetColumns": plan.target_columns.len()
+    });
+    let planning_duration = planning_start.elapsed().as_millis() as i64;
+    let planning_output_summary = format!("{} steps, {} cells", plan.steps.len(), estimated_total_cells);
+    agent
+        .complete_tool_call_with_summary(
+            &planning_tool_id,
+            &planning_output,
+            planning_duration,
+            Some(&planning_output_summary),
         )
         .await?;
 
@@ -278,18 +301,30 @@ pub async fn execute_hagrid_run(
     let canceled_cells = Arc::new(AtomicI64::new(0));
     let mut completed_steps: i64 = 0;
     let mut run_failed: Option<String> = None;
+    
+    let mut batch_emitter = BatchedEventEmitter::new(app.clone(), plan.grid_id.clone(), run_id.clone())
+        .with_batch_size(15);
 
-    if use_context {
-        agent
-            .record_tool_call(
+    let retrieval_tool_id: Option<String> = if use_context {
+        let retrieval_input = serde_json::json!({ "prompt": plan.prompt, "gridId": plan.grid_id });
+        let retrieval_summary = format!("Retrieve context for: {}", summarize_json(&serde_json::json!(plan.prompt), 50));
+        let tid = agent
+            .record_tool_call_with_summary(
                 &run_id,
                 "retrieve_context",
                 AgentToolKind::Retrieval,
-                &serde_json::json!({ "prompt": plan.prompt }),
+                &retrieval_input,
+                Some(&retrieval_summary),
             )
             .await?;
-    }
+        agent.start_tool_call(&tid).await?;
+        Some(tid)
+    } else {
+        None
+    };
 
+    let retrieval_start = Instant::now();
+    
     let _ = app.emit(
         "hagrid:run-progress",
         serde_json::json!({
@@ -300,7 +335,7 @@ pub async fn execute_hagrid_run(
             "totalCells": estimated_total_cells
         }),
     );
-
+    
     for (idx, step) in plan.steps.iter().enumerate() {
         let step_id = step_run_ids
             .get(idx)
@@ -360,13 +395,13 @@ pub async fn execute_hagrid_run(
                 let provider_clone = provider.clone();
 
                 let rag_snippet: Option<String> = if use_context {
-                    agent_clone
+                    let bundle = agent_clone
                         .retrieval()
                         .retrieve_for_grid(&grid_id, &task_clone.prompt_template, 5)
                         .await
                         .ok()
-                        .flatten()
-                        .map(|b| b.rag_snippet)
+                        .flatten();
+                    bundle.map(|b| b.rag_snippet)
                 } else {
                     None
                 };
@@ -407,6 +442,19 @@ pub async fn execute_hagrid_run(
                                     "totalCells": estimated_total_cells
                                 }),
                             );
+                            
+                            batch_emitter.queue(CellUpdate {
+                                cell_id: result.cell_id.clone(),
+                                row_index: result.row_index,
+                                column_id: result.column_id.clone(),
+                                value: result.value.clone(),
+                                status: result.status.clone(),
+                                validation_status: result.validation_status.clone(),
+                                confidence: result.confidence,
+                                token_count: result.token_count,
+                                cost_usd: result.cost_usd,
+                            });
+                            
                             let _ = app.emit(
                                 "hagrid:cell-updated",
                                 serde_json::json!({
@@ -415,6 +463,8 @@ pub async fn execute_hagrid_run(
                                     "columnId": result.column_id,
                                     "value": result.value,
                                     "status": result.status,
+                                    "validationStatus": result.validation_status,
+                                    "confidence": result.confidence,
                                     "tokenCost": result.cost_usd
                                 }),
                             );
@@ -461,6 +511,22 @@ pub async fn execute_hagrid_run(
         }
     }
 
+    batch_emitter.flush();
+    
+    if let Some(ref tid) = retrieval_tool_id {
+        let retrieval_duration = retrieval_start.elapsed().as_millis() as i64;
+        let retrieval_output = serde_json::json!({
+            "contextUsed": use_context,
+            "completedCells": completed_cells.load(Ordering::SeqCst)
+        });
+        let _ = agent.complete_tool_call_with_summary(
+            tid,
+            &retrieval_output,
+            retrieval_duration,
+            Some("Context retrieval completed"),
+        ).await;
+    }
+    
     let was_canceled = state.canceled_plan_runs.lock().await.remove(&run_id);
 
     let conn = state.db.lock().await;

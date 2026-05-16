@@ -1,6 +1,7 @@
 //! Agent tool implementations for planning, retrieval, and cell operations.
 //!
 //! Each tool category wraps existing codebase behavior behind typed boundaries.
+//! All tools implement the `Tool` trait for registry integration.
 
 mod planning;
 mod retrieval;

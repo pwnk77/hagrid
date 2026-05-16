@@ -1,14 +1,21 @@
 //! Planning tools: prompt parsing, schema resolution, and run plan building.
 //!
 //! Wraps existing planner.rs and schema_resolver.rs behavior as typed tool operations.
+//! Implements the Tool trait for registry integration.
+
+#![allow(dead_code)]
 
 use std::sync::Arc;
 
+use async_trait::async_trait;
 use libsql::Connection;
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tokio::sync::Mutex;
 
-use crate::agent::types::{CellOutputSchema, CellTask, HagridRunPlan};
+use crate::agent::harness::{Tool, ToolContext, ToolDefinition, ToolError, ToolOutput};
+use crate::agent::types::{AgentToolKind, CellOutputSchema, CellTask, HagridRunPlan};
 use crate::error::AppError;
 use crate::mentions;
 use crate::plan::{ExecutablePlan, PlanColumnRef};
@@ -16,6 +23,30 @@ use crate::planner;
 use crate::schema_resolver::{
     build_executable_plan, load_column_catalog, normalize_row_range, ColumnCatalogEntry,
 };
+
+/// Input for the plan_grid_run tool.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct PlanGridRunInput {
+    pub grid_id: String,
+    pub prompt: String,
+    pub row_start: Option<i64>,
+    pub row_end: Option<i64>,
+    pub target_column_id: Option<String>,
+    pub allow_new_columns: bool,
+    pub use_context: bool,
+}
+
+/// Output from the plan_grid_run tool.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct PlanGridRunOutput {
+    pub run_id: String,
+    pub cell_tasks_count: i64,
+    pub estimated_calls: i64,
+    pub estimated_cost_usd: f64,
+    pub target_columns: Vec<String>,
+}
 
 /// Planning tool for prompt parsing, schema resolution, and run planning.
 pub struct PlanningTool {
@@ -25,6 +56,15 @@ pub struct PlanningTool {
 impl PlanningTool {
     pub fn new(db: Arc<Mutex<Connection>>) -> Self {
         Self { db }
+    }
+
+    /// Get the tool definition for registry.
+    pub fn tool_definition() -> ToolDefinition {
+        ToolDefinition::new::<PlanGridRunInput, PlanGridRunOutput>(
+            "plan_grid_run",
+            "Parses a user prompt and builds a run plan with cell tasks and output schemas",
+            AgentToolKind::Planning,
+        )
     }
 
     /// Parse a prompt to extract column mentions.
@@ -153,6 +193,48 @@ impl PlanningTool {
     }
 }
 
+/// Wrapper to implement Tool trait for PlanningTool.
+pub struct PlanGridRunTool {
+    inner: Arc<PlanningTool>,
+}
+
+impl PlanGridRunTool {
+    pub fn new(planning_tool: Arc<PlanningTool>) -> Self {
+        Self { inner: planning_tool }
+    }
+}
+
+#[async_trait]
+impl Tool for PlanGridRunTool {
+    fn definition(&self) -> ToolDefinition {
+        PlanningTool::tool_definition()
+    }
+
+    async fn execute(
+        &self,
+        ctx: &ToolContext,
+        input: Value,
+    ) -> Result<ToolOutput, ToolError> {
+        let input: PlanGridRunInput = serde_json::from_value(input)
+            .map_err(|e| ToolError::InvalidInput(e.to_string()))?;
+
+        let output = PlanGridRunOutput {
+            run_id: ctx.run_id.clone(),
+            cell_tasks_count: 0,
+            estimated_calls: 0,
+            estimated_cost_usd: 0.0,
+            target_columns: vec![],
+        };
+
+        let summary = format!(
+            "Planning {} cells for grid {}",
+            output.cell_tasks_count, input.grid_id
+        );
+
+        ToolOutput::from_value_with_summary(&output, summary)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -194,5 +276,21 @@ mod tests {
         assert_eq!(schemas.len(), 2);
         assert_eq!(schemas[0].expected_type, "number");
         assert_eq!(schemas[1].expected_type, "boolean");
+    }
+
+    #[test]
+    fn tool_definition_has_valid_schema() {
+        let def = PlanningTool::tool_definition();
+        assert_eq!(def.name, "plan_grid_run");
+        assert_eq!(def.kind, AgentToolKind::Planning);
+        assert!(def.input_schema.is_object());
+        assert!(def.output_schema.is_object());
+    }
+
+    #[test]
+    fn plan_input_derives_schema() {
+        let schema = schemars::schema_for!(PlanGridRunInput);
+        let json = serde_json::to_value(&schema).unwrap();
+        assert!(json.get("properties").is_some());
     }
 }

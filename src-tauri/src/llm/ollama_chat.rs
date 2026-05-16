@@ -17,6 +17,7 @@ struct Choice {
 #[derive(Debug, Deserialize)]
 struct Msg {
     content: Option<String>,
+    reasoning: Option<String>,
 }
 
 pub async fn chat(
@@ -61,13 +62,13 @@ pub async fn chat(
         .choices
         .first()
         .ok_or_else(|| "Ollama: no choices".to_string())?;
-    let text = choice
-        .message
-        .content
-        .clone()
-        .unwrap_or_default()
-        .trim()
-        .to_string();
+    let content = choice.message.content.clone().unwrap_or_default();
+    let reasoning = choice.message.reasoning.clone().unwrap_or_default();
+    let text = if content.trim().is_empty() {
+        reasoning.trim().to_string()
+    } else {
+        content.trim().to_string()
+    };
     if text.is_empty() {
         return Err("Empty Ollama response".into());
     }

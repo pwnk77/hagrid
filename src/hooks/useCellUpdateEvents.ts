@@ -1,9 +1,12 @@
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { CellUpdateBatch } from "@/lib/tauri";
 
 interface CellUpdatePayload {
   gridId: string;
+  rowIndex?: number;
+  columnId?: string;
 }
 
 export interface BatchProgressPayload {
@@ -20,13 +23,16 @@ export function useCellUpdateEvents(gridId: string | null) {
     completed: number;
     total: number;
   } | null>(null);
+  const [lastBatchIndex, setLastBatchIndex] = useState<number>(-1);
 
   const resetBatchProgress = useCallback(() => {
     setBatchProgress(null);
+    setLastBatchIndex(-1);
   }, []);
 
   useEffect(() => {
     setBatchProgress(null);
+    setLastBatchIndex(-1);
   }, [gridId]);
 
   useEffect(() => {
@@ -43,19 +49,30 @@ export function useCellUpdateEvents(gridId: string | null) {
     };
 
     void (async () => {
-      const u = await listen<CellUpdatePayload>("hagrid:cell-updated", (ev) => {
+      const u1 = await listen<CellUpdatePayload>("hagrid:cell-updated", (ev) => {
         const p = ev.payload;
         if (p.gridId !== gridId) return;
         scheduleInvalidate();
       });
-      if (!cancelled) unlisten.current.push(u);
-      const u2 = await listen<BatchProgressPayload>("hagrid:batch-progress", (ev) => {
+      if (!cancelled) unlisten.current.push(u1);
+      
+      const u2 = await listen<CellUpdateBatch>("hagrid:cell-updates", (ev) => {
+        const batch = ev.payload;
+        if (batch.gridId !== gridId) return;
+        if (batch.updates.length > 0) {
+          setLastBatchIndex(batch.batchIndex);
+          scheduleInvalidate();
+        }
+      });
+      if (!cancelled) unlisten.current.push(u2);
+      
+      const u3 = await listen<BatchProgressPayload>("hagrid:batch-progress", (ev) => {
         const p = ev.payload;
         if (p.gridId !== gridId) return;
         setBatchProgress({ completed: p.completed, total: p.total });
         scheduleInvalidate();
       });
-      if (!cancelled) unlisten.current.push(u2);
+      if (!cancelled) unlisten.current.push(u3);
     })();
 
     return () => {
@@ -69,5 +86,5 @@ export function useCellUpdateEvents(gridId: string | null) {
     };
   }, [gridId, qc]);
 
-  return { batchProgress, resetBatchProgress };
+  return { batchProgress, resetBatchProgress, lastBatchIndex };
 }

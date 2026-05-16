@@ -1,5 +1,7 @@
 //! Settings IPC commands with agent-centric fallback helpers.
 
+#![allow(dead_code)]
+
 use libsql::params;
 use serde::{Deserialize, Serialize};
 use tauri::State;

@@ -2,6 +2,8 @@
 //!
 //! Parses model responses as JSON and validates against expected schema.
 
+#![allow(dead_code)]
+
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 

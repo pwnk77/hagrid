@@ -718,7 +718,7 @@ export type ToolCallStatus =
   | "failed"
   | "canceled";
 
-/** A recorded agent tool call with input/output and timing. */
+/** A recorded agent tool call with input/output, timing, and summaries. */
 export interface AgentToolCall {
   id: string;
   runId: string;
@@ -728,10 +728,56 @@ export interface AgentToolCall {
   inputJson: unknown;
   outputJson: unknown | null;
   errorMessage: string | null;
+  durationMs: number | null;
+  retryCount: number;
+  inputSummary: string | null;
+  outputSummary: string | null;
   startedAt: string | null;
   completedAt: string | null;
   createdAt: string;
   updatedAt: string;
+}
+
+/** Definition of a tool with JSON Schema contracts. */
+export interface ToolDefinition {
+  name: string;
+  description: string;
+  kind: AgentToolKind;
+  inputSchema: unknown;
+  outputSchema: unknown;
+}
+
+/** Execution summary for a tool call. */
+export interface ToolExecutionSummary {
+  toolCallId: string;
+  toolName: string;
+  toolKind: AgentToolKind;
+  status: ToolCallStatus;
+  durationMs: number | null;
+  inputSummary: string | null;
+  outputSummary: string | null;
+}
+
+/** A single cell update in a batch. */
+export interface CellUpdate {
+  cellId: string;
+  rowIndex: number;
+  columnId: string;
+  value: string | null;
+  status: string;
+  validationStatus: string | null;
+  confidence: number | null;
+  tokenCount: number | null;
+  costUsd: number | null;
+}
+
+/** Batch of cell updates for a single event. */
+export interface CellUpdateBatch {
+  gridId: string;
+  runId: string;
+  updates: CellUpdate[];
+  batchIndex: number;
+  totalBatches: number | null;
 }
 
 /** Cell task specification for a single cell generation operation. */

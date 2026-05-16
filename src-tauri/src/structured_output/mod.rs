@@ -7,6 +7,6 @@ pub mod schema;
 pub mod validate;
 pub mod coerce;
 
-pub use schema::{CellOutputSchema, StructuredCellOutput, build_cell_schema};
-pub use validate::{ValidationResult, ValidationStatus, validate_structured_output};
-pub use coerce::{coerce_to_column_type, CoercionResult};
+pub use schema::{CellOutputSchema, build_cell_schema};
+pub use validate::{ValidationStatus, validate_structured_output};
+pub use coerce::coerce_to_column_type;

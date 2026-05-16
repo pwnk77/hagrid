@@ -3,6 +3,8 @@
 //! Builds JSON schemas based on column type for requesting structured
 //! outputs from LLMs and validating responses.
 
+#![allow(dead_code)]
+
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
